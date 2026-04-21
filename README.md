@@ -1,0 +1,103 @@
+# CTMS Media Kit
+
+**Command Technology Management Services**
+Ohio-Based IT & Cybersecurity Partner
+
+---
+
+## About CTMS
+
+CTMS is an Ohio-based managed IT and cybersecurity provider with 30+ years of experience serving Midwest organizations. We partner with businesses that treat security and uptime as non-negotiable — delivering real, local engineers without outsourcing.
+
+**Tagline:**
+> "The Ohio-Based IT Partner Midwest Organizations Trust When Security & Uptime Matter Most"
+
+**Headquarters:**
+847 Pier Dr., Akron, OH 44307
+
+**Phone:** 844-286-7644
+
+**Website:** [www.ctmsit.com](https://www.ctmsit.com)
+
+---
+
+## Services
+
+| Service | Description |
+|---|---|
+| Managed IT Services | Proactive management of your full IT environment |
+| Cybersecurity | Zero-trust security, threat monitoring, endpoint protection |
+| Help Desk Support | Real engineers, local team, no outsourcing |
+| Microsoft 365 & Cloud | Deployment, management, and optimization |
+| Network Management | Monitoring, maintenance, and performance tuning |
+| Business Continuity & DR | Backup, recovery planning, and uptime assurance |
+| vCIO Consulting | Strategic IT guidance aligned to business goals |
+| Business Automation & AI | Workflow automation and AI enablement |
+| Dealership Compliance | Automotive-specific compliance and IT services |
+| Partner Solutions | Extended services through trusted vendor relationships |
+
+---
+
+## Industries Served
+
+Healthcare · Manufacturing · Legal · Professional Services · Automotive Dealerships · Education · Nonprofit · Construction & Engineering · Real Estate & Property Management · Financial Services
+
+---
+
+## Brand Identity
+
+### Brand Colors
+
+| Color | Usage |
+|---|---|
+| **CTMS Red** | Primary brand color — CTAs, accents, logo mark |
+| **Black** | Primary text, dark backgrounds |
+| **White** | Reversed logos, light backgrounds |
+
+### Brand Voice
+
+- Security-first, stability-focused
+- Direct and practical — no jargon for jargon's sake
+- Local and trustworthy — real people, real engineers
+- Microsoft Solutions Partner with enterprise-grade capability
+
+---
+
+## Logo Files
+
+All logo assets are located in the `Logo/` folder.
+
+| File | Format | Background | Use Case |
+|---|---|---|---|
+| `CTMS-red-black-300x119.png` | PNG 300×119 | Light/White | Standard use — print, web, presentations |
+| `CTMS-logo-white-03-300x101.png` | PNG 300×101 | Dark | Dark backgrounds, reversed applications |
+| `CTMS-red-Logo-112x112.png` | PNG 112×112 | Any | Icon/favicon, social media profile, app icons |
+
+### Logo Usage Guidelines
+
+- Do not stretch, skew, or rotate the logo
+- Do not alter brand colors or apply effects (drop shadows, gradients, outlines)
+- Maintain clear space equal to the height of the "C" in CTMS on all sides
+- Do not place the full color logo on a dark or busy background — use the white version instead
+- Minimum display size: 80px wide for digital, 1 inch for print
+
+---
+
+## Microsoft Partnership
+
+CTMS is a **Microsoft Solutions Partner**, authorized to deliver and support the full Microsoft 365 and Azure ecosystem for business clients.
+
+---
+
+## Media & Press Contact
+
+For partnership inquiries, media requests, or brand asset permissions:
+
+**Email:** [asierputowski@ctmsit.com](mailto:asierputowski@ctmsit.com)
+**Phone:** 844-286-7644
+**Website:** [www.ctmsit.com](https://www.ctmsit.com)
+**Client Portal:** [ctmsit.itclientportal.com](https://ctmsit.itclientportal.com)
+
+---
+
+*Assets in this kit are provided for authorized media, partner, and marketing use only. Unauthorized reproduction or modification of CTMS brand assets is prohibited.*
