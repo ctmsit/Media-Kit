@@ -12,6 +12,9 @@ All files live in `Media-Kit/Logo/`. Replace the file path with your hosted CDN 
 **File:** `Media-Kit/Logo/CTMS-red-black-300x119.png`
 **Dimensions:** 300 × 119 px
 **Background:** Light / White only
+
+![CTMS Full Logo — Dark](Logo/CTMS-red-black-300x119.png)
+
 **Use when:**
 - Standard placement on white or light gray backgrounds
 - Email signatures
@@ -29,6 +32,10 @@ All files live in `Media-Kit/Logo/`. Replace the file path with your hosted CDN 
 **File:** `Media-Kit/Logo/CTMS-logo-white-03-300x101.png`
 **Dimensions:** 300 × 101 px
 **Background:** Dark backgrounds only
+
+![CTMS Full Logo — White](Logo/CTMS-logo-white-03-300x101.png#gh-dark-mode-only)
+> _White logo — only visible on dark backgrounds. Switch GitHub to dark mode to preview._
+
 **Use when:**
 - Dark or black page sections/banners
 - Footer logo on dark footer background
@@ -46,6 +53,9 @@ All files live in `Media-Kit/Logo/`. Replace the file path with your hosted CDN 
 **File:** `Media-Kit/Logo/CTMS-red-Logo-112x112.png`
 **Dimensions:** 112 × 112 px
 **Background:** Any (transparent background)
+
+![CTMS Icon Mark](Logo/CTMS-red-Logo-112x112.png)
+
 **Use when:**
 - Browser favicon
 - Social media profile picture (LinkedIn, Facebook, Google Business)
