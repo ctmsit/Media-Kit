@@ -13,7 +13,7 @@ All files live in `Media-Kit/Logo/`. Replace the file path with your hosted CDN 
 **Dimensions:** 300 × 119 px
 **Background:** Light / White only
 
-![CTMS Full Logo — Dark](Logo/CTMS-red-black-300x119.png)
+<p align="center"><img src="Logo/CTMS-red-black-300x119.png" alt="CTMS Full Logo — Dark" width="300"></p>
 
 **Use when:**
 - Standard placement on white or light gray backgrounds
@@ -33,7 +33,8 @@ All files live in `Media-Kit/Logo/`. Replace the file path with your hosted CDN 
 **Dimensions:** 300 × 101 px
 **Background:** Dark backgrounds only
 
-![CTMS Full Logo — White](Logo/CTMS-logo-white-03-300x101.png#gh-dark-mode-only)
+<p align="center"><img src="Logo/CTMS-logo-white-03-300x101.png#gh-dark-mode-only" alt="CTMS Full Logo — White" width="300"></p>
+
 > _White logo — only visible on dark backgrounds. Switch GitHub to dark mode to preview._
 
 **Use when:**
@@ -54,7 +55,7 @@ All files live in `Media-Kit/Logo/`. Replace the file path with your hosted CDN 
 **Dimensions:** 112 × 112 px
 **Background:** Any (transparent background)
 
-![CTMS Icon Mark](Logo/CTMS-red-Logo-112x112.png)
+<p align="center"><img src="Logo/CTMS-red-Logo-112x112.png" alt="CTMS Icon Mark" width="300"></p>
 
 **Use when:**
 - Browser favicon
@@ -73,7 +74,7 @@ All files live in `Media-Kit/Logo/`. Replace the file path with your hosted CDN 
 
 **File:** `img/banenr.png`
 
-![CTMS Banner](img/banenr.png)
+<p align="center"><img src="img/banenr.png" alt="CTMS Banner" width="300"></p>
 
 **Use when:**
 - Website hero/header sections
@@ -91,7 +92,7 @@ Profile photos for press, media, bios, and the website. Use high-quality origina
 
 ### Enrique Torres-Baiz — Chief Executive Officer
 
-![Enrique Torres-Baiz, CEO](img/Enrique-T.-2026-4-Enrique%20Torres-Baiz%20Chief%20Executive%20Officer.jpg)
+<p align="center"><img src="img/Enrique-T.-2026-4-Enrique%20Torres-Baiz%20Chief%20Executive%20Officer.jpg" alt="Enrique Torres-Baiz, CEO" width="300"></p>
 
 **File:** `img/Enrique-T.-2026-4-Enrique Torres-Baiz Chief Executive Officer.jpg`
 **Use when:** Press releases, speaking engagements, executive bios, About Us page, LinkedIn announcements, board presentations.
@@ -100,7 +101,7 @@ Profile photos for press, media, bios, and the website. Use high-quality origina
 
 ### Josh Criss — Chief Technology Officer
 
-![Josh Criss, CTO](img/Josh-C.-2026-4-Josh%20Criss-Chief%20Technology%20Officer.jpg)
+<p align="center"><img src="img/Josh-C.-2026-4-Josh%20Criss-Chief%20Technology%20Officer.jpg" alt="Josh Criss, CTO" width="300"></p>
 
 **File:** `img/Josh-C.-2026-4-Josh Criss-Chief Technology Officer.jpg`
 **Use when:** Technical content, webinars, product or service launches, IT-focused press coverage, About Us page.
@@ -109,7 +110,7 @@ Profile photos for press, media, bios, and the website. Use high-quality origina
 
 ### Justin Smialek — Chief Experience Officer
 
-![Justin Smialek, CXO](img/Justin-S.-2026-the-oneJustin%20Smialek%20Chief%20Experience%20Officer.png)
+<p align="center"><img src="img/Justin-S.-2026-the-oneJustin%20Smialek%20Chief%20Experience%20Officer.png" alt="Justin Smialek, CXO" width="300"></p>
 
 **File:** `img/Justin-S.-2026-the-oneJustin Smialek Chief Experience Officer.png`
 **Use when:** Client experience content, customer success stories, service culture pieces, About Us page.
@@ -118,7 +119,7 @@ Profile photos for press, media, bios, and the website. Use high-quality origina
 
 ### Rick Pawlak — Chief Revenue Officer
 
-![Rick Pawlak, CRO](img/Rick%20Pawlak%20Chief%20Revenue%20Officer.jpg)
+<p align="center"><img src="img/Rick%20Pawlak%20Chief%20Revenue%20Officer.jpg" alt="Rick Pawlak, CRO" width="300"></p>
 
 **File:** `img/Rick Pawlak Chief Revenue Officer.jpg`
 **Use when:** Sales and partnership announcements, revenue growth content, partner/vendor materials, About Us page.
