@@ -69,6 +69,62 @@ All files live in `Media-Kit/Logo/`. Replace the file path with your hosted CDN 
 
 ---
 
+## Banner
+
+**File:** `img/banenr.png`
+
+![CTMS Banner](img/banenr.png)
+
+**Use when:**
+- Website hero/header sections
+- Email campaign headers
+- Social media cover photos
+- Event signage or digital displays
+
+---
+
+## Executive Officers
+
+Profile photos for press, media, bios, and the website. Use high-quality originals — do not crop, filter, or alter without permission.
+
+---
+
+### Enrique Torres-Baiz — Chief Executive Officer
+
+![Enrique Torres-Baiz, CEO](img/Enrique-T.-2026-4-Enrique%20Torres-Baiz%20Chief%20Executive%20Officer.jpg)
+
+**File:** `img/Enrique-T.-2026-4-Enrique Torres-Baiz Chief Executive Officer.jpg`
+**Use when:** Press releases, speaking engagements, executive bios, About Us page, LinkedIn announcements, board presentations.
+
+---
+
+### Josh Criss — Chief Technology Officer
+
+![Josh Criss, CTO](img/Josh-C.-2026-4-Josh%20Criss-Chief%20Technology%20Officer.jpg)
+
+**File:** `img/Josh-C.-2026-4-Josh Criss-Chief Technology Officer.jpg`
+**Use when:** Technical content, webinars, product or service launches, IT-focused press coverage, About Us page.
+
+---
+
+### Justin Smialek — Chief Experience Officer
+
+![Justin Smialek, CXO](img/Justin-S.-2026-the-oneJustin%20Smialek%20Chief%20Experience%20Officer.png)
+
+**File:** `img/Justin-S.-2026-the-oneJustin Smialek Chief Experience Officer.png`
+**Use when:** Client experience content, customer success stories, service culture pieces, About Us page.
+
+---
+
+### Rick Pawlak — Chief Revenue Officer
+
+![Rick Pawlak, CRO](img/Rick%20Pawlak%20Chief%20Revenue%20Officer.jpg)
+
+**File:** `img/Rick Pawlak Chief Revenue Officer.jpg`
+**Use when:** Sales and partnership announcements, revenue growth content, partner/vendor materials, About Us page.
+
+---
+
 ## Brand Colors
 
 Extracted directly from logo assets. Use these exact values across web, print, and digital projects for consistency.
