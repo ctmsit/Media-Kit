@@ -42,13 +42,13 @@ All files live in `Media-Kit/Logo/`. Replace the file path with your hosted CDN 
 ### All-White Logo — 2026
 This all-white version remains approved for use on dark backgrounds.
 
-**File:** `Media-Kit/Logo/CTMS-logo-white-03-300x101-2026.png`
+**File:** `Media-Kit/Logo/CTMS-logo-white-03-300x101.png`
 **Dimensions:** 300 × 101 px
 
-<p align="center"><img src="Logo/CTMS-logo-white-03-300x101-2026.png#gh-dark-mode-only" alt="CTMS all-white logo" width="300"></p>
+<p align="center"><img src="Logo/CTMS-logo-white-03-300x101.png#gh-dark-mode-only" alt="CTMS all-white logo" width="300"></p>
 
 ```html
-<img src="/wp-content/uploads/CTMS-logo-white-03-300x101-2026.png" alt="CTMS Logo" width="300" height="101">
+<img src="/wp-content/uploads/CTMS-logo-white-03-300x101.png" alt="CTMS Logo" width="300" height="101">
 ```
 
 ---
@@ -223,7 +223,7 @@ body, p {
 ### Dark Section Banner with White Logo
 ```html
 <section style="background:#171717; padding:40px; text-align:center;">
-  <img src="/wp-content/uploads/CTMS-logo-white-03-300x101-2026.png" alt="CTMS" width="240">
+  <img src="/wp-content/uploads/CTMS-logo-white-03-300x101.png" alt="CTMS" width="240">
 </section>
 ```
 
@@ -243,7 +243,7 @@ When uploading logo files to WordPress Media Library, use these filenames to kee
 - [ ] `CTMS-Full-Mark+Logo-red-black-2027.png` — 2027 red and black logo
 - [ ] `CTMS-Full-Mark+Logo+Title-red-black-2027.png` — 2027 red and black logo with title
 - [ ] `CTMS-Full-Mark+Logo-red-wjote-2027.png` — 2027 red and white logo
-- [ ] `CTMS-logo-white-03-300x101-2026.png` — all-white logo for dark backgrounds
+- [ ] `CTMS-logo-white-03-300x101.png` — all-white logo for dark backgrounds
 
 After upload, replace the `/wp-content/uploads/` paths above with the actual WordPress media URLs.
 

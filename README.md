@@ -72,7 +72,9 @@ All logo assets are located in the `Logo/` folder.
 | `CTMS-Full-Mark+Logo-red-black-2027.png` | PNG 500×500 | Light | 2027 red and black logo |
 | `CTMS-Full-Mark+Logo+Title-red-black-2027.png` | PNG 500×500 | Light | 2027 red and black logo with title |
 | `CTMS-Full-Mark+Logo-red-wjote-2027.png` | PNG 500×500 | Dark | 2027 red and white logo |
-| `CTMS-logo-white-03-300x101-2026.png` | PNG 300×101 | Dark | All-white logo, retained for use on dark backgrounds |
+| `CTMS-logo-white-03-300x101.png` | PNG 300×101 | Dark | All-white logo, retained for use on dark backgrounds |
+| `CTMS-red-black-300x119.png` | PNG 300×119 | Light/White | Previous full logo |
+| `CTMS-red-Logo-112x112.png` | PNG 112×112 | Any | Previous icon mark |
 
 ### Logo Usage Guidelines
 
