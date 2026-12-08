@@ -8,64 +8,47 @@ Quick-reference sheet for adding logos, images, colors, and fonts to CTMS projec
 
 All files live in `Media-Kit/Logo/`. Replace the file path with your hosted CDN or WordPress media URL when using on the site.
 
-### Full Horizontal Logo — Dark Version
-**File:** `Media-Kit/Logo/CTMS-red-black-300x119.png`
-**Dimensions:** 300 × 119 px
-**Background:** Light / White only
+### 2027 Logo — Red and Black
+**File:** `Media-Kit/Logo/CTMS-Full-Mark+Logo-red-black-2027.png`
+**Dimensions:** 500 × 500 px
+**Background:** Light
 
-<p align="center"><img src="Logo/CTMS-red-black-300x119.png" alt="CTMS Full Logo — Dark" width="300"></p>
-
-**Use when:**
-- Standard placement on white or light gray backgrounds
-- Email signatures
-- Letterhead, proposals, printed documents
-- Light-background slides or decks
-- Website header on white navbar
+<p align="center"><img src="Logo/CTMS-Full-Mark+Logo-red-black-2027.png" alt="CTMS 2027 logo in red and black" width="300"></p>
 
 ```html
-<img src="/wp-content/uploads/CTMS-red-black-300x119.png" alt="CTMS Logo" width="300" height="119">
+<img src="/wp-content/uploads/CTMS-Full-Mark+Logo-red-black-2027.png" alt="CTMS Logo" width="300" height="300">
 ```
 
 ---
 
-### Full Horizontal Logo — White Version
-**File:** `Media-Kit/Logo/CTMS-logo-white-03-300x101.png`
+### 2027 Logo with Title — Red and Black
+**File:** `Media-Kit/Logo/CTMS-Full-Mark+Logo+Title-red-black-2027.png`
+**Dimensions:** 500 × 500 px
+**Background:** Light
+
+<p align="center"><img src="Logo/CTMS-Full-Mark+Logo+Title-red-black-2027.png" alt="CTMS 2027 logo with title in red and black" width="300"></p>
+
+---
+
+### 2027 Logo — Red and White
+**File:** `Media-Kit/Logo/CTMS-Full-Mark+Logo-red-wjote-2027.png`
+**Dimensions:** 500 × 500 px
+**Background:** Dark
+
+<p align="center"><img src="Logo/CTMS-Full-Mark+Logo-red-wjote-2027.png" alt="CTMS 2027 logo in red and white" width="300"></p>
+
+---
+
+### All-White Logo — 2026
+This all-white version remains approved for use on dark backgrounds.
+
+**File:** `Media-Kit/Logo/CTMS-logo-white-03-300x101-2026.png`
 **Dimensions:** 300 × 101 px
-**Background:** Dark backgrounds only
 
-<p align="center"><img src="Logo/CTMS-logo-white-03-300x101.png#gh-dark-mode-only" alt="CTMS Full Logo — White" width="300"></p>
-
-> _White logo — only visible on dark backgrounds. Switch GitHub to dark mode to preview._
-
-**Use when:**
-- Dark or black page sections/banners
-- Footer logo on dark footer background
-- Dark-background slide decks
-- Overlays on dark photography
-- Co-branding on dark partner materials
+<p align="center"><img src="Logo/CTMS-logo-white-03-300x101-2026.png#gh-dark-mode-only" alt="CTMS all-white logo" width="300"></p>
 
 ```html
-<img src="/wp-content/uploads/CTMS-logo-white-03-300x101.png" alt="CTMS Logo" width="300" height="101">
-```
-
----
-
-### Icon / Square Logo Mark
-**File:** `Media-Kit/Logo/CTMS-red-Logo-112x112.png`
-**Dimensions:** 112 × 112 px
-**Background:** Any (transparent background)
-
-<p align="center"><img src="Logo/CTMS-red-Logo-112x112.png" alt="CTMS Icon Mark" width="300"></p>
-
-**Use when:**
-- Browser favicon
-- Social media profile picture (LinkedIn, Facebook, Google Business)
-- App icon or shortcut icon
-- Inline icon next to text in compact layouts
-- Thumbnail or avatar slot where the full horizontal logo won't fit
-
-```html
-<img src="/wp-content/uploads/CTMS-red-Logo-112x112.png" alt="CTMS Icon" width="112" height="112">
+<img src="/wp-content/uploads/CTMS-logo-white-03-300x101-2026.png" alt="CTMS Logo" width="300" height="101">
 ```
 
 ---
@@ -128,7 +111,7 @@ Profile photos for press, media, bios, and the website. Use high-quality origina
 
 ## Brand Colors
 
-Extracted directly from logo assets. Use these exact values across web, print, and digital projects for consistency.
+Existing brand palette; confirm these values against the 2027 brand guidelines before use.
 
 ### Primary Palette
 
@@ -140,7 +123,7 @@ Extracted directly from logo assets. Use these exact values across web, print, a
 
 ### Extended / Supporting Tones
 
-These are tonal variants visible in the logo — use sparingly for gradients or hover states.
+Existing supporting tones — use sparingly for gradients or hover states.
 
 | Role | Hex | Notes |
 |---|---|---|
@@ -240,14 +223,14 @@ body, p {
 ### Dark Section Banner with White Logo
 ```html
 <section style="background:#171717; padding:40px; text-align:center;">
-  <img src="/wp-content/uploads/CTMS-logo-white-03-300x101.png" alt="CTMS" width="240">
+  <img src="/wp-content/uploads/CTMS-logo-white-03-300x101-2026.png" alt="CTMS" width="240">
 </section>
 ```
 
 ### Light Header with Full Logo
 ```html
 <header style="background:#ffffff; padding:16px 32px;">
-  <img src="/wp-content/uploads/CTMS-red-black-300x119.png" alt="CTMS" width="200">
+  <img src="/wp-content/uploads/CTMS-Full-Mark+Logo-red-black-2027.png" alt="CTMS" width="200">
 </header>
 ```
 
@@ -257,12 +240,13 @@ body, p {
 
 When uploading logo files to WordPress Media Library, use these filenames to keep things organized:
 
-- [ ] `CTMS-red-black-300x119.png` — standard logo (light bg)
-- [ ] `CTMS-logo-white-03-300x101.png` — white logo (dark bg)
-- [ ] `CTMS-red-Logo-112x112.png` — icon mark / favicon
+- [ ] `CTMS-Full-Mark+Logo-red-black-2027.png` — 2027 red and black logo
+- [ ] `CTMS-Full-Mark+Logo+Title-red-black-2027.png` — 2027 red and black logo with title
+- [ ] `CTMS-Full-Mark+Logo-red-wjote-2027.png` — 2027 red and white logo
+- [ ] `CTMS-logo-white-03-300x101-2026.png` — all-white logo for dark backgrounds
 
 After upload, replace the `/wp-content/uploads/` paths above with the actual WordPress media URLs.
 
 ---
 
-*Last updated: 2026-04-21 | Source: ctmsit.com brand assets*
+*Logo references updated for the 2027 assets.*
