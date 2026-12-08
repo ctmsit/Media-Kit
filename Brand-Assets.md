@@ -6,36 +6,36 @@ Quick-reference sheet for adding logos, images, colors, and fonts to CTMS projec
 
 ## Logo Assets
 
-All files live in `Media-Kit/Logo/`. Replace the file path with your hosted CDN or WordPress media URL when using on the site.
+Applications should use the stable files in `Media-Kit/Logo/main/`. See the [logo README](Logo/README.md) for naming, sizing, artwork years, and updates. Replace the file path with your hosted CDN or WordPress media URL when using on the site.
 
 ### 2027 Logo — Red and Black
-**File:** `Media-Kit/Logo/CTMS-Full-Mark+Logo-red-black-2027.png`
+**File:** `Media-Kit/Logo/main/ctms-main-red-black.png`
 **Dimensions:** 500 × 500 px
 **Background:** Light
 
-<p align="center"><img src="Logo/CTMS-Full-Mark+Logo-red-black-2027.png" alt="CTMS 2027 logo in red and black" width="300"></p>
+<p align="center"><img src="Logo/main/ctms-main-red-black.png" alt="CTMS 2027 logo in red and black" width="300"></p>
 
 ```html
-<img src="/wp-content/uploads/CTMS-Full-Mark+Logo-red-black-2027.png" alt="CTMS Logo" width="300" height="300">
+<img src="/wp-content/uploads/main/ctms-main-red-black.png" alt="CTMS Logo" width="300" height="300">
 ```
 
 ---
 
 ### 2027 Logo with Title — Red and Black
-**File:** `Media-Kit/Logo/CTMS-Full-Mark+Logo+Title-red-black-2027.png`
+**File:** `Media-Kit/Logo/main/ctms-main-with-title-red-black.png`
 **Dimensions:** 500 × 500 px
 **Background:** Light
 
-<p align="center"><img src="Logo/CTMS-Full-Mark+Logo+Title-red-black-2027.png" alt="CTMS 2027 logo with title in red and black" width="300"></p>
+<p align="center"><img src="Logo/main/ctms-main-with-title-red-black.png" alt="CTMS 2027 logo with title in red and black" width="300"></p>
 
 ---
 
 ### 2027 Logo — Red and White
-**File:** `Media-Kit/Logo/CTMS-Full-Mark+Logo-red-wjote-2027.png`
+**File:** `Media-Kit/Logo/main/ctms-main-red-white.png`
 **Dimensions:** 500 × 500 px
 **Background:** Dark
 
-<p align="center"><img src="Logo/CTMS-Full-Mark+Logo-red-wjote-2027.png" alt="CTMS 2027 logo in red and white" width="300"></p>
+<p align="center"><img src="Logo/main/ctms-main-red-white.png" alt="CTMS 2027 logo in red and white" width="300"></p>
 
 ---
 
@@ -230,7 +230,7 @@ body, p {
 ### Light Header with Full Logo
 ```html
 <header style="background:#ffffff; padding:16px 32px;">
-  <img src="/wp-content/uploads/CTMS-Full-Mark+Logo-red-black-2027.png" alt="CTMS" width="200">
+  <img src="/wp-content/uploads/main/ctms-main-red-black.png" alt="CTMS" width="200">
 </header>
 ```
 
@@ -240,9 +240,9 @@ body, p {
 
 When uploading logo files to WordPress Media Library, use these filenames to keep things organized:
 
-- [ ] `CTMS-Full-Mark+Logo-red-black-2027.png` — 2027 red and black logo
-- [ ] `CTMS-Full-Mark+Logo+Title-red-black-2027.png` — 2027 red and black logo with title
-- [ ] `CTMS-Full-Mark+Logo-red-wjote-2027.png` — 2027 red and white logo
+- [ ] `main/ctms-main-red-black.png` — 2027 red and black logo
+- [ ] `main/ctms-main-with-title-red-black.png` — 2027 red and black logo with title
+- [ ] `main/ctms-main-red-white.png` — 2027 red and white logo
 - [ ] `CTMS-logo-white-03-300x101.png` — all-white logo for dark backgrounds
 
 After upload, replace the `/wp-content/uploads/` paths above with the actual WordPress media URLs.

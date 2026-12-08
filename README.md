@@ -65,7 +65,7 @@ Healthcare · Manufacturing · Legal · Professional Services · Automotive Deal
 
 ## Logo Files
 
-All logo assets are located in the `Logo/` folder.
+All logo assets are located in the `Logo/` folder. Applications should use the stable, standardized files in [`Logo/main/`](Logo/README.md); see the logo README for descriptions, artwork years, sizing, and the update process. The original files below remain available for compatibility.
 
 | File | Format | Background | Use Case |
 |---|---|---|---|
