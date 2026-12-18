@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="4.810 11.507 102.361 88.911">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="4.810 11.507 116.351 88.911">
   <defs>
     <style>
       .cls-1{fill:#ffffff}
@@ -47,4 +47,4 @@
       <polygon points="-2,104 115,104 59.75,75 48.75,68.5" class="cls-4"/>
     </g>
   </g>
-</svg>
+<path class="tm" aria-hidden="true" fill="#ffffff" transform="translate(106.598 26.430) scale(0.00883 -0.00883)" d="M662 741V1462H848L1043 903L1244 1462H1425V741H1298V1157Q1298 1177 1300.0 1225.5Q1302 1274 1304 1301H1296L1087 741H982L783 1301H775Q776 1267 778.0 1225.0Q780 1183 780 1167V741ZM241 741V1355H33V1462H576V1355H366V741Z"/></svg>

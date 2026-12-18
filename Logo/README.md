@@ -33,16 +33,17 @@ Logo/main/2028/ctms-logo-black.svg   <- next version: same name, new year
 - **product:** `logo` (CTMS logo), `mark` (triangle only), or a sub-brand (`nexus`, `drivecore`).
 - **variant:** optional, for example `tagline` or `all`. Leave it out for the standard artwork.
 - **color:** the wordmark or main color: `black`, `white`, `red`.
-- The files in `main/2027/` are copies of the original 2027 files in `main/2027/PNG/` and `main/2027/Vector (SVG)/`, renamed to this schema. The artwork is not changed.
+- The files in `main/2027/` are copies of the original 2027 files in `main/2027/PNG/` and `main/2027/Vector (SVG)/`, renamed to this schema. They add a small ™ symbol: top right of the wordmark (after "CTMS", "drivecore"), or top right of the mark on `ctms-mark-*`. The originals in `PNG/` and `Vector (SVG)/` stay without it. `ctms-mark-master.ai` is not changed; add the ™ there by hand if you export from it.
 - Cropped copies for navigation bars and buttons (no square canvas padding) are in [`../brand-assets/logos/`](../brand-assets/logos/).
 
 ### Add a new year
 
 1. Create `main/<YYYY>/`. Do not change an earlier year folder.
 2. Export every artwork in the table above with the **same file names**: SVG plus transparent PNG, same canvas size and padding as the previous year unless the layout changes on purpose.
-3. If a new artwork has no name in the table, add a row here first, following the schema. If an artwork is dropped, leave the previous year's file where it is.
-4. Update the "Current year" line below and the logo tables in [`../README.md`](../README.md) and [`../Brand-Assets.md`](../Brand-Assets.md).
-5. Tell app owners. An app moves to the new logo when it changes the year in its path (or a single `LOGO_YEAR` setting).
+3. Add the ™: `python3 tools/add_tm.py Logo/main/<YYYY>/*.svg brand-assets/logos/<YYYY>/*.svg` (run from the repository root). It also refreshes the PNGs. Check the result by eye.
+4. If a new artwork has no name in the table, add a row here first, following the schema. If an artwork is dropped, leave the previous year's file where it is.
+5. Update the "Current year" line below and the logo tables in [`../README.md`](../README.md) and [`../Brand-Assets.md`](../Brand-Assets.md).
+6. Tell app owners. An app moves to the new logo when it changes the year in its path (or a single `LOGO_YEAR` setting).
 
 **Current year:** 2027 (`main/2027/`).
 
