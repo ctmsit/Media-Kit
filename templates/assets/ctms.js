@@ -51,6 +51,7 @@
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     chevron: '<path d="m9 6 6 6-6 6"/>',
     'chevron-left': '<path d="m15 6-6 6 6 6"/>',
+    'chevron-right': '<path d="m9 6 6 6-6 6"/>',
     'chevron-down': '<path d="m6 9 6 6 6-6"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
     key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/>',
@@ -58,7 +59,12 @@
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
     filter: '<path d="M22 3H2l8 9.5V19l4 2v-8.5z"/>',
-    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>'
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+    sparkles: '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/>',
+    tick: '<path d="M20 6 9 17l-5-5"/>',
+    copy: '<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    refresh: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>'
   };
 
   function injectSprite() {
@@ -69,8 +75,38 @@
     document.body.insertAdjacentHTML('afterbegin', s + '</svg>');
   }
 
+  function dur(name) {
+    var v = getComputedStyle(root).getPropertyValue(name).trim();
+    var ms = parseFloat(v) || 0;
+    if (/calc/.test(v) || !ms) { var probe = document.createElement('div'); probe.style.transitionDuration = 'var(' + name + ')'; document.body.appendChild(probe); ms = parseFloat(getComputedStyle(probe).transitionDuration) * 1000; probe.remove(); }
+    return ms;
+  }
+  function closeDialog(d) {
+    if (!d || !d.open) return;
+    d.classList.add('is-closing');
+    setTimeout(function () { d.classList.remove('is-closing'); d.close(); }, dur('--dur-fast'));
+  }
+  /* Toast: CTMS.toast('Saved') */
+  function toast(msg) {
+    var stack = document.querySelector('.toast-stack');
+    if (!stack) { stack = document.createElement('div'); stack.className = 'toast-stack'; stack.setAttribute('role', 'status'); stack.setAttribute('aria-live', 'polite'); document.body.appendChild(stack); }
+    var t = document.createElement('div');
+    t.className = 'toast-item';
+    t.innerHTML = '<svg><use href="#i-check"/></svg><span></span><button class="icon-btn" aria-label="Dismiss" style="width:28px;height:28px"><svg style="width:16px;height:16px"><use href="#i-close"/></svg></button>';
+    t.querySelector('span').textContent = msg;
+    function leave() { t.classList.add('is-leaving'); setTimeout(function () { t.remove(); }, dur('--dur-base')); }
+    t.querySelector('button').onclick = leave;
+    stack.appendChild(t);
+    setTimeout(leave, 4000);
+  }
+  window.CTMS = { toast: toast, closeDialog: closeDialog };
+
   document.addEventListener('DOMContentLoaded', function () {
     injectSprite();
+    document.querySelectorAll('dialog').forEach(function (d) {
+      d.addEventListener('cancel', function (e) { e.preventDefault(); closeDialog(d); });
+      d.addEventListener('click', function (e) { if (e.target === d) closeDialog(d); });
+    });
     setTheme(root.getAttribute('data-theme'));
 
     document.addEventListener('click', function (e) {
@@ -78,6 +114,14 @@
       if (!t) return;
       var a = t.getAttribute('data-action');
       var app = document.querySelector('.app');
+      if (a === 'dialog-open') { var dlg = document.getElementById(t.getAttribute('data-target')); if (dlg) { dlg.showModal(); var f = dlg.querySelector('input, [autofocus]'); if (f) f.focus(); } }
+      if (a === 'dialog-close') closeDialog(t.closest('dialog'));
+      if (a === 'toast') toast(t.getAttribute('data-message') || 'Saved');
+      if (a === 'popover') {
+        var pop = document.getElementById(t.getAttribute('aria-controls'));
+        var show = pop.hidden;
+        pop.hidden = !show; t.setAttribute('aria-expanded', String(show));
+      }
       if (a === 'theme') setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
       if (a === 'collapse' && app) {
         var c = app.classList.toggle('is-collapsed');
@@ -110,10 +154,48 @@
     });
 
     document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        var pal = document.querySelector('dialog.palette');
+        if (pal) { e.preventDefault(); pal.showModal(); var pi = pal.querySelector('input'); if (pi) pi.focus(); }
+      }
       if (e.key === 'Escape') {
+        document.querySelectorAll('.popover:not([hidden])').forEach(function (p) { p.hidden = true; });
         var app = document.querySelector('.app.nav-open');
         if (app) app.classList.remove('nav-open');
       }
+    });
+
+    /* Tabs with a sliding indicator: <div class="tabs" data-tabs role="tablist"> with
+       <a class="tab" role="tab" aria-controls="panel-id">; panels use class="tab-panel" */
+    function placeIndicator(tabs) {
+      var sel = tabs.querySelector('.tab[aria-selected="true"]'), ind = tabs.querySelector('.tab-indicator');
+      if (!sel || !ind) return;
+      ind.style.width = sel.offsetWidth + 'px';
+      ind.style.transform = 'translateX(' + (sel.offsetLeft - tabs.scrollLeft) + 'px)';
+    }
+    document.querySelectorAll('.tabs[data-tabs]').forEach(function (tabs) {
+      var ind = document.createElement('span');
+      ind.className = 'tab-indicator'; ind.setAttribute('aria-hidden', 'true');
+      tabs.appendChild(ind); tabs.classList.add('has-indicator');
+      requestAnimationFrame(function () { placeIndicator(tabs); });
+      tabs.addEventListener('click', function (e) {
+        var t = e.target.closest('.tab'); if (!t) return;
+        e.preventDefault();
+        tabs.querySelectorAll('.tab').forEach(function (x) {
+          var on = x === t;
+          x.setAttribute('aria-selected', String(on));
+          var panel = x.getAttribute('aria-controls') && document.getElementById(x.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+        placeIndicator(tabs);
+      });
+      window.addEventListener('resize', function () { placeIndicator(tabs); });
+    });
+
+    /* Images fade in once loaded: <img class="img-fade"> */
+    document.querySelectorAll('img.img-fade').forEach(function (img) {
+      function done() { img.classList.add('is-loaded'); }
+      if (img.complete && img.naturalWidth) done(); else img.addEventListener('load', done);
     });
 
     /* One-time-code inputs: auto-advance and paste support */

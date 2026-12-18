@@ -2,7 +2,7 @@
 
 Rules for CTMS websites, client portals, internal tools, landing pages and email templates. Values come from the [brand kit](../brand-assets/README.md). Working examples of every pattern are in [`templates/`](../templates/README.md).
 
-**Contents:** [Principles](#principles) · [Layout](#layout-and-spacing) · [Color use](#color-use) · [Type use](#type-use) · [Buttons](#buttons) · [Forms](#forms) · [Navigation](#navigation) · [Sign-in](#sign-in-pages) · [Action items](#action-items-and-status) · [Mobile](#mobile) · [Dark mode](#light-and-dark-mode) · [Icons and images](#icons-and-imagery) · [Copy](#copy-and-voice) · [Avoid](#avoid) · [Accessibility](#accessibility-checklist) · [Email](#email-templates) · [White label](#white-label) · [Review checklist](#review-checklist)
+**Contents:** [Principles](#principles) · [Layout](#layout-and-spacing) · [Color use](#color-use) · [Type use](#type-use) · [Buttons](#buttons) · [Forms](#forms) · [Navigation](#navigation) · [Sign-in](#sign-in-pages) · [Action items](#action-items-and-status) · [Mobile](#mobile) · [Dark mode](#light-and-dark-mode) · [Icons and images](#icons-and-imagery) · [Copy](#copy-and-voice) · [Motion](#motion) · [Liquid glass](#liquid-glass) · [Avoid](#avoid) · [Accessibility](#accessibility-checklist) · [Email](#email-templates) · [White label](#white-label) · [Review checklist](#review-checklist)
 
 ---
 
@@ -198,6 +198,93 @@ Template: [`signin.html`](../templates/signin.html). Open `signin.html#mfa`, `#f
 
 ---
 
+## Motion
+
+Live examples: [`templates/motion.html`](../templates/motion.html). Classes: [`templates/assets/ctms-motion.css`](../templates/assets/ctms-motion.css).
+
+Motion has three jobs only: **confirm** an action (pressed, saved), **connect** a change to its cause (menu opens from its button, panel follows its tab), and **show progress** (loading, AI working). If an animation does none of these, remove it.
+
+### Tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `--dur-instant` | 80 ms | Press feedback, color on press |
+| `--dur-fast` | 120 ms | Hover, focus, toggles, leaving elements |
+| `--dur-base` | 180 ms | Menus, dropdowns, tabs, dialogs, tooltips |
+| `--dur-slow` | 260 ms | Drawers, accordions, toasts, success check |
+| `--dur-slower` | 400 ms | Large surfaces, image zoom. Nothing longer, except loops |
+| `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Things that enter |
+| `--ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | Things that leave (and leave faster than they entered) |
+| `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Things that move or change on screen |
+
+`--motion-scale` multiplies every duration. Set it to `0` to switch motion off in an app setting; `motion.html` uses `5` for slow-motion review.
+
+### Rules
+
+1. Animate only `transform` and `opacity` (plus color and box-shadow for hover and focus). Never animate width, height, top or left on large elements; use `grid-template-rows` for accordions.
+2. Move 2 to 8 px. Scale between 0.96 and 1.03. Nothing travels across the screen.
+3. No bounce, overshoot, spring, ripple, shake, parallax or scroll-triggered reveals.
+4. Loops only for loaders and the AI working state. They stop as soon as the work ends.
+5. At most one ambient background animation per page, behind the hero only, 20 s or longer per cycle.
+6. Nothing flashes more than 3 times per second (WCAG 2.3.1).
+7. **Reduced motion:** with `prefers-reduced-motion: reduce`, movement stops and transitions become instant. Spinners keep a slow spin; dots and the AI star only pulse in opacity; shimmer and drifting backgrounds stop. Test with the "Simulate reduced motion" switch on `motion.html`.
+8. Motion never carries information alone. A saved state also shows text ("Saved") or an icon that stays.
+
+### Patterns
+
+| Element | Motion |
+|---|---|
+| Button | Press: scale 0.98 in 80 ms. Hover: color in 120 ms. Loading: spinner inside the button after 300 ms, width unchanged. Success: check draws in 260 ms, back after 1.5 s |
+| Tabs | Indicator slides in 180 ms. New panel fades and rises 4 px. Old panel hides at once |
+| Input fields | Border and focus ring in 120 ms. Error text fades up under the field in 180 ms. No shaking, no red flash. Validate on blur or submit, not while typing |
+| Radio, checkbox, switch | Radio dot and check mark scale in over 180 ms. Switch thumb slides 180 ms |
+| Search | Results fade up 180 ms after a 150 to 250 ms typing pause. Spinner in place of the clear button while loading. At most 8 results, match highlighted |
+| Dialog and command palette | Scale 0.96 to 1 and fade in 180 ms; leave in 120 ms. Backdrop fades. Only open on user action |
+| Popover, dropdown | Fade and drop 4 px in 180 ms; close in 120 ms |
+| Tooltip | Appears after a 300 ms hover delay, fades in 120 ms |
+| Toast | Slides in 8 px and fades in 260 ms. Stays 4 s. Can be dismissed |
+| Accordion | Height 260 ms, chevron turns 180 ms |
+| Hover | Clickable cards lift 2 px with a soft shadow. Rows and nav items change background only |
+| Images | Clickable image zooms 1.03 inside a fixed frame in 400 ms. Images fade in on load in 260 ms; reserve the space with width and height |
+| Theme and page change | Theme icon turns in 260 ms. Pages cross-fade with View Transitions where supported |
+
+### Loading
+
+| Wait | Show |
+|---|---|
+| Under 300 ms | Nothing |
+| 300 ms to 1 s | Spinner in the button or field |
+| 1 to 4 s | Skeleton in the shape of the content |
+| 4 to 10 s | Progress bar with words ("Exporting 3 of 12 reports") |
+| Over 10 s | Progress, an estimate and a Cancel button. Let the user leave and notify them when done |
+
+Give every loader `role="status"` or `role="progressbar"` and a text label. A determinate bar never moves backward.
+
+### AI star
+
+The sparkle icon (`sparkles` in the icon set) marks an action or a result made by AI.
+
+- **Idle:** static. **Working:** the star breathes and turns 12°, sparks twinkle, and a text label says what is happening ("Summarizing ticket"). **Done:** static again.
+- Mark AI output with a static star or an "AI summary" label, and give the user a way to edit or undo it.
+- Do not loop the star at rest, use rainbow or gradient text, or put sparkles on features that are not AI.
+
+## Liquid glass
+
+Live example: [`templates/liquid-glass.html`](../templates/liquid-glass.html). It uses [quickLiquid](https://github.com/amarnath3003/quickLiquid) (MIT), vendored in [`templates/vendor/quick-liquid/`](../templates/vendor/quick-liquid/), which bends the backdrop at the glass rim. Browsers without live refraction (Safari, Firefox) get a CSS frost from the same markup.
+
+| Use it for | Do not use it for |
+|---|---|
+| 1 to 3 floating controls per screen: nav pill, media or map controls, status chip | Body text, tables, forms, long content |
+| Heroes and marketing areas over a photo, video or brand gradient | Every card on a page, or glass on a plain background |
+| Premium client portals and sign-in heroes | Glass stacked on glass, glass in scrolling lists, email, print |
+
+- Text on glass needs 4.5:1 against the brightest point of the backdrop that can pass behind it. Keep a tint of at least 45% under text.
+- Primary actions stay solid accent. Glass is for secondary controls.
+- Every glass control has a visible focus outline (2 px white, 2 px offset).
+- With "reduce transparency" on, surfaces become solid. quickLiquid follows reduced motion and reduced transparency by default (`respectPreferences: true`).
+- Use `quality: "medium"` for repeated controls and `"high"` for one focal surface. Call `destroy()` when a view unmounts.
+- The page must look finished with the script blocked: the CSS frost (`.lg`) is the baseline.
+
 ## Avoid
 
 Patterns that make a page look generic, cluttered or untrustworthy. Check every new page against this list before review. Each item says what to do instead.
@@ -214,7 +301,7 @@ Patterns that make a page look generic, cluttered or untrustworthy. Check every 
 | Five or more colors fighting for attention | Neutrals, one accent (CTMS Red or the client's brand), and status colors only where they mean status |
 | Gray text on a colored background | Text in white or a tint of the background color, checked for contrast |
 | Pure black `#000` pages with pure white text in dark mode | CTMS Dark `#171717` with `#F2F2F2` text |
-| Glassmorphism (frosted, blurred, see-through cards) | Solid surfaces. A light blur is acceptable only on a sticky header |
+| Frosted, see-through cards everywhere, or glass behind body text | Solid surfaces for content. Glass only on a few floating controls over imagery, as in [Liquid glass](#liquid-glass) |
 
 ### Typography
 
@@ -273,7 +360,8 @@ Patterns that make a page look generic, cluttered or untrustworthy. Check every 
 
 | Avoid | Do instead |
 |---|---|
-| Fade-in or slide-in animation on every block as it scrolls into view | No scroll animation. Use motion only to show a change of state (menu opens, item saved) and respect `prefers-reduced-motion` |
+| Fade-in or slide-in animation on every block as it scrolls into view | No scroll animation. Use motion only to show a change of state (menu opens, item saved). See [Motion](#motion) |
+| Bouncy, springy or long animations; sparkles and glows for decoration | Short ease-out movements from the [motion tokens](#motion). The AI star moves only while AI is working |
 | Animated number counters | Static numbers |
 | 50 or more items on one screen with no grouping | Show 6 to 9 items first with a "Show all" control, or group them with headings, tabs or filters |
 | Three or more buttons in one section | At most one primary and one secondary button per section |
@@ -355,4 +443,5 @@ Before a site, page or template goes live:
 - [ ] Works at 360 px wide and on a real phone.
 - [ ] Passes the accessibility checklist above.
 - [ ] Copy follows the voice rules and shows a way to reach a person.
+- [ ] Motion uses the tokens, stops with reduced motion, and nothing loops except loaders and AI status.
 - [ ] Nothing from the [Avoid](#avoid) list, and the page passes the quick test.
