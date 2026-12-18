@@ -7,6 +7,7 @@ Colors, type, logos and design tokens for CTMS websites, apps, documents and mar
 | [`colors/`](colors/) | One PNG swatch per color, palette sheets, theme map and contrast sheet |
 | [`logos/`](logos/) | Tightly cropped SVG and PNG logos for UI use, and the logo-on-backgrounds sheet |
 | [`typography/`](typography/) | Type specimen PNG |
+| [`icons/`](icons/README.md) | 356 outline icons (SVG files, sprite, JSON, contact sheet) in one consistent style |
 | [`fonts/`](fonts/) | Open Sans TTF files (Regular, SemiBold, Bold) and the SIL Open Font License |
 | [`tokens/`](tokens/) | `ctms-tokens.css` (CSS variables, light and dark) and `ctms-colors.json` (color data) |
 
@@ -141,6 +142,14 @@ They follow the same year folders and file names as [`Logo/main/<YYYY>/`](../Log
 - Keep clear space equal to the height of the "C" in CTMS on all sides.
 - Minimum size: 80 px wide on screen, 1 inch in print. Below that, use the mark alone.
 - The full usage rules are in the main [README](../README.md#logo-usage-guidelines).
+
+---
+
+## Icons
+
+<p align="center"><img src="icons/icon-sheet.png" alt="CTMS icon set contact sheet" width="700"></p>
+
+356 outline icons on a 24 px grid with a 2 px round stroke, grouped into security, network, cloud and backup, devices, support, users, business, files, interface and status. Source: Lucide (ISC license). See the [icon README](icons/README.md) for files, sizes and rules, and [`templates/icons.html`](../templates/icons.html) to search and copy.
 
 ---
 

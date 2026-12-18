@@ -177,7 +177,7 @@ Template: [`signin.html`](../templates/signin.html). Open `signin.html#mfa`, `#f
 
 ## Icons and imagery
 
-- **Icons:** 24 px grid, 2 px stroke, rounded ends and joins (the set in `templates/assets/ctms.js` follows this). 20 px in navigation, 18 px in buttons. Icons inherit text color. Icon-only buttons need an `aria-label`.
+- **Icons:** use only the [CTMS icon set](../brand-assets/icons/README.md) (356 icons, browse in [`icons.html`](../templates/icons.html)). 24 px grid, 2 px stroke, rounded ends, no fill. 20 px in navigation, 18 px in buttons. Icons inherit text color. Use one icon per meaning across products. Icon-only buttons need an `aria-label`. Do not mix in filled, duotone or emoji icons.
 - **Feature icons** sit in a 44 px tile with Red Tint background and red icon.
 - **Photos:** real CTMS team and offices first (`img/`). Natural light, people at work, no heavy filters. Do not crop executive photos without permission.
 - **Illustration:** do not mix illustration styles. The CTMS mark may appear as a large, low-opacity watermark on dark panels (5% white).

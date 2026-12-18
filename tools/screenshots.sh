@@ -21,6 +21,7 @@ declare -A SIZE=(
   [light-dark]=1440x1000
   [mobile]=1440x2000
   [mobile-app]=500x900
+  [icons]=1440x1000
 )
 PAGES=("${@:-${!SIZE[@]}}")
 
