@@ -92,6 +92,12 @@ CTMS is a **Microsoft Solutions Partner**, authorized to deliver and support the
 
 ---
 
+## Trademark
+
+USPTO trademark record: [Serial No. 99914879](https://tmsearch.uspto.gov/search/search-results/99914879)
+
+---
+
 ## Media & Press Contact
 
 For partnership inquiries, media requests, or brand asset permissions:
