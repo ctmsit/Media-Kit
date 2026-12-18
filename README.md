@@ -71,15 +71,13 @@ The full palette (red tones, neutrals, status colors, light and dark themes), PN
 
 ## What's in this kit
 
-**Version:** 1.0.0 ([changelog](CHANGELOG.md))
-
 **Live site:** https://ctmsit.github.io/Media-Kit/ (templates in both themes and both versions, motion, liquid glass, icons, white label). It is published from `main` by GitHub Pages.
 
 | Folder | Contents |
 |---|---|
 | [`Logo/`](Logo/README.md) | Official logo files, standardized app logos in `Logo/main/`, 2027 PNG and SVG masters |
 | [`brand-assets/`](brand-assets/README.md) | Brand kit: color palette and PNG swatches, contrast sheet, type specimen, Saira and Open Sans fonts, 356-icon set, cropped UI logos, design tokens (CSS and JSON) |
-| [`style-guide/`](style-guide/README.md) | Style guide for sites and templates: layout, color and type use, buttons, forms, navigation, sign-in, mobile, dark mode, copy, email, Standard and Liquid Glass versions, motion, liquid glass, an Avoid list, accessibility, white label |
+| [`style-guide/`](style-guide/README.md) | Style guide for sites and templates: layout, color and type use, buttons, forms, navigation, sign-in, mobile, dark mode, copy, Standard and Liquid Glass versions, motion, liquid glass, an Avoid list, accessibility, white label |
 | [`templates/`](templates/README.md) | HTML samples: top bar nav, sidebar nav, sign-in, mobile views, light/dark mode, components, icon gallery, motion examples, liquid glass, white-label (client-branded) set, with screenshots |
 | [`img/`](Brand-Assets.md#executive-officers) | Banner and executive photos |
 | [`tools/`](tools/) | Scripts that regenerate the brand PNGs and template screenshots |

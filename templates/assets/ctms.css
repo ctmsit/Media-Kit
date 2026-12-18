@@ -336,26 +336,3 @@ dialog.palette::backdrop { background: rgb(0 0 0 / 0.35); }
 .sample-bar { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4); background: var(--ctms-neutral-900); color: var(--ctms-neutral-300); font-size: var(--fs-xs); }
 .sample-bar a { color: #fff; }
 .sample-bar .spacer { flex: 1; }
-
-/* ---------- Media kit chrome (sample pages only) ----------
-   .kit-bar: header strip with the view toggle. .kit-footer: Report Issue - vX.Y.Z (Teams Hub pattern). */
-.kit-bar { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: 6px var(--sp-4); background: var(--ctms-neutral-900); color: var(--ctms-neutral-300); font: 600 12px/1 var(--font-sans); position: relative; z-index: 45; }
-.kit-bar .kit-home { color: #fff; text-decoration: none; margin-right: auto; }
-.kit-bar .kit-home:hover { text-decoration: underline; }
-.kit-seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px; background: rgb(255 255 255 / 0.08); }
-.kit-seg button { border: 0; background: transparent; color: var(--ctms-neutral-300); font: inherit; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
-.kit-seg button:hover { color: #fff; }
-.kit-seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-.kit-seg button:focus-visible, .kit-footer button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-.kit-footer { display: flex; justify-content: center; align-items: center; gap: 6px; padding: var(--sp-4); font-size: var(--fs-xs); color: var(--text-subtle); border-top: 1px solid var(--border); background: var(--bg); }
-.kit-footer button { border: 0; background: none; padding: 4px 2px; font: inherit; color: var(--text-muted); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-.kit-footer button:hover { color: var(--accent-text); }
-.kit-support-prefill { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--radius-sm); background: var(--surface-2); font-size: var(--fs-xs); }
-.kit-support-prefill span { display: block; color: var(--text-subtle); }
-.kit-support-prefill strong { display: block; overflow-wrap: anywhere; }
-.kit-changelog { max-height: 60vh; overflow-y: auto; font-size: var(--fs-sm); }
-.kit-changelog h2 { font-size: var(--fs-lg); margin-top: var(--sp-4); }
-.kit-changelog ul { padding-left: 1.2em; }
-@media (max-width: 640px) { .kit-bar .kit-home { width: 100%; margin-bottom: 4px; } }
-@media print { .kit-bar, .kit-footer { display: none; } }
-.is-shot .kit-bar, .is-shot .kit-footer { display: none; }

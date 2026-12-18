@@ -1,7 +1,7 @@
 /*
  * CTMS Liquid Glass version.
  * Turn it on with <html data-look="glass"> (ctms.js sets it from ?look=glass, the saved choice,
- * or the view toggle in the kit bar). Without the attribute, the Standard (solid) version is used.
+ * or the Version switch). Without the attribute, the Standard (solid) version is used.
  *
  * Rule of the Liquid Glass version: navigation and overlays are glass; content stays solid.
  *   Glass:  top bar, app header, sidebar, dropdowns, popovers, search results, dialogs,
@@ -45,7 +45,7 @@ html[data-look="glass"] body {
 }
 
 /* Glass surfaces */
-html[data-look="glass"] :is(.topbar, .app-header, .sidebar, .mobile-menu, .tabbar, .toast-item) {
+html[data-look="glass"] :is(.topbar, .app-header, .sidebar, .mobile-menu, .tabbar, .look-switch, .toast-item) {
   background: var(--glass-bg);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
@@ -85,10 +85,10 @@ html[data-look="glass"] :is(.card, .table-wrap) { border-color: color-mix(in srg
 
 /* Without backdrop-filter support or with "reduce transparency", glass becomes solid */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html[data-look="glass"] :is(.topbar, .app-header, .sidebar, .mobile-menu, .tabbar, .toast-item, .dropdown, .popover, .search-box .search-results, dialog.dialog, dialog.palette) { background: var(--surface); }
+  html[data-look="glass"] :is(.topbar, .app-header, .sidebar, .mobile-menu, .tabbar, .look-switch, .toast-item, .dropdown, .popover, .search-box .search-results, dialog.dialog, dialog.palette) { background: var(--surface); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  html[data-look="glass"] :is(.topbar, .app-header, .sidebar, .mobile-menu, .tabbar, .toast-item, .dropdown, .popover, .search-box .search-results, dialog.dialog, dialog.palette) { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html[data-look="glass"] :is(.topbar, .app-header, .sidebar, .mobile-menu, .tabbar, .look-switch, .toast-item, .dropdown, .popover, .search-box .search-results, dialog.dialog, dialog.palette) { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
   html[data-look="glass"] :is(.topbar.is-dark, .sidebar.is-dark) { background: var(--ctms-neutral-900); }
 }
 
@@ -96,3 +96,12 @@ html[data-look="glass"] :is(.card, .table-wrap) { border-color: color-mix(in srg
 [data-liquid] > .ql-content { display: inherit; gap: inherit; align-items: inherit; justify-content: inherit; grid-template-columns: inherit; width: 100%; }
 html.ql-live [data-liquid] { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 html.ql-live [data-liquid] > .ql-tint { background: var(--glass-bg) !important; }
+
+/* ---------- Version switch (sample pages) ---------- */
+.look-switch { position: fixed; left: 50%; translate: -50% 0; bottom: calc(16px + var(--look-switch-offset, 0px)); z-index: 80; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg); font: 600 12px/1 var(--font-sans); }
+.look-switch span { align-self: center; padding: 0 8px 0 10px; color: var(--text-subtle); }
+.look-switch button { border: 0; background: transparent; color: var(--text-muted); font: inherit; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+.look-switch button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.look-switch button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+@media print { .look-switch { display: none; } }
+.is-shot .look-switch { display: none; }
