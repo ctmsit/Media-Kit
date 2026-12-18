@@ -7,7 +7,7 @@ Outputs:
   brand-assets/colors/palette-full.png       every color on one sheet
   brand-assets/colors/theme-light-vs-dark.png semantic tokens in both themes
   brand-assets/colors/contrast-pairs.png     approved and rejected text/background pairs
-  brand-assets/typography/type-specimen.png  Plus Jakarta Sans (headings) and Open Sans (body) with the type scale
+  brand-assets/typography/type-specimen.png  Saira (headings) and Open Sans (body) with the type scale
   brand-assets/logos/logo-on-backgrounds.png approved logo and background pairs
 
 Usage: python3 tools/build_brand_pngs.py
@@ -33,7 +33,7 @@ RED = "#A70200"
 
 def font(weight, size):
     name = {"regular": "OpenSans-Regular.ttf", "semibold": "OpenSans-SemiBold.ttf", "bold": "OpenSans-Bold.ttf",
-            "h-semibold": "PlusJakartaSans-SemiBold.ttf", "h-bold": "PlusJakartaSans-Bold.ttf"}[weight]
+            "h-semibold": "Saira-SemiBold.ttf", "h-bold": "Saira-Bold.ttf"}[weight]
     return ImageFont.truetype(str(FONTS / name), size)
 
 
@@ -281,9 +281,9 @@ def type_sheet(out):
     W, H = 1600, 1500
     img = Image.new("RGBA", (W, H), WHITE)
     d = ImageDraw.Draw(img)
-    y = header(img, d, "Typography: Plus Jakarta Sans and Open Sans", "Plus Jakarta Sans for headings and big numbers. Open Sans for body text and UI. Both free under the SIL Open Font License.")
-    weights = [("Plus Jakarta Sans", "Bold 700 · headings H1 to H4", "h-bold"),
-               ("Plus Jakarta Sans", "SemiBold 600 · stat numbers", "h-semibold"),
+    y = header(img, d, "Typography: Saira and Open Sans", "Saira for headings and big numbers. Open Sans for body text and UI. Both free under the SIL Open Font License.")
+    weights = [("Saira", "Bold 700 · headings H1 to H4", "h-bold"),
+               ("Saira", "SemiBold 600 · stat numbers", "h-semibold"),
                ("Open Sans", "Regular 400 · body text", "regular"),
                ("Open Sans", "SemiBold 600 · buttons, labels, nav", "semibold")]
     x = 64
@@ -309,7 +309,7 @@ def type_sheet(out):
         fill = RED if name == "Eyebrow" else DARK
         d.text((330, y + 44), sample, font=font(wgt, size * 1.6 if size < 30 else size * 1.25), fill=fill, anchor="lm")
         y += 92
-    d.text((64, y + 30), "Web: --font-heading: 'Plus Jakarta Sans'  ·  --font-sans: 'Open Sans'  (fallback Segoe UI, Arial).   Office: install both from brand-assets/fonts/.", font=font("regular", 18), fill=MUTED)
+    d.text((64, y + 30), "Web: --font-heading: 'Saira'  ·  --font-sans: 'Open Sans'  (fallback Segoe UI, Arial).   Office: install both from brand-assets/fonts/.", font=font("regular", 18), fill=MUTED)
     footer(d, W, H)
     img.convert("RGB").save(out, optimize=True)
 

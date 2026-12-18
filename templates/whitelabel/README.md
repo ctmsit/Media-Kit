@@ -59,7 +59,7 @@ Hover, pressed, tint and focus-ring colors are mixed from these values in `white
 - **Two brand colors:** pick one for the primary role. Use the second only in the logo and imagery. Do not add a second accent to the UI.
 - **Dark mode:** never just reuse the light-mode values. Check `--brand-text-dark` and `--brand-primary-dark` against `#171717`.
 - **Logos:** get a light-background and a dark-background version from the client. Do not recolor or invert a logo with CSS.
-- **Type:** use the client's web font if they hold a web license. Otherwise use Open Sans for headings and body. Plus Jakarta Sans is the CTMS heading font: do not use it for client brands. Heading and body fonts may differ; keep the CTMS type scale.
+- **Type:** use the client's web font if they hold a web license. Otherwise use Open Sans for headings and body. Saira is the CTMS heading font: do not use it for client brands. Heading and body fonts may differ; keep the CTMS type scale.
 - **Credit:** "Supported by CTMS" or "Website and IT support by CTMS", small, in the footer or on the sign-in page only.
 - Everything in the style guide's [Avoid](../../style-guide/README.md#avoid) list applies to client work too.
 

@@ -8,7 +8,7 @@ Colors, type, logos and design tokens for CTMS websites, apps, documents and mar
 | [`logos/`](logos/) | Tightly cropped SVG and PNG logos for UI use, and the logo-on-backgrounds sheet |
 | [`typography/`](typography/) | Type specimen PNG |
 | [`icons/`](icons/README.md) | 356 outline icons (SVG files, sprite, JSON, contact sheet) in one consistent style |
-| [`fonts/`](fonts/) | Plus Jakarta Sans (SemiBold, Bold) and Open Sans (Regular, SemiBold, Bold) TTF files, with their SIL Open Font Licenses |
+| [`fonts/`](fonts/) | Saira (SemiBold, Bold) and Open Sans (Regular, SemiBold, Bold) TTF files, with their SIL Open Font Licenses |
 | [`tokens/`](tokens/) | `ctms-tokens.css` (CSS variables, light and dark) and `ctms-colors.json` (color data) |
 
 ---
@@ -91,39 +91,39 @@ CMYK values are calculated from RGB. For print jobs, ask the printer for a proof
 
 ## Typography
 
-<p align="center"><img src="typography/type-specimen.png" alt="Plus Jakarta Sans and Open Sans type specimen" width="900"></p>
+<p align="center"><img src="typography/type-specimen.png" alt="Saira and Open Sans type specimen" width="900"></p>
 
 CTMS uses two families (decided 2026-12-18):
 
-- **Plus Jakarta Sans** for headings (H1 to H4) and stat numbers. It gives headings a clear difference from body text.
+- **Saira** for headings (H1 to H4) and stat numbers. Its squared letters (note the S) match the CTMS logo wordmark and set headings clearly apart from body text.
 - **Open Sans** for body text, buttons, labels, navigation and forms. This matches the body text on www.ctmsit.com.
 
-Do not use Plus Jakarta Sans for paragraphs or UI labels, and do not use a third family.
+Do not use Saira for paragraphs or UI labels, and do not use a third family.
 
 | Role | Font | Weight | Size (web) |
 |---|---|---|---|
-| H1 | Plus Jakarta Sans | Bold 700 | 36 to 48 px, line height 1.2, letter spacing -0.02em |
-| H2 | Plus Jakarta Sans | Bold 700 | 32 px, letter spacing -0.01em |
-| H3 | Plus Jakarta Sans | Bold 700 | 24 px |
-| H4 | Plus Jakarta Sans | Bold 700 | 20 px |
-| Stat number | Plus Jakarta Sans | Bold 700 | 32 px |
+| H1 | Saira | Bold 700 | 36 to 48 px, line height 1.2, letter spacing -0.01em |
+| H2 | Saira | Bold 700 | 32 px |
+| H3 | Saira | Bold 700 | 24 px |
+| H4 | Saira | Bold 700 | 20 px |
+| Stat number | Saira | Bold 700 | 32 px |
 | Lead | Open Sans | Regular 400 | 18 px, line height 1.6 |
 | Body | Open Sans | Regular 400 | 16 px, line height 1.6 |
 | UI label, button, nav | Open Sans | SemiBold 600 | 14 px |
 | Eyebrow | Open Sans | Bold 700 | 12 px, uppercase, letter spacing 0.12em |
 
 ```css
---font-heading: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+--font-heading: 'Saira', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
 --font-sans:    'Open Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
 ```
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Saira:wght@600;700&display=swap" rel="stylesheet">
 ```
 
-For Word, PowerPoint and email, install the TTF files from [`fonts/`](fonts/). Where the fonts are not available (for example, in Outlook email), the fallback is Segoe UI, then Arial. Both fonts are free under the SIL Open Font License: [Open Sans](fonts/OFL.txt), [Plus Jakarta Sans](fonts/OFL-PlusJakartaSans.txt).
+For Word, PowerPoint and email, install the TTF files from [`fonts/`](fonts/). Where the fonts are not available (for example, in Outlook email), the fallback is Segoe UI, then Arial. Both fonts are free under the SIL Open Font License: [Open Sans](fonts/OFL.txt), [Saira](fonts/OFL-Saira.txt).
 
 ---
 

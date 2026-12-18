@@ -151,7 +151,7 @@
         <h4>Logos and type</h4>
         <ul>
           <li>Get a version of the logo for light backgrounds and one for dark. Do not invert a logo with CSS.</li>
-          <li>Use the client's web font if they have a license for it. If not, use Open Sans. Plus Jakarta Sans is the CTMS heading font, so do not use it for clients.</li>
+          <li>Use the client's web font if they have a license for it. If not, use Open Sans. Saira is the CTMS heading font, so do not use it for clients.</li>
           <li>Keep the "Supported by CTMS" credit small and in the footer or sign-in page only.</li>
         </ul>
       </div>
@@ -253,5 +253,10 @@
     build(hexIn.value);
   })();
   </script>
+  <div class="look-switch" role="group" aria-label="Design version" data-liquid>
+    <span>Version</span>
+    <button type="button" data-action="look" data-look="standard" aria-pressed="true">Standard</button>
+    <button type="button" data-action="look" data-look="glass" aria-pressed="false">Liquid Glass</button>
+  </div>
 </body>
 </html>

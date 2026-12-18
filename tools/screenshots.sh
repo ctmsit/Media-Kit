@@ -3,6 +3,7 @@
 # Usage: tools/screenshots.sh                      (all pages, both themes)
 #        tools/screenshots.sh signin               (one page)
 #        BRAND=brightline tools/screenshots.sh whitelabel/site   (white-label page with another brand)
+#        LOOK=glass tools/screenshots.sh topbar-nav   (Liquid Glass version, saved as <page>-glass-<theme>.png)
 # Needs: chromium (or set CHROME=/path/to/chrome), python3.
 set -euo pipefail
 
@@ -44,9 +45,9 @@ for page in "${PAGES[@]}"; do
     "$CHROME" --headless=new --disable-gpu --hide-scrollbars --no-first-run \
       --user-data-dir="$PROFILE" --force-device-scale-factor=1 \
       --window-size="${size/x/,}" --virtual-time-budget=4000 \
-      --screenshot="$OUT/${page//\//-}-$theme.png" \
-      "http://127.0.0.1:$PORT/templates/$page.html?theme=$theme${BRAND:+&brand=$BRAND}" >/dev/null 2>&1
-    echo "$OUT/${page//\//-}-$theme.png"
+      --screenshot="$OUT/${page//\//-}${LOOK:+-$LOOK}-$theme.png" \
+      "http://127.0.0.1:$PORT/templates/$page.html?theme=$theme&look=${LOOK:-standard}&shot=1${BRAND:+&brand=$BRAND}" >/dev/null 2>&1
+    echo "$OUT/${page//\//-}${LOOK:+-$LOOK}-$theme.png"
   done
 done
 rm -rf "$PROFILE"

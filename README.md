@@ -58,7 +58,7 @@ The full palette (red tones, neutrals, status colors, light and dark themes), PN
 
 ### Typography
 
-**Plus Jakarta Sans** (SemiBold 600, Bold 700) for headings and stat numbers. **Open Sans** (Regular 400, SemiBold 600, Bold 700) for body and UI, matching www.ctmsit.com. Font files are in [`brand-assets/fonts/`](brand-assets/fonts/).
+**Saira** (SemiBold 600, Bold 700) for headings and stat numbers. **Open Sans** (Regular 400, SemiBold 600, Bold 700) for body and UI, matching www.ctmsit.com. Font files are in [`brand-assets/fonts/`](brand-assets/fonts/).
 
 ### Brand Voice
 
@@ -74,8 +74,8 @@ The full palette (red tones, neutrals, status colors, light and dark themes), PN
 | Folder | Contents |
 |---|---|
 | [`Logo/`](Logo/README.md) | Official logo files, standardized app logos in `Logo/main/`, 2027 PNG and SVG masters |
-| [`brand-assets/`](brand-assets/README.md) | Brand kit: color palette and PNG swatches, contrast sheet, type specimen, Plus Jakarta Sans and Open Sans fonts, 356-icon set, cropped UI logos, design tokens (CSS and JSON) |
-| [`style-guide/`](style-guide/README.md) | Style guide for sites and templates: layout, color and type use, buttons, forms, navigation, sign-in, mobile, dark mode, copy, motion, liquid glass, an Avoid list, accessibility, white label |
+| [`brand-assets/`](brand-assets/README.md) | Brand kit: color palette and PNG swatches, contrast sheet, type specimen, Saira and Open Sans fonts, 356-icon set, cropped UI logos, design tokens (CSS and JSON) |
+| [`style-guide/`](style-guide/README.md) | Style guide for sites and templates: layout, color and type use, buttons, forms, navigation, sign-in, mobile, dark mode, copy, Standard and Liquid Glass versions, motion, liquid glass, an Avoid list, accessibility, white label |
 | [`templates/`](templates/README.md) | HTML samples: top bar nav, sidebar nav, sign-in, mobile views, light/dark mode, components, icon gallery, motion examples, liquid glass, white-label (client-branded) set, with screenshots |
 | [`img/`](Brand-Assets.md#executive-officers) | Banner and executive photos |
 | [`tools/`](tools/) | Scripts that regenerate the brand PNGs and template screenshots |

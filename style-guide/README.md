@@ -2,7 +2,7 @@
 
 Rules for CTMS websites, client portals, internal tools, landing pages and email templates. Values come from the [brand kit](../brand-assets/README.md). Working examples of every pattern are in [`templates/`](../templates/README.md).
 
-**Contents:** [Principles](#principles) · [Layout](#layout-and-spacing) · [Color use](#color-use) · [Type use](#type-use) · [Buttons](#buttons) · [Forms](#forms) · [Navigation](#navigation) · [Sign-in](#sign-in-pages) · [Action items](#action-items-and-status) · [Mobile](#mobile) · [Dark mode](#light-and-dark-mode) · [Icons and images](#icons-and-imagery) · [Copy](#copy-and-voice) · [Motion](#motion) · [Liquid glass](#liquid-glass) · [Avoid](#avoid) · [Accessibility](#accessibility-checklist) · [Email](#email-templates) · [White label](#white-label) · [Review checklist](#review-checklist)
+**Contents:** [Principles](#principles) · [Versions](#versions-standard-and-liquid-glass) · [Layout](#layout-and-spacing) · [Color use](#color-use) · [Type use](#type-use) · [Buttons](#buttons) · [Forms](#forms) · [Navigation](#navigation) · [Sign-in](#sign-in-pages) · [Action items](#action-items-and-status) · [Mobile](#mobile) · [Dark mode](#light-and-dark-mode) · [Icons and images](#icons-and-imagery) · [Copy](#copy-and-voice) · [Motion](#motion) · [Liquid glass](#liquid-glass) · [Avoid](#avoid) · [Accessibility](#accessibility-checklist) · [Email](#email-templates) · [White label](#white-label) · [Review checklist](#review-checklist)
 
 ---
 
@@ -13,6 +13,57 @@ Rules for CTMS websites, client portals, internal tools, landing pages and email
 3. **Local and human.** Show real people and real phone numbers. Use photos of the actual team (see `img/`), not stock photos of people.
 4. **Same system everywhere.** The marketing site, the portal and internal tools use the same tokens, type and components.
 5. **Specific, not generic.** Every section is shaped by its content, not by a formula. See [Avoid](#avoid).
+
+---
+
+## Versions: Standard and Liquid Glass
+
+The design system has two versions. They share tokens, type, components, layouts and copy rules. Only the surfaces of navigation and overlays change.
+
+<p align="center"><img src="../templates/screenshots/sidebar-nav-light.png" alt="Client portal, Standard version" width="45%"> <img src="../templates/screenshots/sidebar-nav-glass-light.png" alt="Client portal, Liquid Glass version" width="45%"></p>
+<p align="center"><img src="../templates/screenshots/topbar-nav-dark.png" alt="Website, Standard version, dark" width="45%"> <img src="../templates/screenshots/topbar-nav-glass-dark.png" alt="Website, Liquid Glass version, dark" width="45%"></p>
+<p align="center"><em>Left: Standard. Right: Liquid Glass.</em></p>
+
+| | Standard | Liquid Glass |
+|---|---|---|
+| **Feel** | Solid, calm, plain. The default | Premium and modern, with depth |
+| **Use for** | Internal tools, admin screens, data-heavy apps, email, print, documents, anything that must work on old browsers or low-power devices | Marketing site, client portal, sign-in heroes, demos and sales material, executive dashboards |
+| **Page background** | `--bg`, flat | `--bg` with two soft ambient glows (accent and blue), fixed |
+| **Top bar** | Full width, solid `--surface`, bottom border | Floating rounded panel, 12 px from the edges, frosted glass |
+| **Sidebar** | Full height, solid, right border | Floating rounded panel, frosted glass |
+| **Dropdowns, popovers, search results** | Solid surface, shadow | Strong glass (84% light, 82% dark tint), shadow |
+| **Dialogs, command palette** | Solid surface | Strong glass; backdrop blurs 4 px |
+| **Toasts, mobile menu, mobile tab bar** | Solid | Glass |
+| **Cards, tables, forms, body text** | Solid | **Solid** (larger radius, softer border). Content is never on glass |
+| **Buttons** | Solid | Solid. Primary actions are never glass |
+| **Refraction (quickLiquid)** | None | Only on elements marked `data-liquid` (small floating controls) |
+| **Motion** | [Motion](#motion) rules | Same rules. Glass adds no extra animation |
+
+### Choose a version
+
+- Pick one version per product and keep it on every page. Do not mix versions within one app.
+- When in doubt, use **Standard**. Use **Liquid Glass** when the product is seen by clients or prospects and has visual content (brand gradients, imagery) for the glass to sit on.
+- White-label products may use either version. The glass picks up the client's accent color automatically.
+
+### Turn it on
+
+Liquid Glass is a layer on top of Standard, in [`templates/assets/ctms-glass.css`](../templates/assets/ctms-glass.css) (imported by `ctms.css`):
+
+```html
+<html lang="en" data-look="glass">        <!-- Liquid Glass; leave it out for Standard -->
+```
+
+- The sample pages set it with `?look=glass` or `?look=standard`, a saved choice (`ctms-look`), or the **Version** switch at the bottom of each page.
+- Add `data-liquid` to a small floating control (a nav pill, a status chip) to get real refraction from quickLiquid. `ctms.js` loads it only in the Liquid Glass version and only over http(s).
+- Screenshots of both versions: `tools/screenshots.sh` and `LOOK=glass tools/screenshots.sh` (saved as `<page>-glass-<theme>.png`).
+
+### Rules for the Liquid Glass version
+
+- Glass is for navigation and overlays only. Content stays on solid surfaces.
+- Text on glass needs 4.5:1 against the brightest point of the backdrop that can pass behind it. The glass tints (62% for bars, 84% for menus and dialogs in light mode) are set to meet this. Do not lower them.
+- With "reduce transparency" on, or in browsers without `backdrop-filter`, every glass surface turns solid. The page must still look finished.
+- Do not add more ambient glows, gradients or decoration to "make the glass show". The two glows in the page background are enough.
+- Test both themes. Dark glass needs the same contrast checks as light glass.
 
 ---
 
@@ -52,7 +103,7 @@ The dark hero and sign-in panel may use a soft red radial glow on CTMS Dark. Do 
 
 ## Type use
 
-- Two families: **Plus Jakarta Sans** for H1 to H4 and stat numbers (700). **Open Sans** for everything else: body 400; buttons, labels and nav 600; eyebrows 700. Use the tokens `--font-heading` and `--font-sans`.
+- Two families: **Saira** for H1 to H4 and stat numbers (700). **Open Sans** for everything else: body 400; buttons, labels and nav 600; eyebrows 700. Use the tokens `--font-heading` and `--font-sans`.
 - Body text is 16 px minimum on all devices. Line length 60 to 80 characters (about 640 to 720 px).
 - One H1 per page. Do not skip heading levels.
 - Headings use sentence case. Button labels may use title case to match the ctmsit.com CTAs ("Get a Free Assessment"). Keep one style per product. Use uppercase only for eyebrows and table headers.
@@ -270,6 +321,8 @@ The sparkle icon (`sparkles` in the icon set) marks an action or a result made b
 
 ## Liquid glass
 
+This section covers quickLiquid refraction on single controls. For the whole-page glass style, see [Versions](#versions-standard-and-liquid-glass).
+
 Live example: [`templates/liquid-glass.html`](../templates/liquid-glass.html). It uses [quickLiquid](https://github.com/amarnath3003/quickLiquid) (MIT), vendored in [`templates/vendor/quick-liquid/`](../templates/vendor/quick-liquid/), which bends the backdrop at the glass rim. Browsers without live refraction (Safari, Firefox) get a CSS frost from the same markup.
 
 | Use it for | Do not use it for |
@@ -414,7 +467,7 @@ Target WCAG 2.2 AA.
 - 600 px wide, single column, table layout, inline CSS.
 - White background, CTMS Dark text, one red button (white text, 4 px radius, 44 px tall).
 - Header: horizontal black logo PNG at 160 px wide on white, or the white logo on a `#171717` band.
-- Fonts: Plus Jakarta Sans headings and Open Sans body, with fallback Segoe UI, Arial. Most mail clients use the fallback.
+- Fonts: Saira headings and Open Sans body, with fallback Segoe UI, Arial. Most mail clients use the fallback.
 - Footer: address (847 Pier Dr., Akron, OH 44307), phone, unsubscribe link.
 - Do not rely on dark-mode CSS in email. Use logos with enough padding to read on both.
 
@@ -436,10 +489,10 @@ Client-branded sites and portals use the [white-label templates](../templates/wh
 
 Before a site, page or template goes live:
 
-- [ ] Uses `ctms-tokens.css` (or the same values), Plus Jakarta Sans for headings and Open Sans for the rest.
+- [ ] Uses `ctms-tokens.css` (or the same values), Saira for headings and Open Sans for the rest.
 - [ ] Logo from `Logo/main/` or `brand-assets/logos/`, not stretched, correct version for the background.
 - [ ] One primary button per view; labels are verbs.
-- [ ] Works and looks right in light and dark mode.
+- [ ] Works and looks right in light and dark mode, in the chosen version (Standard or Liquid Glass) only.
 - [ ] Works at 360 px wide and on a real phone.
 - [ ] Passes the accessibility checklist above.
 - [ ] Copy follows the voice rules and shows a way to reach a person.
