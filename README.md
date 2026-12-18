@@ -75,8 +75,8 @@ The full palette (red tones, neutrals, status colors, light and dark themes), PN
 |---|---|
 | [`Logo/`](Logo/README.md) | Official logo files, standardized app logos in `Logo/main/`, 2027 PNG and SVG masters |
 | [`brand-assets/`](brand-assets/README.md) | Brand kit: color palette and PNG swatches, contrast sheet, type specimen, Open Sans fonts, 356-icon set, cropped UI logos, design tokens (CSS and JSON) |
-| [`style-guide/`](style-guide/README.md) | Style guide for sites and templates: layout, color and type use, buttons, forms, navigation, sign-in, mobile, dark mode, copy, accessibility |
-| [`templates/`](templates/README.md) | HTML samples: top bar nav, sidebar nav, sign-in, mobile views, light/dark mode, components, icon gallery, with screenshots |
+| [`style-guide/`](style-guide/README.md) | Style guide for sites and templates: layout, color and type use, buttons, forms, navigation, sign-in, mobile, dark mode, copy, an Avoid list, accessibility, white label |
+| [`templates/`](templates/README.md) | HTML samples: top bar nav, sidebar nav, sign-in, mobile views, light/dark mode, components, icon gallery, white-label (client-branded) set, with screenshots |
 | [`img/`](Brand-Assets.md#executive-officers) | Banner and executive photos |
 | [`tools/`](tools/) | Scripts that regenerate the brand PNGs and template screenshots |
 | [`Brand-Assets.md`](Brand-Assets.md) | Quick-reference sheet with copy-paste snippets |

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Render templates/*.html to templates/screenshots/<page>-<theme>.png with headless Chromium.
-# Usage: tools/screenshots.sh            (all pages, both themes)
-#        tools/screenshots.sh signin     (one page)
+# Usage: tools/screenshots.sh                      (all pages, both themes)
+#        tools/screenshots.sh signin               (one page)
+#        BRAND=brightline tools/screenshots.sh whitelabel/site   (white-label page with another brand)
 # Needs: chromium (or set CHROME=/path/to/chrome), python3.
 set -euo pipefail
 
@@ -22,6 +23,10 @@ declare -A SIZE=(
   [mobile]=1440x2000
   [mobile-app]=500x900
   [icons]=1440x1000
+  [whitelabel/index]=1440x1000
+  [whitelabel/site]=1440x1000
+  [whitelabel/portal]=1440x1000
+  [whitelabel/signin]=1440x900
 )
 PAGES=("${@:-${!SIZE[@]}}")
 
@@ -37,9 +42,9 @@ for page in "${PAGES[@]}"; do
     "$CHROME" --headless=new --disable-gpu --hide-scrollbars --no-first-run \
       --user-data-dir="$PROFILE" --force-device-scale-factor=1 \
       --window-size="${size/x/,}" --virtual-time-budget=4000 \
-      --screenshot="$OUT/$page-$theme.png" \
-      "http://127.0.0.1:$PORT/templates/$page.html?theme=$theme" >/dev/null 2>&1
-    echo "$OUT/$page-$theme.png"
+      --screenshot="$OUT/${page//\//-}-$theme.png" \
+      "http://127.0.0.1:$PORT/templates/$page.html?theme=$theme${BRAND:+&brand=$BRAND}" >/dev/null 2>&1
+    echo "$OUT/${page//\//-}-$theme.png"
   done
 done
 rm -rf "$PROFILE"

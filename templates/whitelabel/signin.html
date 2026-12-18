@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | White-label Templates</title>
+  <link rel="icon" href="brands/_template/mark.svg">
+  <link rel="stylesheet" href="../assets/ctms.css">
+  <link rel="stylesheet" href="assets/whitelabel.css">
+  <script src="../assets/ctms.js"></script>
+  <script src="assets/whitelabel.js"></script>
+  <style>
+    /* Split layout: brand panel (always dark) + form panel (follows theme). Brand panel hides under 900px. */
+    .auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 560px); min-height: 100vh; }
+    .auth-brand {
+      position: relative; overflow: hidden; color: #fff; padding: var(--sp-7);
+      display: flex; flex-direction: column; justify-content: space-between;
+      background:
+        radial-gradient(900px 600px at 110% 110%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 60%),
+        radial-gradient(600px 400px at -10% -20%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 60%),
+        var(--ctms-neutral-900);
+    }
+    .auth-brand::after {
+      content: ""; position: absolute; right: -120px; bottom: -80px; width: 520px; height: 460px;
+      background: url("../../brand-assets/logos/2027/ctms-mark-white.svg") no-repeat center / contain; opacity: 0.05;
+    }
+    .auth-brand h2 { color: #fff; font-size: var(--fs-4xl); max-width: 520px; }
+    .auth-brand ul { list-style: none; padding: 0; margin: var(--sp-6) 0 0; display: grid; gap: var(--sp-4); max-width: 460px; }
+    .auth-brand li { display: flex; gap: var(--sp-3); color: var(--ctms-neutral-300); }
+    .auth-brand li svg { width: 22px; height: 22px; color: var(--accent-bright); flex: none; }
+    .auth-brand li strong { color: #fff; display: block; }
+    .auth-panel { min-width: 0; display: flex; flex-direction: column; background: var(--surface); padding: var(--sp-5) var(--sp-7); }
+    .auth-top { display: flex; justify-content: space-between; align-items: center; }
+    .auth-form { width: 100%; max-width: 400px; margin: auto; padding: var(--sp-7) 0; }
+    .auth-form h1 { font-size: var(--fs-3xl); margin-bottom: var(--sp-2); }
+    .divider { display: flex; align-items: center; gap: var(--sp-3); color: var(--text-subtle); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; margin: var(--sp-5) 0; }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .ms-btn { --btn-bg: var(--surface); --btn-fg: var(--text); --btn-bd: var(--border-strong); font-size: var(--fs-base); font-weight: 600; }
+    .ms-btn:hover { --btn-bg: var(--surface-2); }
+    .ms-logo { display: grid; grid-template-columns: 9px 9px; gap: 2px; }
+    .ms-logo i { width: 9px; height: 9px; display: block; }
+    .otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--sp-2); }
+    .otp input { text-align: center; font-size: var(--fs-2xl); font-weight: 700; padding: 0; min-height: 56px; }
+    .auth-foot { font-size: var(--fs-xs); color: var(--text-subtle); display: flex; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+    .auth-foot a { color: var(--text-muted); }
+    .step-icon { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-surface); color: var(--accent-text); margin-bottom: var(--sp-4); }
+    .step-icon svg { width: 26px; height: 26px; }
+    .state-switch { display: flex; gap: var(--sp-1); flex-wrap: wrap; }
+    .auth-brand::after { display: none; } /* no CTMS watermark on client sign-in */
+    @media (max-width: 900px) {
+      .auth { grid-template-columns: minmax(0, 1fr); }
+      .auth-brand { display: none; }
+      .auth-panel { padding: var(--sp-4) var(--sp-5); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wl-bar" role="region" aria-label="White-label preview controls">
+    <span>White-label preview</span>
+    <label>Brand <select id="wl-brand" aria-label="Client brand"></select></label>
+    <nav class="wl-pages" aria-label="Sample pages">
+      <a data-wl-link href="index.html">Guide</a>
+      <a data-wl-link href="site.html">Website</a>
+      <a data-wl-link href="portal.html">Portal</a>
+      <a data-wl-link href="signin.html" aria-current="page">Sign in</a>
+    </nav>
+    <span class="spacer"></span>
+    <a href="../index.html">CTMS templates</a>
+  </div>
+  <div class="auth">
+    <section class="auth-brand" aria-hidden="true">
+      <img data-logo="dark" src="" alt="Client logo" style="height:48px;width:auto;align-self:flex-start">
+      <div>
+        <h2>Everything for your account, in one place.</h2>
+        <ul>
+          <li><svg><use href="#i-file"/></svg><span><strong>Your documents</strong>Statements, forms and records in one place.</span></li>
+          <li><svg><use href="#i-mail"/></svg><span><strong>Message the team</strong>Send a question and get a reply within one business day.</span></li>
+          <li><svg><use href="#i-clock"/></svg><span><strong>Appointments</strong>Book, change or cancel online.</span></li>
+        </ul>
+      </div>
+      <p style="color:var(--ctms-neutral-400);font-size:var(--fs-sm);margin:0">Need help signing in? Call 844-286-7644. Support provided by CTMS.</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-top">
+        <a class="logo" data-wl-link href="site.html" aria-label="Home">
+          <img class="logo-light" data-logo="light" src="" alt="Client logo" style="height:28px">
+          <img class="logo-dark" data-logo="dark" src="" alt="Client logo" style="height:28px">
+        </a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+
+      <div class="auth-form">
+        <!-- STEP 1: Sign in. Microsoft SSO is the primary action; email/password is the fallback. -->
+        <div data-step="signin">
+          <h1>Sign in</h1>
+          <p class="muted">Welcome back. Sign in to the <span data-brand-name>Client Name</span> portal.</p>
+
+          <a class="btn btn-lg btn-block ms-btn" href="#" style="margin-top:var(--sp-5)">
+            <span class="ms-logo" aria-hidden="true"><i style="background:#F25022"></i><i style="background:#7FBA00"></i><i style="background:#00A4EF"></i><i style="background:#FFB900"></i></span>
+            Sign in with Microsoft
+          </a>
+
+          <div class="divider">or use email</div>
+
+          <form class="stack" action="#" onsubmit="return false">
+            <div class="field">
+              <label class="label" for="email">Work email</label>
+              <input class="input" id="email" type="email" autocomplete="username" placeholder="name@company.com" required>
+            </div>
+            <div class="field">
+              <div class="row" style="justify-content:space-between">
+                <label class="label" for="password">Password</label>
+                <a href="#" data-action="step" data-target="forgot" style="font-size:var(--fs-sm)">Forgot password?</a>
+              </div>
+              <div class="input-group">
+                <input class="input" id="password" type="password" autocomplete="current-password" required>
+                <button type="button" class="icon-btn" data-action="reveal" aria-controls="password" aria-label="Show password"><svg><use href="#i-eye"/></svg></button>
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" checked> Keep me signed in on this device</label>
+            <button class="btn btn-lg btn-block" type="submit" data-action="step" data-target="mfa">Sign in</button>
+          </form>
+          <p class="muted" style="margin-top:var(--sp-5);font-size:var(--fs-sm);text-align:center">New here? <a href="#">Request access</a></p>
+        </div>
+
+        <!-- STEP 2: MFA code -->
+        <div data-step="mfa" hidden>
+          <div class="step-icon"><svg><use href="#i-key"/></svg></div>
+          <h1>Verify it's you</h1>
+          <p class="muted">Enter the 6-digit code from your authenticator app.</p>
+          <form class="stack" action="#" onsubmit="return false" style="margin-top:var(--sp-5)">
+            <div class="otp" role="group" aria-label="Verification code">
+              <input class="input" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" maxlength="1">
+              <input class="input" inputmode="numeric" aria-label="Digit 2" maxlength="1">
+              <input class="input" inputmode="numeric" aria-label="Digit 3" maxlength="1">
+              <input class="input" inputmode="numeric" aria-label="Digit 4" maxlength="1">
+              <input class="input" inputmode="numeric" aria-label="Digit 5" maxlength="1">
+              <input class="input" inputmode="numeric" aria-label="Digit 6" maxlength="1">
+            </div>
+            <label class="check"><input type="checkbox"> Trust this device for 30 days</label>
+            <a class="btn btn-lg btn-block" data-wl-link href="portal.html">Verify</a>
+            <div class="row" style="justify-content:space-between;font-size:var(--fs-sm)">
+              <a href="#">Use another method</a>
+              <a href="#" data-action="step" data-target="signin">Back</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- STEP 3: Forgot password -->
+        <div data-step="forgot" hidden>
+          <div class="step-icon"><svg><use href="#i-lock"/></svg></div>
+          <h1>Reset your password</h1>
+          <p class="muted">Enter your work email. We'll send a reset link if it matches an account.</p>
+          <form class="stack" action="#" onsubmit="return false" style="margin-top:var(--sp-5)">
+            <div class="field">
+              <label class="label" for="reset-email">Work email</label>
+              <input class="input" id="reset-email" type="email" placeholder="name@company.com">
+            </div>
+            <button class="btn btn-lg btn-block" data-action="step" data-target="sent">Send reset link</button>
+            <a class="btn btn-ghost btn-block" href="#" data-action="step" data-target="signin"><svg><use href="#i-chevron-left"/></svg> Back to sign in</a>
+          </form>
+        </div>
+
+        <!-- STEP 4: Confirmation -->
+        <div data-step="sent" hidden>
+          <div class="step-icon" style="background:color-mix(in srgb,var(--success) 14%,transparent);color:var(--success)"><svg><use href="#i-mail"/></svg></div>
+          <h1>Check your email</h1>
+          <p class="muted">If an account exists for that address, a reset link is on its way. The link expires in 30 minutes.</p>
+          <div class="stack" style="margin-top:var(--sp-5)">
+            <a class="btn btn-lg btn-block" href="#" data-action="step" data-target="signin">Back to sign in</a>
+            <p class="muted" style="font-size:var(--fs-sm);text-align:center">Didn't get it? <a href="#">Resend</a> or call 844-286-7644.</p>
+          </div>
+        </div>
+
+        <!-- STEP 5: Error state example -->
+        <div data-step="error" hidden>
+          <h1>Sign in</h1>
+          <div class="alert alert-danger" role="alert" style="margin:var(--sp-4) 0">
+            <svg><use href="#i-x"/></svg>
+            <div><strong>Email or password is incorrect</strong>Check both and try again. 3 attempts left before a 15-minute lock.</div>
+          </div>
+          <form class="stack" action="#" onsubmit="return false">
+            <div class="field is-invalid">
+              <label class="label" for="email-e">Work email</label>
+              <input class="input" id="email-e" type="email" value="jordan@acme.com" aria-invalid="true" aria-describedby="email-e-hint">
+              <span class="hint" id="email-e-hint">No account matches this email and password.</span>
+            </div>
+            <div class="field is-invalid">
+              <label class="label" for="pw-e">Password</label>
+              <input class="input" id="pw-e" type="password" value="password" autocomplete="current-password" aria-invalid="true">
+            </div>
+            <button class="btn btn-lg btn-block" data-action="step" data-target="mfa">Try again</button>
+            <a class="btn btn-ghost btn-block" href="#" data-action="step" data-target="forgot">Reset password</a>
+          </form>
+        </div>
+      </div>
+
+      <div class="auth-foot">
+        <span>&copy; 2026 <span data-brand-name>Client Name</span> &middot; <a href="#">Privacy</a> &middot; <a href="#">Terms</a></span>
+        <span class="state-switch" aria-label="Preview states">Preview:
+          <a href="#" data-action="step" data-target="signin">Sign in</a>
+          <a href="#" data-action="step" data-target="mfa">MFA</a>
+          <a href="#" data-action="step" data-target="forgot">Forgot</a>
+          <a href="#" data-action="step" data-target="sent">Sent</a>
+          <a href="#" data-action="step" data-target="error">Error</a>
+        </span>
+      </div>
+    </section>
+  </div>
+  <script>
+    /* Open a state directly: signin.html#mfa, #forgot, #sent, #error */
+    document.addEventListener('DOMContentLoaded', function () {
+      var h = location.hash.slice(1);
+      if (h && document.querySelector('[data-step="' + h + '"]')) {
+        document.querySelectorAll('[data-step]').forEach(function (s) { s.hidden = s.getAttribute('data-step') !== h; });
+      }
+    });
+  </script>
+</body>
+</html>

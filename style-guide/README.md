@@ -2,7 +2,7 @@
 
 Rules for CTMS websites, client portals, internal tools, landing pages and email templates. Values come from the [brand kit](../brand-assets/README.md). Working examples of every pattern are in [`templates/`](../templates/README.md).
 
-**Contents:** [Principles](#principles) · [Layout](#layout-and-spacing) · [Color use](#color-use) · [Type use](#type-use) · [Buttons](#buttons) · [Forms](#forms) · [Navigation](#navigation) · [Sign-in](#sign-in-pages) · [Action items](#action-items-and-status) · [Mobile](#mobile) · [Dark mode](#light-and-dark-mode) · [Icons and images](#icons-and-imagery) · [Copy](#copy-and-voice) · [Accessibility](#accessibility-checklist) · [Email](#email-templates) · [Review checklist](#review-checklist)
+**Contents:** [Principles](#principles) · [Layout](#layout-and-spacing) · [Color use](#color-use) · [Type use](#type-use) · [Buttons](#buttons) · [Forms](#forms) · [Navigation](#navigation) · [Sign-in](#sign-in-pages) · [Action items](#action-items-and-status) · [Mobile](#mobile) · [Dark mode](#light-and-dark-mode) · [Icons and images](#icons-and-imagery) · [Copy](#copy-and-voice) · [Avoid](#avoid) · [Accessibility](#accessibility-checklist) · [Email](#email-templates) · [White label](#white-label) · [Review checklist](#review-checklist)
 
 ---
 
@@ -12,6 +12,7 @@ Rules for CTMS websites, client portals, internal tools, landing pages and email
 2. **Direct and practical.** One main action per screen. Short labels. No jargon for jargon's sake.
 3. **Local and human.** Show real people and real phone numbers. Use photos of the actual team (see `img/`), not stock photos of people.
 4. **Same system everywhere.** The marketing site, the portal and internal tools use the same tokens, type and components.
+5. **Specific, not generic.** Every section is shaped by its content, not by a formula. See [Avoid](#avoid).
 
 ---
 
@@ -197,6 +198,112 @@ Template: [`signin.html`](../templates/signin.html). Open `signin.html#mfa`, `#f
 
 ---
 
+## Avoid
+
+Patterns that make a page look generic, cluttered or untrustworthy. Check every new page against this list before review. Each item says what to do instead.
+
+### Color
+
+| Avoid | Do instead |
+|---|---|
+| Multi-color gradient backgrounds (purple to blue, teal to pink) | A solid base color. The only gradient allowed is a soft glow of the accent color on a dark hero or sign-in panel |
+| Gradient buttons, gradient text, glowing or neon edges | Flat buttons with a short hover color change |
+| Box shadows on every card and section | A 1 px border. Keep shadows for things that float: dropdowns, drawers, dialogs, toasts |
+| Heavy, dark or default drop shadows | Soft, low-opacity shadows (`--shadow`, `--shadow-lg`) and only for elevation |
+| Section backgrounds that alternate gray, white, gray, white by habit | Change the background only when the content changes type (for example, a stats band or the CTA band) |
+| Five or more colors fighting for attention | Neutrals, one accent (CTMS Red or the client's brand), and status colors only where they mean status |
+| Gray text on a colored background | Text in white or a tint of the background color, checked for contrast |
+| Pure black `#000` pages with pure white text in dark mode | CTMS Dark `#171717` with `#F2F2F2` text |
+| Glassmorphism (frosted, blurred, see-through cards) | Solid surfaces. A light blur is acceptable only on a sticky header |
+
+### Typography
+
+| Avoid | Do instead |
+|---|---|
+| One weight and default letter spacing for everything | Headings 700 with tighter tracking (-0.01 to -0.025em), body 400, labels and buttons 600 |
+| Even, small steps between sizes (16, 24, 32 all the way up) | A clear jump for the page title: hero H1 is 2 to 3 times the H2 size on marketing pages |
+| `line-height: 1.5` on everything | Headings 1.1 to 1.25. Body 1.6 to 1.7 |
+| Hierarchy made only with font size | Combine size with weight and color: muted color for secondary text, bold for what matters |
+| Centered paragraphs and centered everything | Left-align by default. Center only short hero text and single-line headings |
+| Long lines of text across the full width | 60 to 80 characters per line (about 640 to 720 px) |
+| Body text under 16 px, or light gray body text | 16 px body, Gray 600 or darker on white |
+| ALL CAPS for headings or buttons | Uppercase only for eyebrows and table headers |
+| A small uppercase label above every section heading | At most one eyebrow per page, usually in the hero |
+
+### Layout
+
+| Avoid | Do instead |
+|---|---|
+| A 3-column grid of identical cards in section after section | Mix layouts: a two-column split, a list with icons, a single wide feature, a stats band. Use a card grid once per page at most |
+| Every section built the same way: heading, sentence, three cards | Shape each section around its content. Some sections need a table, some a list, some only a paragraph |
+| Full-screen hero with a big slogan and two buttons by default | Size the hero to the content. Put something useful in it: phone number, quick links, sign-in, or the next step |
+| The same padding on every section | Wider spacing around important sections, tighter spacing between related ones |
+| Decorative blobs, floating shapes and abstract background patterns | Empty space. Let type and real content carry the page |
+| Auto-playing carousels and sliders | Show the most important item. Put the rest in a list or a grid |
+| Pop-ups on page load, scroll-triggered sign-up boxes, chat widgets that cover content | A clear contact section and a visible phone number. Chat, if needed, as a small button that does not cover content |
+| A hamburger menu on desktop | Visible top bar links on desktop; the menu button only under 860 px |
+
+### Copy and microcopy
+
+| Avoid | Do instead |
+|---|---|
+| Buzzwords: "unlock your potential", "empower", "seamless", "next-gen", "cutting-edge", "synergy", "elevate", "revolutionize" | Concrete verbs and facts: "We patch every laptop each week", "Answer in 11 minutes on average" |
+| "Learn more", "Read more", "Click here" links and buttons | Link text that names the destination: "How managed IT works", "See all 10 services" |
+| Vague section and navigation labels: "Solutions", "Features", "Benefits", "Explore", "Discover" | Specific labels: "What we look after", "Services", "Industries", "Pricing", "Contact" |
+| Subtitles of two or three sentences | One sentence. More than that is body text |
+| Fear-based security copy ("Hackers are coming for you") | Calm facts and outcomes: what is protected and how fast we respond |
+| Made-up numbers, fake testimonials, placeholder logos in "Trusted by" walls | Real, current numbers with a source; real quotes with permission; or leave the section out |
+| Lorem ipsum or "Service one" text in a published page | Real copy before launch. Placeholder text is for templates only |
+| Exclamation marks and emoji in headings and buttons | Plain statements |
+
+### Images and icons
+
+| Avoid | Do instead |
+|---|---|
+| Emoji as icons (rocket, light bulb, sparkles, lock) | Icons from the [CTMS icon set](../brand-assets/icons/README.md) |
+| Security clichés: hooded hackers, green binary code, glowing padlocks, globe networks | Real photos of the team, the office, the client's site, or no image |
+| Stock photos of handshakes, people pointing at screens, headsets and fake smiles | Photos that show the actual service or people, or a layout without a photo |
+| Generated illustrations and photos (wrong hands, melted text, impossible objects) | Real photography or a clean layout without an image |
+| An icon in a colored circle above every card heading | Icons where they help scanning: lists, navigation, feature rows. Not as decoration on every block |
+| The same image on several pages | One image per meaning. If there is no right image, design the section without one |
+| Gray or gradient boxes as image placeholders on live pages | Remove the image slot |
+| Mixed icon styles (filled, outline, duotone, different stroke widths) | One style: 24 px grid, 2 px round stroke |
+
+### Interaction and UX
+
+| Avoid | Do instead |
+|---|---|
+| Fade-in or slide-in animation on every block as it scrolls into view | No scroll animation. Use motion only to show a change of state (menu opens, item saved) and respect `prefers-reduced-motion` |
+| Animated number counters | Static numbers |
+| 50 or more items on one screen with no grouping | Show 6 to 9 items first with a "Show all" control, or group them with headings, tabs or filters |
+| Three or more buttons in one section | At most one primary and one secondary button per section |
+| Every component styled the same, so nothing stands out | Make the important thing different: the primary action, the alert, the item that needs the user |
+| Tap targets smaller than 44 x 44 px on phones | 44 px buttons and rows; 8 px between targets |
+| Placeholder text used as the field label | A visible label above every field |
+| Disabled buttons with no reason given | Keep the button active and explain what is missing when it is pressed, or show the reason next to it |
+| Hover-only information (tooltips that hold required content) | Show required information on the page; tooltips only for extras |
+| Infinite scroll on pages with a footer or a task to finish | Pagination or a "Show more" button |
+
+### Quick test
+
+Before review, do these three checks:
+
+1. **Full-width screenshot:** put it next to five other IT company or SaaS sites. If it could be any of them, change the layout, the hero or the images.
+2. **Text removed:** blur the screenshot. If the page is only rows of identical boxes, vary the sections.
+3. **Fresh eyes:** show it to someone outside the project and ask, "Does this look like a template?" If they say yes, find out which part and fix it.
+
+### References
+
+These sources informed this list and are worth reading in full:
+
+- Adam Wathan and Steve Schoger, *Refactoring UI* (hierarchy with weight and color, restrained borders, shadows for elevation only). Summary: [7 practical tips for cheating at design](https://medium.com/refactoring-ui/7-practical-tips-for-cheating-at-design-40c736799886)
+- Nielsen Norman Group, ["Learn More" links](https://www.nngroup.com/articles/learn-more-links/), [Better link labels](https://www.nngroup.com/articles/better-link-labels/) and [3 IA mistakes](https://www.nngroup.com/articles/3-ia-mistakes/) (vague labels such as "Explore" and "Discover")
+- Plain Language guidelines, [Write effective links](https://www.plainlanguage.gov/guidelines/web/write-effective-links/)
+- UX Planet, [I reviewed 250+ SaaS landing pages](https://uxplanet.org/i-reviewed-250-saas-landing-pages-avoid-these-10-common-design-mistakes-a1a8499e6ee8)
+- W3C, [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (contrast, target size, use of color)
+
+---
+
 ## Accessibility checklist
 
 Target WCAG 2.2 AA.
@@ -225,6 +332,18 @@ Target WCAG 2.2 AA.
 
 ---
 
+## White label
+
+Client-branded sites and portals use the [white-label templates](../templates/whitelabel/README.md). Every rule in this guide still applies. The differences:
+
+- The client's main color replaces CTMS Red in the brand roles only: primary button, active navigation, links, focus ring, one CTA band. Neutrals, status colors, spacing and layout stay CTMS.
+- Each client has a `brand.css` with six color values. All six must pass the contrast targets in its comments. Use the palette builder to find them.
+- Light brand colors get dark button text and a darker link shade. Very dark brand colors get a lighter shade in dark mode.
+- Use the client's logos (one for light, one for dark) and their web font if they hold a license. Do not invert a logo with CSS.
+- A small "Supported by CTMS" credit may appear in the footer or on the sign-in page. Do not put the CTMS logo in the client's header.
+
+---
+
 ## Review checklist
 
 Before a site, page or template goes live:
@@ -236,3 +355,4 @@ Before a site, page or template goes live:
 - [ ] Works at 360 px wide and on a real phone.
 - [ ] Passes the accessibility checklist above.
 - [ ] Copy follows the voice rules and shows a way to reach a person.
+- [ ] Nothing from the [Avoid](#avoid) list, and the page passes the quick test.

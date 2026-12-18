@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 40" role="img" aria-label="Client Name">
+  <title>Client Name</title>
+  <g><rect x="2" y="2" width="36" height="36" rx="8" fill="#334155"/><path d="M12 20h16M20 12v16" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></g>
+  <text x="48" y="19" font-family="Open Sans, Open Sans, Arial, sans-serif" font-size="17" font-weight="700" fill="#171717">Client Name</text>
+  <text x="48" y="35" font-family="Open Sans, Arial, sans-serif" font-size="11" fill="#515151">Your tagline here</text>
+</svg>

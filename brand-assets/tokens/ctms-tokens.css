@@ -96,6 +96,7 @@
   --accent-press:  var(--ctms-red-deep);
   --accent-text:   var(--ctms-red);          /* red text and links */
   --accent-surface: var(--ctms-red-tint);
+  --accent-bright: var(--ctms-red-bright); /* accent text inside always-dark areas (dark hero, sign-in panel) */
   --on-accent:     var(--ctms-neutral-0);
   --success:       var(--ctms-success);
   --info:          var(--ctms-info);

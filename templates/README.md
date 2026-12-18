@@ -27,6 +27,7 @@ Add `?theme=dark` or `?theme=light` to any page URL to force a theme.
 | [`mobile-app.html`](mobile-app.html) | Phone-first app screen: app bar, filter chips, ticket cards, floating action button, bottom tab bar | <img src="screenshots/mobile-app-light.png" width="120" alt=""> | <img src="screenshots/mobile-app-dark.png" width="120" alt=""> |
 | [`light-dark.html`](light-dark.html) | Same markup in both themes side by side, and the semantic token map | <img src="screenshots/light-dark-light.png" width="200" alt=""> | <img src="screenshots/light-dark-dark.png" width="200" alt=""> |
 | [`icons.html`](icons.html) | Searchable gallery of the 356-icon CTMS set: category filter, size and color preview, click to copy SVG, sprite `<use>` or name | <img src="screenshots/icons-light.png" width="200" alt=""> | <img src="screenshots/icons-dark.png" width="200" alt=""> |
+| [`whitelabel/`](whitelabel/README.md) | Client-branded website, portal and sign-in with a brand switcher, highlight-role checks and a palette builder. See its [README](whitelabel/README.md) | <img src="screenshots/whitelabel-site-light.png" width="200" alt=""> | <img src="screenshots/whitelabel-portal-dark.png" width="200" alt=""> |
 | [`components.html`](components.html) | Color, type scale, buttons, forms, alerts, badges, cards, action items, breadcrumbs, tabs, tables | <img src="screenshots/components-light.png" width="200" alt=""> | <img src="screenshots/components-dark.png" width="200" alt=""> |
 
 ## Files
