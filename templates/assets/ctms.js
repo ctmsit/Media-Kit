@@ -7,7 +7,7 @@
  */
 (function () {
   /* Media kit version: keep in step with VERSION, README.md and CHANGELOG.md (tools/check_version.sh). */
-  var KIT_VERSION = '1.0.0';
+  var KIT_VERSION = '1.1.0';
   var ISSUES_URL = 'https://github.com/ctmsit/Media-Kit/issues/new';
   var KEY = 'ctms-theme';
   var root = document.documentElement;
@@ -28,6 +28,8 @@
   var IS_WL = /\/whitelabel\//.test(location.pathname);
   if (look === 'glass' && !IS_WL) root.setAttribute('data-look', 'glass');
   if (new URLSearchParams(location.search).has('shot')) root.classList.add('is-shot'); /* screenshots: hide sample controls */
+  /* Inside a frame (mobile previews, email gallery): hide the media kit bar and footer. */
+  try { if (window.self !== window.top) root.classList.add('is-embed'); } catch (e) { root.classList.add('is-embed'); }
   var engines = [];
 
   /* Real refraction for [data-liquid] elements, only over http(s) (ES modules do not load from file://). */
@@ -121,6 +123,9 @@
     chevron: '<path d="m9 6 6 6-6 6"/>',
     'chevron-left': '<path d="m15 6-6 6 6 6"/>',
     external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    refresh: '<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/>',
+    'wifi-off': '<path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.2-1.6M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 10.7 5M2 2l20 20"/>',
+    copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
     'chevron-right': '<path d="m9 6 6 6-6 6"/>',
     'chevron-down': '<path d="m6 9 6 6 6-6"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
@@ -196,6 +201,9 @@
       '<div class="field"><label class="label" for="kit-details">Details</label><textarea class="textarea" id="kit-details" rows="6" placeholder="What did you expect, and what happened?"></textarea></div>' +
       '<p class="hint" style="margin:0">Opens a prefilled issue on GitHub. Sign in to GitHub to submit it.</p>',
       '<button type="button" class="btn btn-secondary" data-action="dialog-close">Cancel</button><button type="button" class="btn" id="kit-send">Open issue on GitHub</button>');
+    /* Error pages: carry the reference ID into the report. */
+    var ref = document.querySelector('[data-error-ref]:not([hidden]) code');
+    if (ref) d.querySelector('#kit-details').value = 'Reference: ' + ref.textContent + '\n\n';
     var sum = d.querySelector('#kit-summary'); sum.focus();
     d.querySelector('#kit-send').onclick = function () {
       if (!sum.value.trim()) { sum.focus(); sum.setAttribute('aria-invalid', 'true'); return; }

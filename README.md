@@ -71,7 +71,7 @@ The full palette (red tones, neutrals, status colors, light and dark themes), PN
 
 ## What's in this kit
 
-**Version:** 1.0.0 ([changelog](CHANGELOG.md))
+**Version:** 1.1.0 ([changelog](CHANGELOG.md))
 
 **Live site:** https://ctmsit.github.io/Media-Kit/ (templates in both themes and both versions, motion, liquid glass, icons, white label). It is published from `main` by GitHub Pages.
 

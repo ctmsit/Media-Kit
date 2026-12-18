@@ -4,9 +4,9 @@
  * Plain CSS, no build step. Copy this file and the tokens file into a project to reuse.
  */
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Saira:wght@600;700&display=swap");
-@import url("../../brand-assets/tokens/ctms-tokens.css");
-@import url("ctms-motion.css");
-@import url("ctms-glass.css");
+@import url("../../brand-assets/tokens/ctms-tokens.css?v=1.1.0");
+@import url("ctms-motion.css?v=1.1.0");
+@import url("ctms-glass.css?v=1.1.0");
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -358,4 +358,5 @@ dialog.palette::backdrop { background: rgb(0 0 0 / 0.35); }
 .kit-changelog ul { padding-left: 1.2em; }
 @media (max-width: 640px) { .kit-bar .kit-home { width: 100%; margin-bottom: 4px; } }
 @media print { .kit-bar, .kit-footer { display: none; } }
-.is-shot .kit-bar, .is-shot .kit-footer { display: none; }
+.is-shot .kit-bar, .is-shot .kit-footer,
+.is-embed .kit-bar, .is-embed .kit-footer { display: none; }

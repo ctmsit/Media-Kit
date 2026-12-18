@@ -27,6 +27,7 @@ declare -A SIZE=(
   [motion]=1440x1000
   [liquid-glass]=1440x1000
   [email]=1440x1000
+  [error]=1440x900
   [email-confirm]=1440x900
   [whitelabel/index]=1440x1000
   [whitelabel/site]=1440x1000

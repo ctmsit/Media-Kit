@@ -2,6 +2,13 @@
 
 All notable changes to the CTMS Media Kit. Versions follow [SemVer](https://semver.org/): MAJOR for a breaking change (renamed or removed files that apps link to), MINOR for new assets, templates or guidance, PATCH for fixes. The live site footer shows the current version.
 
+## 1.1.0 - 2026-12-18
+
+- Error page template (`templates/error.html`): 404, 403, 500, 503, offline and session expired, with a reference ID that carries into Report Issue, plus patterns for errors inside a page (failed panel, form errors, connection lost, failed action)
+- The live site shows the CTMS 404 page for missing addresses (`404.html`)
+- Fix: the media kit bar and footer no longer show inside embedded previews (mobile frames, email gallery)
+- Fix: stylesheet and script links carry the version (`?v=`), so browsers load the new files after a release instead of a stale copy
+
 ## 1.0.0 - 2026-12-18
 
 First versioned release.

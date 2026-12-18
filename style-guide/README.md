@@ -463,6 +463,26 @@ Target WCAG 2.2 AA.
 
 ---
 
+## Error pages and error states
+
+Live sample: [`templates/error.html`](../templates/error.html) (switch with `?code=404|403|500|503|offline|expired`).
+
+| Case | Title | Way forward |
+|---|---|---|
+| 404 | We can't find that page | Search, Go to dashboard, Go back |
+| 403 | You don't have access to this page | Request access, Go to dashboard |
+| 500 | Something went wrong on our side | Try again, Report this problem (reference ID filled in) |
+| 503 | We're doing scheduled maintenance | Back time, Call support 844-286-7644 |
+| Offline | You're offline | Try again; reload when the connection returns |
+| Session expired | Your session has ended | Sign in again, then return to the same page |
+
+- Use a full error page only when the whole page fails. When one part fails, keep the page and show the error in that part with Try again.
+- Plain words: say what happened and what to do. No "Oops", no stack traces, no blame.
+- Keep the header and navigation. One red primary button.
+- Server errors show a reference ID and time that the user can copy.
+- Forms: error summary at the top with links to fields, a message under each field, keep what the user typed.
+- Return the real HTTP status and mark error pages `noindex`.
+
 ## Email templates
 
 Live gallery: [`templates/email.html`](../templates/email.html). Files: [`templates/email/`](../templates/email/README.md) (HTML, plain text and `.eml` for each template, plus copy-paste partials). Builder: `tools/build_emails.py`.
