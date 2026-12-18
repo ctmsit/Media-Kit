@@ -52,7 +52,7 @@ The dark hero and sign-in panel may use a soft red radial glow on CTMS Dark. Do 
 
 ## Type use
 
-- One family: **Open Sans**. Headings 700, body 400, buttons, labels and nav 600.
+- Two families: **Plus Jakarta Sans** for H1 to H4 and stat numbers (700). **Open Sans** for everything else: body 400; buttons, labels and nav 600; eyebrows 700. Use the tokens `--font-heading` and `--font-sans`.
 - Body text is 16 px minimum on all devices. Line length 60 to 80 characters (about 640 to 720 px).
 - One H1 per page. Do not skip heading levels.
 - Headings use sentence case. Button labels may use title case to match the ctmsit.com CTAs ("Get a Free Assessment"). Keep one style per product. Use uppercase only for eyebrows and table headers.
@@ -414,7 +414,7 @@ Target WCAG 2.2 AA.
 - 600 px wide, single column, table layout, inline CSS.
 - White background, CTMS Dark text, one red button (white text, 4 px radius, 44 px tall).
 - Header: horizontal black logo PNG at 160 px wide on white, or the white logo on a `#171717` band.
-- Font: Open Sans with fallback Segoe UI, Arial. Most mail clients use the fallback.
+- Fonts: Plus Jakarta Sans headings and Open Sans body, with fallback Segoe UI, Arial. Most mail clients use the fallback.
 - Footer: address (847 Pier Dr., Akron, OH 44307), phone, unsubscribe link.
 - Do not rely on dark-mode CSS in email. Use logos with enough padding to read on both.
 
@@ -436,7 +436,7 @@ Client-branded sites and portals use the [white-label templates](../templates/wh
 
 Before a site, page or template goes live:
 
-- [ ] Uses `ctms-tokens.css` (or the same values) and Open Sans.
+- [ ] Uses `ctms-tokens.css` (or the same values), Plus Jakarta Sans for headings and Open Sans for the rest.
 - [ ] Logo from `Logo/main/` or `brand-assets/logos/`, not stretched, correct version for the background.
 - [ ] One primary button per view; labels are verbs.
 - [ ] Works and looks right in light and dark mode.

@@ -4,7 +4,7 @@
  * Every value with a ratio comment must meet that contrast ratio (WCAG 2.2).
  * Check them in the palette builder: templates/whitelabel/index.html#builder
  */
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap");
 
 :root {
   /* Main brand color: primary buttons, active navigation marker, focus ring, CTA band */
@@ -21,8 +21,8 @@
   --brand-on-primary-dark:  #FFFFFF;
 
   /* Type. Use the client's web fonts if they have them; otherwise keep Open Sans */
-  --brand-font-heading:     'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-  --brand-font-body:        'Plus Jakarta Sans', 'Segoe UI', system-ui, Arial, sans-serif;
+  --brand-font-heading:     'Manrope', 'Segoe UI', sans-serif;
+  --brand-font-body:        'Manrope', 'Segoe UI', system-ui, Arial, sans-serif;
 
   /* Corner radius of buttons and inputs: 0 to 8px, or 999px for pill buttons */
   --brand-radius:           8px;

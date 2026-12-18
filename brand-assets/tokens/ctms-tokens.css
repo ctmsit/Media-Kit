@@ -40,6 +40,7 @@
   --ctms-danger-on-dark: #FF7A6E;
 
   /* ---- Typography ---- */
+  --font-heading: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif; /* h1-h4, big numbers */
   --font-sans: 'Open Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
   --fs-xs:   0.75rem;   /* 12px  captions, badges */

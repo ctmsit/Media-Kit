@@ -7,7 +7,7 @@ Outputs:
   brand-assets/colors/palette-full.png       every color on one sheet
   brand-assets/colors/theme-light-vs-dark.png semantic tokens in both themes
   brand-assets/colors/contrast-pairs.png     approved and rejected text/background pairs
-  brand-assets/typography/type-specimen.png  Open Sans weights and type scale
+  brand-assets/typography/type-specimen.png  Plus Jakarta Sans (headings) and Open Sans (body) with the type scale
   brand-assets/logos/logo-on-backgrounds.png approved logo and background pairs
 
 Usage: python3 tools/build_brand_pngs.py
@@ -32,7 +32,8 @@ RED = "#A70200"
 
 
 def font(weight, size):
-    name = {"regular": "OpenSans-Regular.ttf", "semibold": "OpenSans-SemiBold.ttf", "bold": "OpenSans-Bold.ttf"}[weight]
+    name = {"regular": "OpenSans-Regular.ttf", "semibold": "OpenSans-SemiBold.ttf", "bold": "OpenSans-Bold.ttf",
+            "h-semibold": "PlusJakartaSans-SemiBold.ttf", "h-bold": "PlusJakartaSans-Bold.ttf"}[weight]
     return ImageFont.truetype(str(FONTS / name), size)
 
 
@@ -108,7 +109,7 @@ def logo(name, height):
 def header(img, draw, title, subtitle, pad=64):
     lg = logo("ctms-logo-black.png", 44)
     img.alpha_composite(lg, (pad, pad))
-    draw.text((pad, pad + 80), title, font=font("bold", 48), fill=DARK)
+    draw.text((pad, pad + 80), title, font=font("h-bold", 48), fill=DARK)
     draw.text((pad, pad + 145), subtitle, font=font("regular", 24), fill=MUTED)
     draw.rectangle((pad, pad + 200, pad + 80, pad + 205), fill=RED)
     return pad + 250
@@ -127,7 +128,7 @@ def swatch(c, out):
     if c["hex"].upper() in ("#FFFFFF", "#F7F7F7", "#FCEBEA", "#EFEFEF"):
         d.line((0, top, W, top), fill=BORDER, width=2)
     fg = on(c["hex"])
-    d.text((64, 64), c["name"], font=font("bold", 64), fill=fg)
+    d.text((64, 64), c["name"], font=font("h-bold", 64), fill=fg)
     d.text((64, 150), c["hex"].upper(), font=font("semibold", 36), fill=fg)
     d.text((64, top - 64), c["token"], font=font("regular", 26), fill=fg, anchor="ls")
     m = mark(56)
@@ -280,20 +281,23 @@ def type_sheet(out):
     W, H = 1600, 1500
     img = Image.new("RGBA", (W, H), WHITE)
     d = ImageDraw.Draw(img)
-    y = header(img, d, "Typography: Open Sans", "One family for headings, body and UI. Same as www.ctmsit.com. Free under the SIL Open Font License.")
-    weights = [("Regular 400", "regular", "Body text, descriptions"), ("SemiBold 600", "semibold", "Buttons, labels, navigation"), ("Bold 700", "bold", "Headings, stats, emphasis")]
+    y = header(img, d, "Typography: Plus Jakarta Sans and Open Sans", "Plus Jakarta Sans for headings and big numbers. Open Sans for body text and UI. Both free under the SIL Open Font License.")
+    weights = [("Plus Jakarta Sans", "Bold 700 · headings H1 to H4", "h-bold"),
+               ("Plus Jakarta Sans", "SemiBold 600 · stat numbers", "h-semibold"),
+               ("Open Sans", "Regular 400 · body text", "regular"),
+               ("Open Sans", "SemiBold 600 · buttons, labels, nav", "semibold")]
     x = 64
-    for label, wgt, use in weights:
-        d.rounded_rectangle((x, y, x + 470, y + 230), radius=14, outline=BORDER, width=2)
+    for family, use, wgt in weights:
+        d.rounded_rectangle((x, y, x + 350, y + 230), radius=14, outline=BORDER, width=2)
         d.text((x + 28, y + 16), "Aa", font=font(wgt, 96), fill=DARK)
-        d.text((x + 28, y + 142), label, font=font("bold", 24), fill=DARK)
-        d.text((x + 28, y + 180), use, font=font("regular", 18), fill=MUTED)
-        x += 470 + 25
+        d.text((x + 28, y + 142), family, font=font("bold", 22), fill=DARK)
+        d.text((x + 28, y + 180), use, font=font("regular", 17), fill=MUTED)
+        x += 350 + 24
     y += 280
-    scale = [("H1", "48 / 700 / 1.2", "bold", 48, "Security & uptime matter most"),
-             ("H2", "32 / 700 / 1.2", "bold", 32, "Real local engineers, no outsourcing"),
-             ("H3", "24 / 700 / 1.2", "bold", 24, "Managed IT services"),
-             ("H4", "20 / 700 / 1.2", "bold", 20, "Business continuity and disaster recovery"),
+    scale = [("H1", "48 / 700 / 1.2", "h-bold", 48, "Security & uptime matter most"),
+             ("H2", "32 / 700 / 1.2", "h-bold", 32, "Real local engineers, no outsourcing"),
+             ("H3", "24 / 700 / 1.2", "h-bold", 24, "Managed IT services"),
+             ("H4", "20 / 700 / 1.2", "h-bold", 20, "Business continuity and disaster recovery"),
              ("Lead", "18 / 400 / 1.6", "regular", 18, "Direct and practical, with no jargon for jargon's sake."),
              ("Body", "16 / 400 / 1.6", "regular", 16, "CTMS partners with businesses that treat security and uptime as non-negotiable."),
              ("Label", "14 / 600", "semibold", 14, "Work email  ·  Get a Free Assessment  ·  Dashboard"),
@@ -305,7 +309,7 @@ def type_sheet(out):
         fill = RED if name == "Eyebrow" else DARK
         d.text((330, y + 44), sample, font=font(wgt, size * 1.6 if size < 30 else size * 1.25), fill=fill, anchor="lm")
         y += 92
-    d.text((64, y + 30), "Web: font-family: 'Open Sans', 'Segoe UI', system-ui, Arial, sans-serif;   Office: Open Sans, fallback Segoe UI / Arial.", font=font("regular", 18), fill=MUTED)
+    d.text((64, y + 30), "Web: --font-heading: 'Plus Jakarta Sans'  ·  --font-sans: 'Open Sans'  (fallback Segoe UI, Arial).   Office: install both from brand-assets/fonts/.", font=font("regular", 18), fill=MUTED)
     footer(d, W, H)
     img.convert("RGB").save(out, optimize=True)
 

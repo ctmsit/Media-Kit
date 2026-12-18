@@ -3,7 +3,7 @@
  * Depends on ../../brand-assets/tokens/ctms-tokens.css (imported below).
  * Plain CSS, no build step. Copy this file and the tokens file into a project to reuse.
  */
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap");
 @import url("../../brand-assets/tokens/ctms-tokens.css");
 @import url("ctms-motion.css");
 
@@ -199,7 +199,7 @@ dialog.palette::backdrop { background: rgb(0 0 0 / 0.35); }
 /* ---------- Stat tiles ---------- */
 .stat { display: grid; gap: var(--sp-1); }
 .stat-label { font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-subtle); }
-.stat-value { font-size: var(--fs-3xl); font-weight: 700; line-height: 1.1; }
+.stat-value { font-family: var(--font-heading, var(--font-sans)); font-size: var(--fs-3xl); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
 .stat-delta { font-size: var(--fs-xs); font-weight: 600; }
 .stat-delta.up { color: var(--success); } .stat-delta.down { color: var(--danger); }
 
