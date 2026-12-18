@@ -3,6 +3,7 @@
  * Load in <head> WITHOUT defer so the theme is set before first paint:
  *   <script src="assets/ctms.js"></script>
  * Theme order: ?theme=light|dark in the URL, then saved choice, then OS setting.
+ * Version: ?look=standard|glass, then saved choice, then Standard. Glass styles: ctms-glass.css.
  */
 (function () {
   var KEY = 'ctms-theme';
@@ -13,9 +14,44 @@
   var os = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   root.setAttribute('data-theme', param || saved || os);
 
+  /* Version: Standard (solid) or Liquid Glass */
+  var LOOK_KEY = 'ctms-look';
+  var SRC = document.currentScript && document.currentScript.src;
+  var lookParam = new URLSearchParams(location.search).get('look');
+  var lookSaved = null;
+  try { lookSaved = localStorage.getItem(LOOK_KEY); } catch (e) {}
+  var look = lookParam || lookSaved || 'standard';
+  if (look === 'glass') root.setAttribute('data-look', 'glass');
+  if (new URLSearchParams(location.search).has('shot')) root.classList.add('is-shot'); /* screenshots: hide sample controls */
+  var engines = [];
+
+  /* Real refraction for [data-liquid] elements, only over http(s) (ES modules do not load from file://). */
+  function startLiquid() {
+    if (!SRC || location.protocol === 'file:' || engines.length) return;
+    import(new URL('../vendor/quick-liquid/index.mjs', SRC).href).then(function (m) {
+      if (root.getAttribute('data-look') !== 'glass') return;
+      document.querySelectorAll('[data-liquid]').forEach(function (el) {
+        engines.push(new m.LiquidGlassEngine(el, { material: 'regular', quality: 'low', refractionMode: 'auto', borderRadius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 16, appearance: root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light' }));
+      });
+      root.classList.add('ql-live');
+    }).catch(function () {});
+  }
+  function stopLiquid() {
+    engines.forEach(function (g) { g.destroy(); }); engines = [];
+    root.classList.remove('ql-live');
+  }
+  function setLook(l) {
+    look = l;
+    if (l === 'glass') root.setAttribute('data-look', 'glass'); else root.removeAttribute('data-look');
+    try { localStorage.setItem(LOOK_KEY, l); } catch (e) {}
+    document.querySelectorAll('[data-action="look"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-look') === l)); });
+    if (l === 'glass') startLiquid(); else stopLiquid();
+  }
+
   function setTheme(t) {
     root.setAttribute('data-theme', t);
     try { localStorage.setItem(KEY, t); } catch (e) {}
+    if (typeof engines !== 'undefined' && engines.length) { stopLiquid(); startLiquid(); }
     document.querySelectorAll('.theme-toggle').forEach(function (b) {
       b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     });
@@ -108,6 +144,7 @@
       d.addEventListener('click', function (e) { if (e.target === d) closeDialog(d); });
     });
     setTheme(root.getAttribute('data-theme'));
+    setLook(look);
 
     document.addEventListener('click', function (e) {
       var t = e.target.closest('[data-action]');
@@ -122,6 +159,7 @@
         var show = pop.hidden;
         pop.hidden = !show; t.setAttribute('aria-expanded', String(show));
       }
+      if (a === 'look') setLook(t.getAttribute('data-look'));
       if (a === 'theme') setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
       if (a === 'collapse' && app) {
         var c = app.classList.toggle('is-collapsed');

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="assets/ctms.css">
   <script src="assets/ctms.js"></script>
   <style>
+    :root { --look-switch-offset: 72px; }
     /* Mobile-first screen: app bar, content, bottom tab bar (5 items max), floating action button. */
     body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); max-width: 600px; margin: 0 auto; }
     .app-bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--sp-2); height: 56px; padding: 0 var(--sp-3) 0 var(--sp-4); padding-top: env(safe-area-inset-top); background: var(--surface); border-bottom: 1px solid var(--border); }
@@ -91,5 +92,10 @@
     <a href="#"><svg><use href="#i-bell"/></svg>Alerts</a>
     <a href="#"><svg><use href="#i-users"/></svg>Account</a>
   </nav>
+  <div class="look-switch" role="group" aria-label="Design version" data-liquid>
+    <span>Version</span>
+    <button type="button" data-action="look" data-look="standard" aria-pressed="true">Standard</button>
+    <button type="button" data-action="look" data-look="glass" aria-pressed="false">Liquid Glass</button>
+  </div>
 </body>
 </html>
