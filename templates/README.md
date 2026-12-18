@@ -13,6 +13,8 @@ Rules for each pattern are in the [style guide](../style-guide/README.md). Color
 
 ## View the samples
 
+Live: https://ctmsit.github.io/Media-Kit/templates/ (GitHub Pages, published from `main`).
+
 Open `templates/index.html` in a browser, or serve the repository so the mobile page's frames and the fonts load the same way they will in production:
 
 ```bash

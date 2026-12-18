@@ -71,6 +71,8 @@ The full palette (red tones, neutrals, status colors, light and dark themes), PN
 
 ## What's in this kit
 
+**Live site:** https://ctmsit.github.io/Media-Kit/ (templates in both themes and both versions, motion, liquid glass, icons, white label). It is published from `main` by GitHub Pages.
+
 | Folder | Contents |
 |---|---|
 | [`Logo/`](Logo/README.md) | Official logo files, standardized app logos in `Logo/main/`, 2027 PNG and SVG masters |
