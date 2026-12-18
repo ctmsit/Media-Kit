@@ -40,6 +40,7 @@
   --ctms-danger-on-dark: #FF7A6E;
 
   /* ---- Typography ---- */
+  --font-heading: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif; /* h1-h4, big numbers */
   --font-sans: 'Open Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
   --fs-xs:   0.75rem;   /* 12px  captions, badges */
@@ -72,7 +73,18 @@
   --sidebar-w: 260px;
   --sidebar-w-collapsed: 72px;
   --focus-ring: 0 0 0 3px rgb(167 2 0 / 0.35);
-  --transition: 150ms ease;
+
+  /* ---- Motion ---- */
+  --motion-scale: 1;                                   /* set to 5 to review motion slowly */
+  --dur-instant: calc(80ms * var(--motion-scale));     /* press feedback */
+  --dur-fast:    calc(120ms * var(--motion-scale));    /* hover, color, focus */
+  --dur-base:    calc(180ms * var(--motion-scale));    /* tabs, menus, fades */
+  --dur-slow:    calc(260ms * var(--motion-scale));    /* drawers, accordions, toasts */
+  --dur-slower:  calc(400ms * var(--motion-scale));    /* image zoom, large panels */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);         /* most UI changes */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);      /* things entering */
+  --ease-in:       cubic-bezier(0.4, 0, 1, 1);         /* things leaving */
+  --transition: var(--dur-fast) var(--ease-standard);
 
 }
 
@@ -96,6 +108,7 @@
   --accent-press:  var(--ctms-red-deep);
   --accent-text:   var(--ctms-red);          /* red text and links */
   --accent-surface: var(--ctms-red-tint);
+  --accent-bright: var(--ctms-red-bright); /* accent text inside always-dark areas (dark hero, sign-in panel) */
   --on-accent:     var(--ctms-neutral-0);
   --success:       var(--ctms-success);
   --info:          var(--ctms-info);

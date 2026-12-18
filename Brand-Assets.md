@@ -165,11 +165,11 @@ For the Kadence global palette mapping, see the [brand kit](brand-assets/README.
 
 ## Brand Fonts
 
-**Open Sans** for headings, body and UI. Confirmed from the live site on 2026-12-18 (Kadence loads Open Sans 400 and 700 from Google Fonts; headings inherit the body font).
+**Plus Jakarta Sans** for headings and **Open Sans** for body and UI (decided 2026-12-18). Open Sans matches the body text on www.ctmsit.com.
 
 | Role | Font | Weight | Use |
 |---|---|---|---|
-| Headings | Open Sans | Bold / 700 | H1 to H4 |
+| Headings | Plus Jakarta Sans | Bold / 700 | H1 to H4, stat numbers |
 | Body | Open Sans | Regular / 400 | Paragraphs, descriptions |
 | Accent / UI | Open Sans | SemiBold / 600 | Buttons, labels, nav |
 
@@ -177,7 +177,7 @@ Font files for Office and print: [`brand-assets/fonts/`](brand-assets/fonts/). T
 
 ```css
 :root {
-  --font-heading: 'Open Sans', 'Segoe UI', Arial, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
   --font-body:    'Open Sans', 'Segoe UI', Arial, sans-serif;
 }
 

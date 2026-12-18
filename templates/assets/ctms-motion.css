@@ -1,0 +1,179 @@
+/*
+ * CTMS motion
+ * Imported by ctms.css. Durations and easings come from ctms-tokens.css (--dur-*, --ease-*).
+ * Rules: animate transform and opacity only, move 2 to 8 px, never loop except loaders and AI status,
+ * and respect prefers-reduced-motion (see the bottom of this file).
+ * Live examples: templates/motion.html
+ */
+
+/* ---------- Keyframes ---------- */
+@keyframes ctms-spin      { to { transform: rotate(360deg); } }
+@keyframes ctms-fade-in   { from { opacity: 0; } }
+@keyframes ctms-fade-up   { from { opacity: 0; transform: translateY(4px); } }
+@keyframes ctms-scale-in  { from { opacity: 0; transform: scale(0.96); } }
+@keyframes ctms-pop       { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes ctms-shimmer   { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes ctms-dot       { 0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
+@keyframes ctms-indeterminate { from { transform: translateX(-100%) scaleX(0.4); } to { transform: translateX(250%) scaleX(0.4); } }
+@keyframes ctms-draw      { from { stroke-dashoffset: var(--len, 24); } to { stroke-dashoffset: 0; } }
+@keyframes ctms-spin-in   { from { opacity: 0; transform: rotate(-90deg) scale(0.6); } }
+@keyframes ctms-toast-in  { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ctms-ai-star   { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(0.88) rotate(12deg); } }
+@keyframes ctms-twinkle   { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes ctms-pulse-opacity { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes ctms-drift     { from { background-position: 80% 0%, 0 0; } to { background-position: 60% 30%, 0 0; } }
+
+/* ---------- Interaction feedback ---------- */
+.btn {
+  transition: background var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard),
+              color var(--dur-fast) var(--ease-standard), transform var(--dur-instant) var(--ease-standard),
+              box-shadow var(--dur-fast) var(--ease-standard);
+}
+.btn:active { transform: scale(0.98); }
+.icon-btn { transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), transform var(--dur-instant) var(--ease-standard); }
+.icon-btn:active { transform: scale(0.92); }
+:focus-visible { transition: box-shadow var(--dur-fast) var(--ease-standard); }
+
+/* Button loading: label hidden, width kept, spinner in the label color */
+.btn.is-loading { color: transparent !important; pointer-events: none; position: relative; }
+.btn.is-loading > * { visibility: hidden; }
+.btn.is-loading::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--btn-fg); border-right-color: transparent; animation: ctms-spin calc(700ms * var(--motion-scale)) linear infinite;
+}
+.btn.is-done { pointer-events: none; }
+.btn .done-check path { stroke-dasharray: 24; animation: ctms-draw var(--dur-slow) var(--ease-out) both; }
+
+/* Arrow or chevron nudges toward the action on hover */
+.btn .nudge, a .nudge { transition: transform var(--dur-fast) var(--ease-standard); }
+.btn:hover .nudge, a:hover .nudge { transform: translateX(3px); }
+
+/* Theme toggle icon turns in when it changes */
+.theme-toggle svg { animation: ctms-spin-in var(--dur-slow) var(--ease-out); }
+
+/* Checkbox and switch */
+.check input:checked, .action-item input:checked { animation: ctms-pop var(--dur-base) var(--ease-out); }
+.switch input::after { transition: transform var(--dur-base) var(--ease-standard); }
+.switch input { transition: background var(--dur-base) var(--ease-standard); }
+
+/* New count or badge */
+.badge-pop { animation: ctms-pop var(--dur-slow) var(--ease-out); }
+
+/* ---------- Hover ---------- */
+.hover-lift { transition: transform var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard); }
+.hover-lift:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow); }
+.link-grow { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size var(--dur-base) var(--ease-standard); }
+.link-grow:hover, .link-grow:focus-visible { background-size: 100% 1.5px; }
+.table tbody tr { transition: background var(--dur-fast) var(--ease-standard); }
+.side-nav a, .nav-links a, .tab, .dropdown a { transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+
+/* ---------- Tabs ---------- */
+.tabs { position: relative; }
+.tabs .tab-indicator {
+  position: absolute; bottom: -1px; left: 0; height: 2px; width: 0; background: var(--accent); border-radius: 2px;
+  transition: transform var(--dur-base) var(--ease-standard), width var(--dur-base) var(--ease-standard);
+}
+.tabs.has-indicator .tab[aria-selected="true"] { border-bottom-color: transparent; }
+.tab-panel { animation: ctms-fade-up var(--dur-base) var(--ease-out); }
+.tab-panel[hidden] { display: none; }
+
+/* ---------- Menus, overlays, disclosure ---------- */
+.dropdown { display: block; visibility: hidden; opacity: 0; transform: translateY(-4px);
+  transition: opacity var(--dur-fast) var(--ease-in), transform var(--dur-fast) var(--ease-in), visibility 0s linear var(--dur-fast); }
+.has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown { visibility: visible; opacity: 1; transform: none;
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s; }
+.mobile-menu.is-open { animation: ctms-fade-in var(--dur-base) var(--ease-out); }
+.app.nav-open .scrim { animation: ctms-fade-in var(--dur-slow) var(--ease-out); }
+.sidebar { transition: transform var(--dur-slow) var(--ease-standard); }
+.toast-motion { animation: ctms-toast-in var(--dur-slow) var(--ease-out); }
+.toast-motion.is-leaving { opacity: 0; transform: translateY(4px); transition: opacity var(--dur-base) var(--ease-in), transform var(--dur-base) var(--ease-in); }
+.collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-slow) var(--ease-standard); }
+.collapse > * { overflow: hidden; }
+.collapse.is-open { grid-template-rows: 1fr; }
+.chevron-turn { transition: transform var(--dur-base) var(--ease-standard); }
+[aria-expanded="true"] > .chevron-turn { transform: rotate(180deg); }
+
+/* ---------- Loading ---------- */
+.spinner { display: inline-block; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--accent); animation: ctms-spin calc(700ms * var(--motion-scale)) linear infinite; vertical-align: middle; }
+.spinner-sm { width: 14px; height: 14px; }
+.spinner-lg { width: 32px; height: 32px; border-width: 3px; }
+.loader-dots { display: inline-flex; gap: 4px; align-items: center; vertical-align: middle; }
+.loader-dots span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: ctms-dot calc(1200ms * var(--motion-scale)) var(--ease-standard) infinite; }
+.loader-dots span:nth-child(2) { animation-delay: calc(150ms * var(--motion-scale)); }
+.loader-dots span:nth-child(3) { animation-delay: calc(300ms * var(--motion-scale)); }
+.progress { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; position: relative; }
+.progress > span { display: block; height: 100%; width: var(--value, 0%); background: var(--accent); border-radius: inherit; transition: width var(--dur-slower) var(--ease-standard); }
+.progress.is-indeterminate > span { width: 100%; transform-origin: left; animation: ctms-indeterminate calc(1400ms * var(--motion-scale)) var(--ease-standard) infinite; }
+.skeleton { position: relative; overflow: hidden; background: var(--surface-2); border-radius: var(--radius-sm); color: transparent !important; }
+.skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 70%, transparent), transparent);
+  animation: ctms-shimmer calc(1600ms * var(--motion-scale)) var(--ease-standard) infinite; }
+.skeleton-line { height: 12px; margin: 8px 0; }
+.content-in { animation: ctms-fade-up var(--dur-base) var(--ease-out); }
+
+/* ---------- AI star (status of an AI action, not decoration) ---------- */
+.ai-star { width: 20px; height: 20px; color: var(--accent-text); flex: none; overflow: visible; }
+.ai-star .star { transform-origin: 11px 12px; transform-box: view-box; }
+.ai-star.is-thinking .star { animation: ctms-ai-star calc(1600ms * var(--motion-scale)) var(--ease-standard) infinite; }
+.ai-star.is-thinking .spark { animation: ctms-twinkle calc(1600ms * var(--motion-scale)) var(--ease-standard) infinite; }
+.ai-star.is-thinking .spark-2 { animation-delay: calc(500ms * var(--motion-scale)); }
+.ai-status { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* ---------- Images ---------- */
+.img-frame { overflow: hidden; border-radius: var(--radius); background: var(--surface-2); }
+.img-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slower) var(--ease-standard); }
+.img-frame:hover img, a:focus-visible .img-frame img { transform: scale(1.03); }
+.img-fade { opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); }
+.img-fade.is-loaded { opacity: 1; }
+
+/* ---------- Background (one per page, hero only) ---------- */
+.bg-drift { background-repeat: no-repeat; background-size: 140% 140%, auto; animation: ctms-drift calc(24s * var(--motion-scale)) ease-in-out infinite alternate; }
+
+/* ---------- Forms ---------- */
+.radio input::before { transition: transform var(--dur-base) var(--ease-out); }
+.radio input { transition: border-color var(--dur-fast) var(--ease-standard); }
+.radio-card { transition: border-color var(--dur-fast) var(--ease-standard), background var(--dur-fast) var(--ease-standard); }
+.input, .select, .textarea { transition: border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard), background var(--dur-fast) var(--ease-standard); }
+.field-error { animation: ctms-fade-up var(--dur-base) var(--ease-out); }
+.char-count { transition: color var(--dur-fast) var(--ease-standard); }
+
+/* ---------- Search ---------- */
+.search-expand { width: 220px; transition: width var(--dur-slow) var(--ease-standard); }
+.search-expand:focus-within { width: min(420px, 100%); }
+.search-results { animation: ctms-fade-up var(--dur-base) var(--ease-out); transform-origin: top; }
+.search-end > * { animation: ctms-fade-in var(--dur-fast) var(--ease-out); }
+
+/* ---------- Dialog, popover, tooltip, toast ---------- */
+dialog.dialog[open], dialog.palette[open] { animation: ctms-scale-in var(--dur-base) var(--ease-out); }
+dialog.dialog[open]::backdrop, dialog.palette[open]::backdrop { animation: ctms-fade-in var(--dur-base) var(--ease-out); }
+dialog.is-closing { opacity: 0; transform: scale(0.98); transition: opacity var(--dur-fast) var(--ease-in), transform var(--dur-fast) var(--ease-in); }
+dialog.is-closing::backdrop { opacity: 0; transition: opacity var(--dur-fast) var(--ease-in); }
+.popover:not([hidden]) { animation: ctms-scale-in var(--dur-base) var(--ease-out); transform-origin: top left; }
+.tooltip::after { transition: opacity var(--dur-fast) var(--ease-standard) 300ms; }
+.tooltip:hover::after, .tooltip:focus-visible::after { transition-delay: 300ms; }
+.toast-item { animation: ctms-toast-in var(--dur-slow) var(--ease-out); }
+.toast-item.is-leaving { opacity: 0; transform: translateX(8px); transition: opacity var(--dur-base) var(--ease-in), transform var(--dur-base) var(--ease-in); }
+
+/* ---------- Page transitions (supporting browsers only) ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-base); }
+
+/* ---------- Reduced motion ----------
+ * OS setting "reduce motion", or html.reduce-motion (used by the demo toggle).
+ * Movement stops. Short opacity changes stay. Loaders keep a slow, simple signal so status is still visible.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  .btn:active, .icon-btn:active, .hover-lift:hover, .img-frame:hover img, .btn:hover .nudge, a:hover .nudge { transform: none !important; }
+  .spinner, .btn.is-loading::after { animation: ctms-spin 1.6s linear infinite !important; }
+  .loader-dots span, .ai-star.is-thinking .star, .ai-star.is-thinking .spark { animation: ctms-pulse-opacity 1.6s ease-in-out infinite !important; transform: none !important; }
+  .progress.is-indeterminate > span { animation: ctms-pulse-opacity 1.6s ease-in-out infinite !important; transform: none !important; }
+  .skeleton::after, .bg-drift { animation: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+html.reduce-motion .btn:active, html.reduce-motion .icon-btn:active, html.reduce-motion .hover-lift:hover, html.reduce-motion .img-frame:hover img, html.reduce-motion .btn:hover .nudge, html.reduce-motion a:hover .nudge { transform: none !important; }
+html.reduce-motion .spinner, html.reduce-motion .btn.is-loading::after { animation: ctms-spin 1.6s linear infinite !important; }
+html.reduce-motion .loader-dots span, html.reduce-motion .ai-star.is-thinking .star, html.reduce-motion .ai-star.is-thinking .spark,
+html.reduce-motion .progress.is-indeterminate > span { animation: ctms-pulse-opacity 1.6s ease-in-out infinite !important; transform: none !important; }
+html.reduce-motion .skeleton::after, html.reduce-motion .bg-drift { animation: none !important; }

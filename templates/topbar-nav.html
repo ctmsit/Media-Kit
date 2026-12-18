@@ -4,9 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Top Bar Navigation | CTMS Templates</title>
-  <link rel="icon" href="../brand-assets/logos/ctms-mark-red.svg">
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
   <link rel="stylesheet" href="assets/ctms.css">
   <script src="assets/ctms.js"></script>
+  <style>
+    .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-8); align-items: start; }
+    .service-list { list-style: none; margin: 0; padding: 0; display: grid; }
+    .service-list li { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-4); padding: var(--sp-5) 0; border-top: 1px solid var(--border); }
+    .service-list li:last-child { border-bottom: 1px solid var(--border); }
+    .service-list .feature-icon { margin: 0; }
+    .service-list h4 { margin-bottom: var(--sp-1); }
+    .service-list p { margin-bottom: var(--sp-2); }
+    .stats-band { padding: var(--sp-6) 0; border-block: 1px solid var(--border); }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--sp-5); }
+    .stats-row strong { display: block; font-size: var(--fs-3xl); line-height: 1.1; }
+    .stats-row span { color: var(--text-muted); font-size: var(--fs-sm); }
+    @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: var(--sp-5); } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -15,8 +29,8 @@
   <header class="topbar">
     <div class="container">
       <a class="logo" href="#" aria-label="CTMS home">
-        <img class="logo-light" src="../brand-assets/logos/ctms-logo-horizontal-black.svg" alt="CTMS">
-        <img class="logo-dark" src="../brand-assets/logos/ctms-logo-horizontal-white.svg" alt="CTMS">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
       </a>
       <nav aria-label="Primary">
         <ul class="nav-links">
@@ -78,30 +92,25 @@
     </section>
 
     <section class="section">
-      <div class="container">
-        <div class="eyebrow">What we do</div>
-        <h2>Security-first managed IT</h2>
-        <p class="lead" style="max-width:640px">Direct and practical. We keep your systems secure, stable and supported.</p>
-        <div class="grid grid-3" style="margin-top:var(--sp-6)">
-          <article class="card">
-            <div class="feature-icon"><svg><use href="#i-server"/></svg></div>
-            <h4>Managed IT Services</h4>
-            <p class="muted">Proactive management of your full IT environment, from endpoints to network.</p>
-            <a href="#">Learn more</a>
-          </article>
-          <article class="card">
-            <div class="feature-icon"><svg><use href="#i-shield"/></svg></div>
-            <h4>Cybersecurity</h4>
-            <p class="muted">Zero-trust security, 24/7 threat monitoring and endpoint protection.</p>
-            <a href="#">Learn more</a>
-          </article>
-          <article class="card">
-            <div class="feature-icon"><svg><use href="#i-cloud"/></svg></div>
-            <h4>Microsoft 365 &amp; Cloud</h4>
-            <p class="muted">Deployment, management and optimization of Microsoft 365 and Azure.</p>
-            <a href="#">Learn more</a>
-          </article>
+      <div class="container split">
+        <div>
+          <h2>What we look after for you</h2>
+          <p class="lead">One local team runs your IT and security, so you call one number when something breaks.</p>
+          <a class="btn btn-secondary" href="#">See all 10 services</a>
         </div>
+        <ul class="service-list">
+          <li><span class="feature-icon"><svg><use href="#i-server"/></svg></span><div><h4>Managed IT</h4><p class="muted">Patching, monitoring and fixes for every laptop, server and network device.</p><a href="#">How managed IT works</a></div></li>
+          <li><span class="feature-icon"><svg><use href="#i-shield"/></svg></span><div><h4>Cybersecurity</h4><p class="muted">Endpoint protection, MFA, email filtering and a SOC that watches alerts 24/7.</p><a href="#">What our SOC monitors</a></div></li>
+          <li><span class="feature-icon"><svg><use href="#i-cloud"/></svg></span><div><h4>Microsoft 365 and Azure</h4><p class="muted">Licensing, migration, Teams and SharePoint setup, and backup for all of it.</p><a href="#">Microsoft 365 services</a></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section stats-band">
+      <div class="container stats-row">
+        <div><strong>30+</strong><span>years serving Ohio businesses</span></div>
+        <div><strong>11 min</strong><span>average first response</span></div>
+        <div><strong>100%</strong><span>local engineers, no outsourcing</span></div>
       </div>
     </section>
 
@@ -123,8 +132,8 @@
       <div class="grid grid-4">
         <div>
           <span class="logo on-dark">
-            <img class="logo-light" src="../brand-assets/logos/ctms-logo-tagline-black.svg" alt="CTMS">
-            <img class="logo-dark" src="../brand-assets/logos/ctms-logo-tagline-white.svg" alt="CTMS, Tech with Integrity" style="height:44px">
+            <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-tagline-black.svg" alt="CTMS">
+            <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-tagline-white.svg" alt="CTMS, Tech with Integrity" style="height:44px">
           </span>
           <p style="margin-top:var(--sp-4)">847 Pier Dr., Akron, OH 44307<br>844-286-7644</p>
         </div>

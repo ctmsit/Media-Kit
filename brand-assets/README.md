@@ -7,7 +7,8 @@ Colors, type, logos and design tokens for CTMS websites, apps, documents and mar
 | [`colors/`](colors/) | One PNG swatch per color, palette sheets, theme map and contrast sheet |
 | [`logos/`](logos/) | Tightly cropped SVG and PNG logos for UI use, and the logo-on-backgrounds sheet |
 | [`typography/`](typography/) | Type specimen PNG |
-| [`fonts/`](fonts/) | Open Sans TTF files (Regular, SemiBold, Bold) and the SIL Open Font License |
+| [`icons/`](icons/README.md) | 356 outline icons (SVG files, sprite, JSON, contact sheet) in one consistent style |
+| [`fonts/`](fonts/) | Plus Jakarta Sans (SemiBold, Bold) and Open Sans (Regular, SemiBold, Bold) TTF files, with their SIL Open Font Licenses |
 | [`tokens/`](tokens/) | `ctms-tokens.css` (CSS variables, light and dark) and `ctms-colors.json` (color data) |
 
 ---
@@ -90,47 +91,56 @@ CMYK values are calculated from RGB. For print jobs, ask the printer for a proof
 
 ## Typography
 
-<p align="center"><img src="typography/type-specimen.png" alt="Open Sans type specimen" width="900"></p>
+<p align="center"><img src="typography/type-specimen.png" alt="Plus Jakarta Sans and Open Sans type specimen" width="900"></p>
 
-CTMS uses **Open Sans** for headings, body and UI. This matches www.ctmsit.com (checked 2026-12-18: the site loads Open Sans 400 and 700 from Google Fonts for both headings and body).
+CTMS uses two families (decided 2026-12-18):
 
-| Role | Weight | Size (web) |
-|---|---|---|
-| H1 | Bold 700 | 36 to 48 px, line height 1.2 |
-| H2 | Bold 700 | 32 px |
-| H3 | Bold 700 | 24 px |
-| H4 | Bold 700 | 20 px |
-| Lead | Regular 400 | 18 px, line height 1.6 |
-| Body | Regular 400 | 16 px, line height 1.6 |
-| UI label, button, nav | SemiBold 600 | 14 px |
-| Eyebrow | Bold 700 | 12 px, uppercase, letter spacing 0.12em |
+- **Plus Jakarta Sans** for headings (H1 to H4) and stat numbers. It gives headings a clear difference from body text.
+- **Open Sans** for body text, buttons, labels, navigation and forms. This matches the body text on www.ctmsit.com.
+
+Do not use Plus Jakarta Sans for paragraphs or UI labels, and do not use a third family.
+
+| Role | Font | Weight | Size (web) |
+|---|---|---|---|
+| H1 | Plus Jakarta Sans | Bold 700 | 36 to 48 px, line height 1.2, letter spacing -0.02em |
+| H2 | Plus Jakarta Sans | Bold 700 | 32 px, letter spacing -0.01em |
+| H3 | Plus Jakarta Sans | Bold 700 | 24 px |
+| H4 | Plus Jakarta Sans | Bold 700 | 20 px |
+| Stat number | Plus Jakarta Sans | Bold 700 | 32 px |
+| Lead | Open Sans | Regular 400 | 18 px, line height 1.6 |
+| Body | Open Sans | Regular 400 | 16 px, line height 1.6 |
+| UI label, button, nav | Open Sans | SemiBold 600 | 14 px |
+| Eyebrow | Open Sans | Bold 700 | 12 px, uppercase, letter spacing 0.12em |
 
 ```css
-font-family: 'Open Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+--font-heading: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+--font-sans:    'Open Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
 ```
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 ```
 
-For Word, PowerPoint and email, install the TTF files from [`fonts/`](fonts/). Where Open Sans is not available (for example, in Outlook email), the fallback is Segoe UI, then Arial. Open Sans is free under the [SIL Open Font License](fonts/OFL.txt).
+For Word, PowerPoint and email, install the TTF files from [`fonts/`](fonts/). Where the fonts are not available (for example, in Outlook email), the fallback is Segoe UI, then Arial. Both fonts are free under the SIL Open Font License: [Open Sans](fonts/OFL.txt), [Plus Jakarta Sans](fonts/OFL-PlusJakartaSans.txt).
 
 ---
 
 ## Logos for UI
 
-The official logo files stay in [`../Logo/`](../Logo/README.md). Those files sit on large square canvases with padding. The files in [`logos/`](logos/) are the same 2027 artwork with the canvas cropped to the artwork, so they size correctly in navigation bars and buttons. The artwork is not changed.
+The official logo files stay in [`../Logo/`](../Logo/README.md). Those files sit on large square canvases with padding. The files in [`logos/`](logos/) are the same artwork with the canvas cropped to the artwork, so they size correctly in navigation bars and buttons. The artwork is not changed.
+
+They follow the same year folders and file names as [`Logo/main/<YYYY>/`](../Logo/README.md#year-folders-use-these-for-new-work): `logos/2027/ctms-logo-black.svg` is the cropped copy of `Logo/main/2027/ctms-logo-black.svg`. When a new logo year is added, add a cropped `logos/<YYYY>/` folder with the same names and change the year in the template paths.
 
 | File | Use |
 |---|---|
-| `ctms-logo-horizontal-black.svg` / `.png` | Top bars and headers on light backgrounds |
-| `ctms-logo-horizontal-white.svg` / `.png` | Top bars, footers and heroes on dark backgrounds |
-| `ctms-logo-tagline-black.svg` / `.png` | Footers, sign-in brand panel, print (light) |
-| `ctms-logo-tagline-white.svg` / `.png` | Footers, sign-in brand panel (dark) |
-| `ctms-mark-red.svg` / `.png` | Favicon, app icon, collapsed sidebar, mobile app bar |
-| `ctms-mark-white.svg` / `.png` | Mark on red or photo backgrounds |
+| `2027/ctms-logo-black.svg` / `.png` | Top bars and headers on light backgrounds |
+| `2027/ctms-logo-white.svg` / `.png` | Top bars, footers and heroes on dark backgrounds |
+| `2027/ctms-logo-tagline-black.svg` / `.png` | Footers, sign-in brand panel, print (light) |
+| `2027/ctms-logo-tagline-white.svg` / `.png` | Footers, sign-in brand panel (dark) |
+| `2027/ctms-mark-red.svg` / `.png` | Favicon, app icon, collapsed sidebar, mobile app bar |
+| `2027/ctms-mark-white.svg` / `.png` | Mark on red or photo backgrounds |
 
 <p align="center"><img src="logos/logo-on-backgrounds.png" alt="CTMS logo on approved backgrounds" width="900"></p>
 
@@ -139,6 +149,14 @@ The official logo files stay in [`../Logo/`](../Logo/README.md). Those files sit
 - Keep clear space equal to the height of the "C" in CTMS on all sides.
 - Minimum size: 80 px wide on screen, 1 inch in print. Below that, use the mark alone.
 - The full usage rules are in the main [README](../README.md#logo-usage-guidelines).
+
+---
+
+## Icons
+
+<p align="center"><img src="icons/icon-sheet.png" alt="CTMS icon set contact sheet" width="700"></p>
+
+356 outline icons on a 24 px grid with a 2 px round stroke, grouped into security, network, cloud and backup, devices, support, users, business, files, interface and status. Source: Lucide (ISC license). See the [icon README](icons/README.md) for files, sizes and rules, and [`templates/icons.html`](../templates/icons.html) to search and copy.
 
 ---
 
