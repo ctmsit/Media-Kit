@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email templates | CTMS Templates</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css">
+  <script src="assets/ctms.js"></script>
+  <style>
+    .mail-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--sp-5); margin-top: var(--sp-5); align-items: start; }
+    .mail-list { display: grid; gap: 4px; position: sticky; top: calc(var(--topbar-h) + 16px); }
+    .mail-list button { text-align: left; border: 1px solid transparent; background: none; padding: 10px 12px; border-radius: var(--radius-sm); cursor: pointer; color: var(--text); font: inherit; }
+    .mail-list button small { display: block; color: var(--text-subtle); font-size: var(--fs-xs); margin-top: 2px; }
+    .mail-list button:hover { background: var(--surface-2); }
+    .mail-list button[aria-selected="true"] { background: var(--accent-surface); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+    .mail-tools { display: flex; gap: var(--sp-3); flex-wrap: wrap; align-items: center; margin-bottom: var(--sp-3); }
+    .seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 999px; padding: 2px; }
+    .seg button { border: 0; background: none; padding: 6px 14px; border-radius: 999px; font: 600 var(--fs-xs)/1 var(--font-sans); color: var(--text-muted); cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    .mail-meta { font-size: var(--fs-sm); margin-bottom: var(--sp-3); }
+    .mail-meta div { display: flex; gap: var(--sp-3); padding: 2px 0; }
+    .mail-meta span { color: var(--text-subtle); width: 70px; flex: none; }
+    .mail-stage { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-4); display: grid; justify-items: center; overflow-x: auto; }
+    .mail-stage iframe { border: 0; width: 700px; max-width: 100%; height: 900px; background: #F4F4F4; border-radius: 6px; transition: width var(--dur-slow) var(--ease-standard); }
+    .mail-stage.is-phone iframe { width: 375px; }
+    .mail-stage pre { width: 100%; max-width: 700px; margin: 0; white-space: pre-wrap; font: 13px/1.6 var(--font-mono); background: var(--surface); color: var(--text); padding: var(--sp-5); border-radius: 6px; border: 1px solid var(--border); }
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-5); margin-top: var(--sp-4); }
+    .rules-grid ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--sp-2); font-size: var(--fs-sm); }
+    pre.code { background: var(--ctms-neutral-900); color: #eee; padding: var(--sp-4); border-radius: var(--radius); overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+    .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-3); counter-reset: step; margin-top: var(--sp-4); }
+    .flow .card { position: relative; padding-top: var(--sp-6); font-size: var(--fs-sm); }
+    .flow .card::before { counter-increment: step; content: counter(step); position: absolute; top: var(--sp-3); left: var(--sp-5); width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 12px/24px var(--font-sans); text-align: center; }
+    @media (max-width: 900px) { .mail-layout { grid-template-columns: 1fr; } .mail-list { position: static; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Templates index">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <span class="badge no-dot">Email</span>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">All samples</a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main" style="padding-bottom:var(--sp-9)">
+    <section style="padding-top:var(--sp-7)">
+      <h1>Email templates</h1>
+      <p class="lead" style="max-width:780px">One layout and one set of components for every CTMS email: approvals, reports, reminders, ticket updates and sign-in codes. Each template comes as HTML, plain text and an <code>.eml</code> file you can open in Outlook or Apple Mail.</p>
+    </section>
+
+    <div class="mail-layout">
+      <nav class="mail-list" role="tablist" aria-label="Templates" id="mail-list"></nav>
+      <section aria-live="polite">
+        <div class="mail-tools">
+          <div class="seg" role="group" aria-label="Width"><button data-w="desktop" aria-pressed="true">Desktop</button><button data-w="phone" aria-pressed="false">Phone</button></div>
+          <div class="seg" role="group" aria-label="Mail client theme"><button data-s="light" aria-pressed="true">Light</button><button data-s="dark" aria-pressed="false">Dark</button></div>
+          <div class="seg" role="group" aria-label="Part"><button data-p="html" aria-pressed="true">HTML</button><button data-p="text" aria-pressed="false">Plain text</button></div>
+          <span style="flex:1"></span>
+          <a class="btn btn-secondary btn-sm" id="dl-html" href="#" target="_blank"><svg><use href="#i-external"/></svg> Open HTML</a>
+          <a class="btn btn-sm" id="dl-eml" href="#" download><svg><use href="#i-download"/></svg> Download .eml</a>
+        </div>
+        <div class="mail-meta card" id="mail-meta"></div>
+        <div class="mail-stage" id="stage"><iframe id="frame" title="Email preview"></iframe></div>
+      </section>
+    </div>
+
+    <section style="padding-top:var(--sp-8)">
+      <h2>Buttons and interactions</h2>
+      <p class="muted" style="max-width:760px">Email clients have no JavaScript, strip forms, and many ignore <code>:hover</code>. Every interaction is a link that opens a page. The <strong>Components</strong> template above shows every button and block.</p>
+      <div class="rules-grid">
+        <div class="card"><h3>Buttons</h3><ul>
+          <li>One <strong>primary</strong> (red) button per email. A second choice uses the <strong>outline</strong> button. <strong>Dark</strong> is for internal (staff) emails.</li>
+          <li>44 px tall, 4 px radius, 15 px semibold label. Labels are verbs: "Approve", "View the report".</li>
+          <li>Bulletproof markup: a VML rounded rectangle for Outlook on Windows and a padded link everywhere else. Copy it from <code>templates/email/partials/</code>.</li>
+          <li>On phones, buttons stack and fill the width.</li>
+          <li>Hover darkens the red where the client supports it. Nothing depends on hover.</li>
+          <li>Put the full URL in the plain-text part.</li>
+        </ul></div>
+        <div class="card"><h3>Approve and deny (scanner-safe)</h3><ul>
+          <li>Never change anything on a GET request. Mail security scanners open every link in a message.</li>
+          <li>The button opens a confirmation page with a token. The change happens only when the user presses Confirm (a POST).</li>
+          <li>Tokens expire (7 days for approvals) and work once. Say so under the buttons.</li>
+          <li>After confirming, show a clear result page and send a short receipt email.</li>
+        </ul></div>
+        <div class="card"><h3>Links</h3><ul>
+          <li>Deep-link to the exact item (ticket, report, incident), not to a home page.</li>
+          <li>Report and sign-in links carry an expiring token. State the expiry ("valid for 30 days", "expires in 10 minutes").</li>
+          <li>Phone numbers use <code>tel:</code> links. Support emails accept replies and add them to the ticket.</li>
+          <li>Footer links: Client portal, Manage notifications, Get help.</li>
+        </ul></div>
+        <div class="card"><h3>Every email</h3><ul>
+          <li>600 px, single column, tables, inline styles. Preheader text set.</li>
+          <li>Logo from the hosted URL (GitHub Pages), never a <code>data:</code> URI: Gmail and Outlook block those.</li>
+          <li>Saira headings and Open Sans body load in Apple Mail and iOS; others fall back to Segoe UI and Arial.</li>
+          <li>Light and dark mode: the white logo swaps in, colors adjust (Apple Mail, iOS, Outlook.com, Outlook for Mac).</li>
+          <li>HTML and plain-text parts. Escape every value inserted into the HTML.</li>
+          <li>Footer: why they got it, links, address and phone.</li>
+        </ul></div>
+      </div>
+
+      <h3 style="margin-top:var(--sp-7)">Approval flow</h3>
+      <div class="flow">
+        <div class="card"><strong>Email</strong><br>License Officer gets "Approve 6 Microsoft 365 licenses?" with Approve and Deny.</div>
+        <div class="card"><strong>Confirmation page</strong><br>The link opens a page showing the request. Nothing has changed yet. <a href="email-confirm.html">See the page</a>.</div>
+        <div class="card"><strong>Confirm (POST)</strong><br>The officer presses Confirm. The app checks the token, records the decision, and marks the token used.</div>
+        <div class="card"><strong>Result and receipt</strong><br>The page shows "Approved". The requester and officer get a short receipt email.</div>
+      </div>
+
+      <h3 style="margin-top:var(--sp-7)">Use in an app</h3>
+      <p class="muted" style="max-width:780px">Teams Hub sends mail with Microsoft Graph (<code>POST /me/sendMail</code>). Graph takes one body, so send the HTML file's markup as <code>contentType: "HTML"</code>; keep the plain text for SMTP senders and tests. Build templates from the same layout: copy <code>templates/email/&lt;name&gt;.html</code>, replace the example values, and escape every value.</p>
+      <pre class="code">// Teams Hub (TypeScript) – escape values, send with Graph
+const html = layout({
+  subject: `Approve: ${escapeHtml(qty)} ${escapeHtml(product)} for ${escapeHtml(client)}`,
+  preheader: 'Approve or deny; nothing changes until you confirm.',
+  body: h1('Approve 6 Microsoft 365 licenses?') + kv(rows) +
+        buttons(button('Approve', approveUrl), button('Deny', denyUrl, 'outline')),
+});
+await sendGraphMail({ to, subject, html });   // packages/integrations/src/graphMail.ts</pre>
+      <p class="muted" style="font-size:var(--fs-sm)">The reference builder is <code>tools/build_emails.py</code> (one layout, one component set). Run <code>python3 tools/build_emails.py</code> after a change.</p>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    var list = document.getElementById('mail-list'), frame = document.getElementById('frame'), stage = document.getElementById('stage');
+    var state = { name: null, w: 'desktop', s: 'light', p: 'html' };
+    var data = [];
+    function q(sel) { return document.querySelector(sel); }
+    function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+    function forceDark() {
+      var doc = frame.contentDocument; if (!doc) return;
+      var old = doc.getElementById('force-dark'); if (old) old.remove();
+      if (state.s !== 'dark') return;
+      var css = Array.prototype.map.call(doc.querySelectorAll('style'), function (s) { return s.textContent; }).join('\n');
+      var m = css.match(/@media \(prefers-color-scheme: dark\) \{([\s\S]*?)\n\}/);
+      if (!m) return;
+      var st = doc.createElement('style'); st.id = 'force-dark'; st.textContent = m[1]; doc.head.appendChild(st);
+    }
+    function fit() { try { frame.style.height = (frame.contentDocument.documentElement.scrollHeight + 4) + 'px'; } catch (e) {} }
+    function show() {
+      var t = data.find(function (d) { return d.name === state.name; }); if (!t) return;
+      list.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.name === state.name)); });
+      q('#mail-meta').innerHTML = '<div><span>Subject</span><strong>' + esc(t.subject) + '</strong></div><div><span>Preview</span>' + esc(t.preheader) + '</div>';
+      q('#dl-html').href = 'email/' + t.name + '.html';
+      q('#dl-eml').href = 'email/' + t.name + '.eml';
+      stage.classList.toggle('is-phone', state.w === 'phone');
+      var pre = stage.querySelector('pre');
+      if (state.p === 'text') {
+        frame.hidden = true;
+        if (!pre) { pre = document.createElement('pre'); stage.appendChild(pre); }
+        pre.hidden = false; pre.textContent = 'Loading…';
+        fetch('email/' + t.name + '.txt').then(function (r) { return r.text(); }).then(function (x) { pre.textContent = x; }).catch(function () { pre.textContent = 'Open this page over http to see the plain-text part.'; });
+      } else {
+        if (pre) pre.hidden = true;
+        frame.hidden = false;
+        var src = 'email/' + t.name + '.html';
+        if (frame.getAttribute('src') !== src) frame.setAttribute('src', src); else { forceDark(); setTimeout(fit, 50); }
+      }
+      history.replaceState(null, '', '#' + t.name);
+    }
+    frame.addEventListener('load', function () { forceDark(); fit(); setTimeout(fit, 600); });
+    window.addEventListener('resize', function () { setTimeout(fit, 300); });
+    document.querySelectorAll('.seg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var key = b.dataset.w ? 'w' : b.dataset.s ? 's' : 'p';
+        state[key] = b.dataset[key];
+        b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        show(); setTimeout(fit, 350);
+      });
+    });
+    var TEMPLATES = [
+      ['approval-request', 'Approval request', 'Approve or deny, confirmed on a page'],
+      ['report-ready', 'Report ready', 'RCA or report with a link and PDF'],
+      ['reminder', 'Reminder', 'Something is due (staff)'],
+      ['ticket-update', 'Ticket update', 'Engineer replied, waiting on you'],
+      ['sign-in-code', 'Sign-in code', 'One-time code, expires'],
+      ['components', 'Components', 'Every button and block']
+    ];
+    fetch('email/templates.json').then(function (r) { return r.json(); }).catch(function () { return null; }).then(function (json) {
+      data = TEMPLATES.map(function (t) {
+        var j = json && json.find(function (x) { return x.name === t[0]; });
+        return { name: t[0], title: t[1], note: t[2], subject: j ? j.subject : t[1], preheader: j ? j.preheader : '' };
+      });
+      list.innerHTML = data.map(function (d) { return '<button role="tab" data-name="' + d.name + '" aria-selected="false">' + esc(d.title) + '<small>' + esc(d.note) + '</small></button>'; }).join('');
+      list.querySelectorAll('button').forEach(function (b) { b.onclick = function () { state.name = b.dataset.name; show(); }; });
+      var h = location.hash.slice(1);
+      state.name = data.some(function (d) { return d.name === h; }) ? h : data[0].name;
+      show();
+    });
+  })();
+  </script>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" aria-label="Version and changelog">v<span data-kit-version></span></button>
+  </footer>
+</body>
+</html>
