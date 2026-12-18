@@ -121,16 +121,18 @@ For Word, PowerPoint and email, install the TTF files from [`fonts/`](fonts/). W
 
 ## Logos for UI
 
-The official logo files stay in [`../Logo/`](../Logo/README.md). Those files sit on large square canvases with padding. The files in [`logos/`](logos/) are the same 2027 artwork with the canvas cropped to the artwork, so they size correctly in navigation bars and buttons. The artwork is not changed.
+The official logo files stay in [`../Logo/`](../Logo/README.md). Those files sit on large square canvases with padding. The files in [`logos/`](logos/) are the same artwork with the canvas cropped to the artwork, so they size correctly in navigation bars and buttons. The artwork is not changed.
+
+They follow the same year folders and file names as [`Logo/main/<YYYY>/`](../Logo/README.md#year-folders-use-these-for-new-work): `logos/2027/ctms-logo-black.svg` is the cropped copy of `Logo/main/2027/ctms-logo-black.svg`. When a new logo year is added, add a cropped `logos/<YYYY>/` folder with the same names and change the year in the template paths.
 
 | File | Use |
 |---|---|
-| `ctms-logo-horizontal-black.svg` / `.png` | Top bars and headers on light backgrounds |
-| `ctms-logo-horizontal-white.svg` / `.png` | Top bars, footers and heroes on dark backgrounds |
-| `ctms-logo-tagline-black.svg` / `.png` | Footers, sign-in brand panel, print (light) |
-| `ctms-logo-tagline-white.svg` / `.png` | Footers, sign-in brand panel (dark) |
-| `ctms-mark-red.svg` / `.png` | Favicon, app icon, collapsed sidebar, mobile app bar |
-| `ctms-mark-white.svg` / `.png` | Mark on red or photo backgrounds |
+| `2027/ctms-logo-black.svg` / `.png` | Top bars and headers on light backgrounds |
+| `2027/ctms-logo-white.svg` / `.png` | Top bars, footers and heroes on dark backgrounds |
+| `2027/ctms-logo-tagline-black.svg` / `.png` | Footers, sign-in brand panel, print (light) |
+| `2027/ctms-logo-tagline-white.svg` / `.png` | Footers, sign-in brand panel (dark) |
+| `2027/ctms-mark-red.svg` / `.png` | Favicon, app icon, collapsed sidebar, mobile app bar |
+| `2027/ctms-mark-white.svg` / `.png` | Mark on red or photo backgrounds |
 
 <p align="center"><img src="logos/logo-on-backgrounds.png" alt="CTMS logo on approved backgrounds" width="900"></p>
 

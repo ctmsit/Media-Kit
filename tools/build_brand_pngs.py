@@ -93,20 +93,20 @@ def wrap(draw, text, fnt, width):
 
 
 def mark(size):
-    p = BA / "logos" / "ctms-mark-red.png"
+    p = BA / "logos" / "2027" / "ctms-mark-red.png"
     im = Image.open(p).convert("RGBA")
     im.thumbnail((size, size), Image.LANCZOS)
     return im
 
 
 def logo(name, height):
-    im = Image.open(BA / "logos" / name).convert("RGBA")
+    im = Image.open(BA / "logos" / "2027" / name).convert("RGBA")
     w = round(im.width * height / im.height)
     return im.resize((w, height), Image.LANCZOS)
 
 
 def header(img, draw, title, subtitle, pad=64):
-    lg = logo("ctms-logo-horizontal-black.png", 44)
+    lg = logo("ctms-logo-black.png", 44)
     img.alpha_composite(lg, (pad, pad))
     draw.text((pad, pad + 80), title, font=font("bold", 48), fill=DARK)
     draw.text((pad, pad + 145), subtitle, font=font("regular", 24), fill=MUTED)
@@ -315,9 +315,9 @@ def logo_sheet(out):
     img = Image.new("RGBA", (W, H), WHITE)
     d = ImageDraw.Draw(img)
     y = header(img, d, "Logo on backgrounds", "Black wordmark on light. White wordmark on dark. The red mark stays red on both.")
-    tiles = [("#FFFFFF", "ctms-logo-horizontal-black.png", "White  ·  black logo"),
-             ("#F7F7F7", "ctms-logo-horizontal-black.png", "Gray 50  ·  black logo"),
-             ("#171717", "ctms-logo-horizontal-white.png", "CTMS Dark  ·  white logo"),
+    tiles = [("#FFFFFF", "ctms-logo-black.png", "White  ·  black logo"),
+             ("#F7F7F7", "ctms-logo-black.png", "Gray 50  ·  black logo"),
+             ("#171717", "ctms-logo-white.png", "CTMS Dark  ·  white logo"),
              ("#1F1F1F", "ctms-logo-tagline-white.png", "Gray 800  ·  white logo with tagline")]
     tw, th = (W - 128 - 24) // 2, 260
     for i, (bg, f, label) in enumerate(tiles):
