@@ -111,35 +111,39 @@ Profile photos for press, media, bios, and the website. Use high-quality origina
 
 ## Brand Colors
 
-Existing brand palette; confirm these values against the 2027 brand guidelines before use.
+The full palette, PNG swatches, contrast rules and light/dark theme tokens are in the [brand kit](brand-assets/README.md). Copy the CSS variables from [`brand-assets/tokens/ctms-tokens.css`](brand-assets/tokens/ctms-tokens.css).
 
 ### Primary Palette
 
 | Role | Name | Hex | RGB | Usage |
 |---|---|---|---|---|
-| Primary Red | CTMS Red | `#A60200` | `166, 2, 0` | Buttons, CTAs, headings, accents, logo mark |
+| Primary Red | CTMS Red | `#A70200` | `167, 2, 0` | Buttons, CTAs, headings, accents, logo mark |
 | Dark / Black | CTMS Dark | `#171717` | `23, 23, 23` | Body text, dark backgrounds, navbar dark mode |
 | White | White | `#FFFFFF` | `255, 255, 255` | Backgrounds, reversed text on dark sections |
 
-### Extended / Supporting Tones
+`#A70200` is the red in the 2027 vector logo files. Earlier versions of this sheet listed `#A60200`; the two are visually identical.
 
-Existing supporting tones — use sparingly for gradients or hover states.
+### Supporting Tones
 
 | Role | Hex | Notes |
 |---|---|---|
-| Red Dark | `#9A0100` | Hover state for buttons, pressed state |
-| Red Light | `#B10300` | Highlights, active states |
-| Off-Black | `#161616` | Alternate dark background, footer |
+| Red Dark | `#930200` | Button hover. Same as the ctmsit.com primary color |
+| Red Deep | `#7A0100` | Button pressed state |
+| Red Bright | `#FF6B5E` | Red text and links on dark backgrounds |
+| Gray 50 | `#F7F7F7` | Light page background |
+| Gray 600 | `#515151` | Muted text |
 
-### CSS Variables (Paste into your theme/stylesheet)
+Legacy values `#9A0100`, `#B10300` and `#161616` from earlier versions of this sheet are replaced by the tones above.
+
+### CSS Variables (short set)
 
 ```css
 :root {
-  --ctms-red:        #A60200;
-  --ctms-red-dark:   #9A0100;
-  --ctms-red-light:  #B10300;
+  --ctms-red:        #A70200;
+  --ctms-red-dark:   #930200;
+  --ctms-red-deep:   #7A0100;
+  --ctms-red-bright: #FF6B5E;
   --ctms-dark:       #171717;
-  --ctms-off-black:  #161616;
   --ctms-white:      #FFFFFF;
 }
 ```
@@ -150,39 +154,31 @@ If using Elementor, add these under **Elementor > Site Settings > Global Colors*
 
 | Label | Hex |
 |---|---|
-| Brand Red | `#A60200` |
+| Brand Red | `#A70200` |
 | Brand Dark | `#171717` |
 | Brand White | `#FFFFFF` |
-| Red Hover | `#9A0100` |
+| Red Hover | `#930200` |
+
+For the Kadence global palette mapping, see the [brand kit](brand-assets/README.md#wordpress-kadence-and-elementor).
 
 ---
 
 ## Brand Fonts
 
-> **TODO:** Confirm exact font names from WordPress Admin.
-> Go to: **Appearance > Kadence > Typography** or **Elementor > Site Settings > Global Fonts**
-
-### Where to find confirmed values
-1. Log in to `ctmsit.com/wp-admin`
-2. Navigate to **Appearance > Customize > Typography** (Kadence theme)
-3. Or: **Elementor > Site Settings > Typography**
-4. Note the Heading font and Body font names and weights
-
-### Placeholder (update once confirmed)
+**Open Sans** for headings, body and UI. Confirmed from the live site on 2026-12-18 (Kadence loads Open Sans 400 and 700 from Google Fonts; headings inherit the body font).
 
 | Role | Font | Weight | Use |
 |---|---|---|---|
-| Headings | *(confirm from WP Admin)* | Bold / 700 | H1–H3 page titles |
-| Body | *(confirm from WP Admin)* | Regular / 400 | Paragraphs, descriptions |
-| Accent / UI | *(confirm from WP Admin)* | SemiBold / 600 | Buttons, labels, nav |
+| Headings | Open Sans | Bold / 700 | H1 to H4 |
+| Body | Open Sans | Regular / 400 | Paragraphs, descriptions |
+| Accent / UI | Open Sans | SemiBold / 600 | Buttons, labels, nav |
 
-### CSS Font Stack Snippet (fill in after confirming)
+Font files for Office and print: [`brand-assets/fonts/`](brand-assets/fonts/). Type scale: [type specimen](brand-assets/typography/type-specimen.png).
 
 ```css
-/* Replace FontName with confirmed font from WP Admin */
 :root {
-  --font-heading: 'FontName', sans-serif;
-  --font-body:    'FontName', sans-serif;
+  --font-heading: 'Open Sans', 'Segoe UI', Arial, sans-serif;
+  --font-body:    'Open Sans', 'Segoe UI', Arial, sans-serif;
 }
 
 h1, h2, h3, h4 {
@@ -215,7 +211,7 @@ body, p {
 
 ### Red CTA Button
 ```html
-<a href="#" style="background:#A60200; color:#fff; font-weight:600; padding:12px 24px; border-radius:4px; text-decoration:none; display:inline-block;">
+<a href="#" style="background:#A70200; color:#fff; font-weight:600; padding:12px 24px; border-radius:4px; text-decoration:none; display:inline-block;">
   Get Started
 </a>
 ```
