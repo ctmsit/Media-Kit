@@ -70,6 +70,18 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
   <header class="topbar">
     <div class="container">
       <a class="logo" href="index.html" aria-label="Templates index">
@@ -176,6 +188,8 @@
   document.querySelectorAll('[data-glass]').forEach((el) =&gt; {
     const glass = new LiquidGlassEngine(el, {
       quality: 'medium', refractionMode: 'auto', appearance: 'dark',
+      // CTMS defaults: soft rim light, shallow curve
+      edgeHighlight: 0.35, specularStrength: 0.08, chromaticAberration: 0.05, bezelWidth: 16, thickness: 10, refractionStrength: 10,
       ...JSON.parse(el.dataset.glass),
     });
     if (el.matches('[data-press]')) glass.enableLiquidPress();
@@ -192,7 +206,8 @@
       const { LiquidGlassEngine } = await import('./vendor/quick-liquid/index.mjs');
       const engines = [];
       document.querySelectorAll('[data-glass]').forEach((el) => {
-        const glass = new LiquidGlassEngine(el, { quality: 'medium', refractionMode: 'auto', appearance: 'dark', ...JSON.parse(el.dataset.glass) });
+        // CTMS defaults: soft rim light and a shallow curve, so the edge does not glare.
+        const glass = new LiquidGlassEngine(el, { quality: 'medium', refractionMode: 'auto', appearance: 'dark', edgeHighlight: 0.35, specularStrength: 0.08, chromaticAberration: 0.05, bezelWidth: 16, thickness: 10, refractionStrength: 10, ...JSON.parse(el.dataset.glass) });
         if (el.matches('[data-press]')) glass.enableLiquidPress();
         engines.push(glass);
       });
@@ -205,10 +220,10 @@
     }
   </script>
   <noscript><style>#ql-status{display:none}</style></noscript>
-  <div class="look-switch" role="group" aria-label="Design version" data-liquid>
-    <span>Version</span>
-    <button type="button" data-action="look" data-look="standard" aria-pressed="true">Standard</button>
-    <button type="button" data-action="look" data-look="glass" aria-pressed="false">Liquid Glass</button>
-  </div>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" aria-label="Version and changelog">v<span data-kit-version></span></button>
+  </footer>
 </body>
 </html>

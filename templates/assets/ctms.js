@@ -6,6 +6,9 @@
  * Version: ?look=standard|glass, then saved choice, then Standard. Glass styles: ctms-glass.css.
  */
 (function () {
+  /* Media kit version: keep in step with VERSION, README.md and CHANGELOG.md (tools/check_version.sh). */
+  var KIT_VERSION = '1.0.0';
+  var ISSUES_URL = 'https://github.com/ctmsit/Media-Kit/issues/new';
   var KEY = 'ctms-theme';
   var root = document.documentElement;
   var param = new URLSearchParams(location.search).get('theme');
@@ -21,7 +24,9 @@
   var lookSaved = null;
   try { lookSaved = localStorage.getItem(LOOK_KEY); } catch (e) {}
   var look = lookParam || lookSaved || 'standard';
-  if (look === 'glass') root.setAttribute('data-look', 'glass');
+  /* White-label pages show the client brand; they always use the Standard surfaces. */
+  var IS_WL = /\/whitelabel\//.test(location.pathname);
+  if (look === 'glass' && !IS_WL) root.setAttribute('data-look', 'glass');
   if (new URLSearchParams(location.search).has('shot')) root.classList.add('is-shot'); /* screenshots: hide sample controls */
   var engines = [];
 
@@ -31,7 +36,7 @@
     import(new URL('../vendor/quick-liquid/index.mjs', SRC).href).then(function (m) {
       if (root.getAttribute('data-look') !== 'glass') return;
       document.querySelectorAll('[data-liquid]').forEach(function (el) {
-        engines.push(new m.LiquidGlassEngine(el, { material: 'regular', quality: 'low', refractionMode: 'auto', borderRadius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 16, appearance: root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light' }));
+        engines.push(new m.LiquidGlassEngine(el, { material: 'regular', quality: 'low', refractionMode: 'auto', edgeHighlight: 0.35, specularStrength: 0.08, chromaticAberration: 0.05, bezelWidth: 16, thickness: 10, refractionStrength: 10, borderRadius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 16, appearance: root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light' }));
       });
       root.classList.add('ql-live');
     }).catch(function () {});
@@ -42,16 +47,44 @@
   }
   function setLook(l) {
     look = l;
-    if (l === 'glass') root.setAttribute('data-look', 'glass'); else root.removeAttribute('data-look');
     try { localStorage.setItem(LOOK_KEY, l); } catch (e) {}
+    var on = l === 'glass' && !IS_WL;
+    if (on) root.setAttribute('data-look', 'glass'); else root.removeAttribute('data-look');
     document.querySelectorAll('[data-action="look"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-look') === l)); });
-    if (l === 'glass') startLiquid(); else stopLiquid();
+    syncViewSwitch();
+    if (on) startLiquid(); else stopLiquid();
+  }
+
+  /* View switch (sample pages): CTMS | Liquid Glass | White Label || Light | Dark.
+     White Label opens the matching white-label page; CTMS and Liquid Glass come back. */
+  var TO_WL = { 'topbar-nav': 'site', 'sidebar-nav': 'portal', 'signin': 'signin', 'mobile': 'portal', 'mobile-app': 'portal' };
+  var FROM_WL = { 'site': 'topbar-nav', 'portal': 'sidebar-nav', 'signin': 'signin', 'index': 'index' };
+  function pageName() { var m = location.pathname.match(/([^\/]+)\.html$/); return m ? m[1] : 'index'; }
+  function templatesUrl(rel) { return SRC ? new URL('../' + rel, SRC).href : rel; }
+  function setView(v) {
+    if (v === 'whitelabel') {
+      if (!IS_WL) location.href = templatesUrl('whitelabel/' + (TO_WL[pageName()] || 'index') + '.html');
+      return;
+    }
+    if (IS_WL) {
+      try { localStorage.setItem(LOOK_KEY, v === 'glass' ? 'glass' : 'standard'); } catch (e) {}
+      location.href = templatesUrl((FROM_WL[pageName()] || 'index') + '.html');
+      return;
+    }
+    setLook(v === 'glass' ? 'glass' : 'standard');
+  }
+  function syncViewSwitch() {
+    var view = IS_WL ? 'whitelabel' : (look === 'glass' ? 'glass' : 'ctms');
+    var theme = root.getAttribute('data-theme');
+    document.querySelectorAll('[data-action="view"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === view)); });
+    document.querySelectorAll('[data-action="view-theme"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-theme') === theme)); });
   }
 
   function setTheme(t) {
     root.setAttribute('data-theme', t);
     try { localStorage.setItem(KEY, t); } catch (e) {}
     if (typeof engines !== 'undefined' && engines.length) { stopLiquid(); startLiquid(); }
+    if (typeof syncViewSwitch === 'function' && document.body) syncViewSwitch();
     document.querySelectorAll('.theme-toggle').forEach(function (b) {
       b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     });
@@ -87,6 +120,7 @@
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     chevron: '<path d="m9 6 6 6-6 6"/>',
     'chevron-left': '<path d="m15 6-6 6 6 6"/>',
+    external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     'chevron-right': '<path d="m9 6 6 6-6 6"/>',
     'chevron-down': '<path d="m6 9 6 6 6-6"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
@@ -135,7 +169,63 @@
     stack.appendChild(t);
     setTimeout(leave, 4000);
   }
-  window.CTMS = { toast: toast, closeDialog: closeDialog };
+  window.CTMS = { toast: toast, closeDialog: closeDialog, version: KIT_VERSION };
+
+  /* ---- Footer: Report Issue - vX.Y.Z (same pattern as Teams Hub) ---- */
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function modal(id, title, body, actions) {
+    var d = document.getElementById(id);
+    if (d) d.remove();
+    d = document.createElement('dialog');
+    d.className = 'dialog'; d.id = id; d.setAttribute('aria-labelledby', id + '-t');
+    d.innerHTML = '<div class="dialog-body stack"><h3 id="' + id + '-t">' + esc(title) + '</h3>' + body + '</div><div class="dialog-actions">' + actions + '</div>';
+    document.body.appendChild(d);
+    d.addEventListener('cancel', function (e) { e.preventDefault(); closeDialog(d); });
+    d.addEventListener('click', function (e) { if (e.target === d) closeDialog(d); });
+    d.showModal();
+    return d;
+  }
+  function currentView() { return IS_WL ? 'White Label' : (look === 'glass' ? 'Liquid Glass' : 'CTMS'); }
+  function pagePath() { var p = location.pathname; var i = p.indexOf('/templates/'); return i >= 0 ? p.slice(i + 1) : p; }
+  function reportIssue() {
+    var types = ['Bug', 'Feature', 'Improvement', 'Question', 'Other'];
+    var d = modal('kit-report', 'Report Issue - v' + KIT_VERSION,
+      '<div class="kit-support-prefill"><div><span>Version</span><strong>v' + KIT_VERSION + '</strong></div><div><span>Page</span><strong>' + esc(pagePath()) + '</strong></div><div><span>View</span><strong>' + currentView() + ', ' + root.getAttribute('data-theme') + '</strong></div></div>' +
+      '<div class="field"><label class="label" for="kit-type">Type</label><select class="select" id="kit-type">' + types.map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label class="label" for="kit-summary">Summary</label><input class="input" id="kit-summary" maxlength="160" required></div>' +
+      '<div class="field"><label class="label" for="kit-details">Details</label><textarea class="textarea" id="kit-details" rows="6" placeholder="What did you expect, and what happened?"></textarea></div>' +
+      '<p class="hint" style="margin:0">Opens a prefilled issue on GitHub. Sign in to GitHub to submit it.</p>',
+      '<button type="button" class="btn btn-secondary" data-action="dialog-close">Cancel</button><button type="button" class="btn" id="kit-send">Open issue on GitHub</button>');
+    var sum = d.querySelector('#kit-summary'); sum.focus();
+    d.querySelector('#kit-send').onclick = function () {
+      if (!sum.value.trim()) { sum.focus(); sum.setAttribute('aria-invalid', 'true'); return; }
+      var type = d.querySelector('#kit-type').value;
+      var body = '**Type:** ' + type + '\n**Version:** v' + KIT_VERSION + '\n**Page:** ' + pagePath() + '\n**View:** ' + currentView() + ', ' + root.getAttribute('data-theme') + '\n**Browser:** ' + navigator.userAgent + '\n\n' + d.querySelector('#kit-details').value;
+      window.open(ISSUES_URL + '?title=' + encodeURIComponent('[' + type + '] ' + sum.value.trim()) + '&labels=' + encodeURIComponent(type.toLowerCase()) + '&body=' + encodeURIComponent(body), '_blank', 'noopener');
+      closeDialog(d);
+    };
+  }
+  function mdToHtml(md) {
+    var out = [], list = false;
+    md.split('\n').forEach(function (line) {
+      var l = esc(line).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2">$1</a>').replace(/(^|\s)(https:\/\/[^\s<]+)/g, '$1<a href="$2">$2</a>');
+      if (/^- /.test(line)) { if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + l.slice(2) + '</li>'); return; }
+      if (list) { out.push('</ul>'); list = false; }
+      if (/^## /.test(line)) out.push('<h2>' + l.slice(3) + '</h2>');
+      else if (/^# /.test(line)) return;
+      else if (line.trim()) out.push('<p>' + l + '</p>');
+    });
+    if (list) out.push('</ul>');
+    return out.join('');
+  }
+  function changelog() {
+    var d = modal('kit-changelog', 'Changelog - v' + KIT_VERSION, '<div class="kit-changelog"><p class="muted">Loading…</p></div>',
+      '<a class="btn btn-secondary" href="https://github.com/ctmsit/Media-Kit/blob/main/CHANGELOG.md">Open on GitHub</a><button type="button" class="btn" data-action="dialog-close">Close</button>');
+    var box = d.querySelector('.kit-changelog');
+    fetch(SRC ? new URL('../../CHANGELOG.md', SRC).href : 'CHANGELOG.md').then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (t) { box.innerHTML = mdToHtml(t); })
+      .catch(function () { box.innerHTML = '<p>The changelog loads when the site is served over http. <a href="https://github.com/ctmsit/Media-Kit/blob/main/CHANGELOG.md">Read it on GitHub</a>.</p>'; });
+  }
 
   document.addEventListener('DOMContentLoaded', function () {
     injectSprite();
@@ -145,6 +235,7 @@
     });
     setTheme(root.getAttribute('data-theme'));
     setLook(look);
+    document.querySelectorAll('[data-kit-version]').forEach(function (el) { el.textContent = KIT_VERSION; });
 
     document.addEventListener('click', function (e) {
       var t = e.target.closest('[data-action]');
@@ -160,6 +251,10 @@
         pop.hidden = !show; t.setAttribute('aria-expanded', String(show));
       }
       if (a === 'look') setLook(t.getAttribute('data-look'));
+      if (a === 'report-issue') reportIssue();
+      if (a === 'changelog') changelog();
+      if (a === 'view') setView(t.getAttribute('data-view'));
+      if (a === 'view-theme') setTheme(t.getAttribute('data-set-theme'));
       if (a === 'theme') setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
       if (a === 'collapse' && app) {
         var c = app.classList.toggle('is-collapsed');

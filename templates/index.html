@@ -21,6 +21,18 @@
   </style>
 </head>
 <body>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
   <header class="topbar">
     <div class="container">
       <a class="logo" href="index.html" aria-label="Templates index">
@@ -78,6 +90,10 @@
         <div class="shot"><img class="s-light" src="screenshots/liquid-glass-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/liquid-glass-dark.png" alt="" loading="lazy"></div>
         <div class="body"><h3>Liquid glass</h3><p>Refractive glass controls with quickLiquid, a CSS frost fallback, and rules for when to use it.</p></div>
       </a>
+      <a class="tile" href="email.html">
+        <div class="shot"><img class="s-light" src="screenshots/email-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/email-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Email</h3><p>Approval, report, reminder, ticket update and sign-in code emails as HTML and .eml, with buttons and interaction rules.</p></div>
+      </a>
       <a class="tile" href="whitelabel/index.html">
         <div class="shot"><img class="s-light" src="screenshots/whitelabel-site-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/whitelabel-portal-dark.png" alt="" loading="lazy"></div>
         <div class="body"><h3>White label</h3><p>Client-branded website, portal and sign-in. Brand files, highlight rules and a palette builder with contrast checks.</p></div>
@@ -94,10 +110,10 @@
       </ol>
     </div>
   </main>
-  <div class="look-switch" role="group" aria-label="Design version" data-liquid>
-    <span>Version</span>
-    <button type="button" data-action="look" data-look="standard" aria-pressed="true">Standard</button>
-    <button type="button" data-action="look" data-look="glass" aria-pressed="false">Liquid Glass</button>
-  </div>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" aria-label="Version and changelog">v<span data-kit-version></span></button>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,15 @@
+Due Friday, December 20
+
+Write the RCA for INC-2041
+
+Client: Acme Manufacturing
+Incident: Firewall outage, Dec 12
+Assigned to: M. Alvarez
+
+Open the incident: https://teamshub.myctms.it/emergency-response/INC-2041
+
+You will get one more reminder the day before it is due.
+
+--
+You get this email because you are assigned to incident INC-2041.
+CTMS · 847 Pier Dr., Akron, OH 44307 · 844-286-7644

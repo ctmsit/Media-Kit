@@ -53,7 +53,7 @@ Liquid Glass is a layer on top of Standard, in [`templates/assets/ctms-glass.css
 <html lang="en" data-look="glass">        <!-- Liquid Glass; leave it out for Standard -->
 ```
 
-- The sample pages set it with `?look=glass` or `?look=standard`, a saved choice (`ctms-look`), or the **Version** switch at the bottom of each page.
+- The sample pages set it with `?look=glass` or `?look=standard`, a saved choice (`ctms-look`), or the view toggle at the bottom of each page (**CTMS | Liquid Glass | White Label** and **Light | Dark**). White-label pages always use Standard surfaces.
 - Add `data-liquid` to a small floating control (a nav pill, a status chip) to get real refraction from quickLiquid. `ctms.js` loads it only in the Liquid Glass version and only over http(s).
 - Screenshots of both versions: `tools/screenshots.sh` and `LOOK=glass tools/screenshots.sh` (saved as `<page>-glass-<theme>.png`).
 
@@ -335,6 +335,7 @@ Live example: [`templates/liquid-glass.html`](../templates/liquid-glass.html). I
 - Primary actions stay solid accent. Glass is for secondary controls.
 - Every glass control has a visible focus outline (2 px white, 2 px offset).
 - With "reduce transparency" on, surfaces become solid. quickLiquid follows reduced motion and reduced transparency by default (`respectPreferences: true`).
+- Keep the rim soft and the curve shallow. CTMS defaults: `edgeHighlight: 0.35`, `specularStrength: 0.08`, `chromaticAberration: 0.05`, `bezelWidth: 16`, `thickness: 10`, `refractionStrength: 10`. Stronger values glare at the edge.
 - Use `quality: "medium"` for repeated controls and `"high"` for one focal surface. Call `destroy()` when a view unmounts.
 - The page must look finished with the script blocked: the CSS frost (`.lg`) is the baseline.
 
@@ -464,12 +465,22 @@ Target WCAG 2.2 AA.
 
 ## Email templates
 
-- 600 px wide, single column, table layout, inline CSS.
-- White background, CTMS Dark text, one red button (white text, 4 px radius, 44 px tall).
-- Header: horizontal black logo PNG at 160 px wide on white, or the white logo on a `#171717` band.
-- Fonts: Saira headings and Open Sans body, with fallback Segoe UI, Arial. Most mail clients use the fallback.
-- Footer: address (847 Pier Dr., Akron, OH 44307), phone, unsubscribe link.
-- Do not rely on dark-mode CSS in email. Use logos with enough padding to read on both.
+Live gallery: [`templates/email.html`](../templates/email.html). Files: [`templates/email/`](../templates/email/README.md) (HTML, plain text and `.eml` for each template, plus copy-paste partials). Builder: `tools/build_emails.py`.
+
+These rules come from the emails Teams Hub sends today, with their differences settled:
+
+| Topic | Rule |
+|---|---|
+| Layout | 600 px card on `#F4F4F4`, single column, table layout, inline styles, 8 px radius, 1 px `#E1E1E1` border |
+| Header | Black logo (140 px) from the hosted URL, never a `data:` URI. 3 px red rule under the header. The white logo swaps in for dark mode |
+| Type | Saira 24 px headings, Open Sans 15 px body (line height 24 px), 13 px fine print. Fallback Segoe UI, Arial |
+| Colors | Tokens only: red `#A70200`, text `#171717`, body `#333333`, muted `#515151`, borders `#E1E1E1`. (Teams Hub's `#A60200` is replaced by `#A70200`.) |
+| Buttons | Bulletproof (VML for Outlook). 44 px, 4 px radius. One primary (red) per email; second choice outline; dark for staff emails. Stack full width on phones |
+| Interactions | Links only, no forms or scripts. Approve or deny opens a confirmation page; the change happens on POST, so link scanners cannot trigger it. Tokens expire and work once; say when |
+| Parts | Preheader on every email. HTML and plain text (Graph sends HTML only; keep the text for SMTP and tests) |
+| Dark mode | `color-scheme` meta plus `prefers-color-scheme` and `[data-ogsc]` rules: Apple Mail, iOS, Outlook.com, Outlook for Mac |
+| Footer | Why they got it, links (Client portal, Manage notifications, Get help), address and phone: 847 Pier Dr., Akron, OH 44307 · 844-286-7644 |
+| Safety | Escape every inserted value. Never ask for passwords or codes by email |
 
 ---
 

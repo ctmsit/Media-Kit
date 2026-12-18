@@ -1,0 +1,14 @@
+Ticket #48213: waiting on you
+
+Outlook not syncing on shared mailbox
+
+M. Alvarez, CTMS engineer (Today, 2:14 PM):
+I re-added your permissions on the shared mailbox. Can you restart Outlook and tell me if the folders appear within 10 minutes?
+
+Reply in the portal: https://portal.ctmsit.com/tickets/48213
+
+Or reply to this email. Your reply is added to the ticket.
+
+--
+You get this email because you opened ticket #48213. Reply to this email to add a note to the ticket.
+CTMS · 847 Pier Dr., Akron, OH 44307 · 844-286-7644
