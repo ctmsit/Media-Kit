@@ -1,0 +1,166 @@
+/*
+ * CTMS design tokens
+ * Source of truth for colors, type, spacing, radius and shadow in CTMS sites and templates.
+ * Light theme is the default. Dark theme applies with [data-theme="dark"] on <html>,
+ * or automatically from the OS setting when no data-theme is set.
+ * Font: Open Sans (400, 600, 700), matching www.ctmsit.com.
+ */
+
+:root {
+  /* ---- Brand palette (fixed, same in both themes) ---- */
+  --ctms-red:          #A70200; /* CTMS Red: 2027 vector master. Legacy docs: #A60200 */
+  --ctms-red-dark:     #930200; /* Hover. Matches ctmsit.com primary */
+  --ctms-red-deep:     #7A0100; /* Pressed / active */
+  --ctms-red-bright:   #FF6B5E; /* Red text and links on dark backgrounds only */
+  --ctms-red-tint:     #FCEBEA; /* Light red surface (selected rows, alerts) */
+  --ctms-ink:          #231F20; /* Logo black */
+
+  /* ---- Neutral scale ---- */
+  --ctms-neutral-0:    #FFFFFF;
+  --ctms-neutral-50:   #F7F7F7;
+  --ctms-neutral-100:  #EFEFEF;
+  --ctms-neutral-200:  #E1E1E1;
+  --ctms-neutral-300:  #C9C9C9;
+  --ctms-neutral-400:  #A3A3A3;
+  --ctms-neutral-500:  #737373;
+  --ctms-neutral-600:  #515151;
+  --ctms-neutral-700:  #333333;
+  --ctms-neutral-750:  #262626;
+  --ctms-neutral-800:  #1F1F1F;
+  --ctms-neutral-900:  #171717; /* CTMS Dark */
+
+  /* ---- Status ---- */
+  --ctms-success:      #13612E;
+  --ctms-success-on-dark: #5BB974;
+  --ctms-info:         #1159AF;
+  --ctms-info-on-dark: #6AA9F0;
+  --ctms-warning:      #F5A524; /* Fill only; never as text on white */
+  --ctms-warning-text: #8A5A00;
+  --ctms-danger:       #B82105;
+  --ctms-danger-on-dark: #FF7A6E;
+
+  /* ---- Typography ---- */
+  --font-sans: 'Open Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  --fs-xs:   0.75rem;   /* 12px  captions, badges */
+  --fs-sm:   0.875rem;  /* 14px  UI labels, table text */
+  --fs-base: 1rem;      /* 16px  body */
+  --fs-lg:   1.125rem;  /* 18px  lead text */
+  --fs-xl:   1.25rem;   /* 20px  H4 */
+  --fs-2xl:  1.5rem;    /* 24px  H3 */
+  --fs-3xl:  2rem;      /* 32px  H2 */
+  --fs-4xl:  clamp(2.25rem, 1.8rem + 2vw, 3rem); /* 36-48px  H1 */
+  --lh-tight: 1.2;
+  --lh-body:  1.6;
+
+  /* ---- Spacing (4px base) ---- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+
+  /* ---- Shape and depth ---- */
+  --radius-sm: 4px;
+  --radius:    8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.08);
+  --shadow:    0 4px 12px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.14);
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --topbar-h: 64px;
+  --sidebar-w: 260px;
+  --sidebar-w-collapsed: 72px;
+  --focus-ring: 0 0 0 3px rgb(167 2 0 / 0.35);
+  --transition: 150ms ease;
+
+}
+
+/* ---- Semantic: light theme (default) ---- */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --logo-light-display: block; /* dark-ink logo shown on light surfaces */
+  --logo-dark-display: none;
+  --bg:            var(--ctms-neutral-50);
+  --surface:       var(--ctms-neutral-0);
+  --surface-2:     var(--ctms-neutral-100);
+  --surface-inverse: var(--ctms-neutral-900);
+  --border:        var(--ctms-neutral-200);
+  --border-strong: var(--ctms-neutral-300);
+  --text:          var(--ctms-neutral-900);
+  --text-muted:    var(--ctms-neutral-600);
+  --text-subtle:   var(--ctms-neutral-500);
+  --text-inverse:  var(--ctms-neutral-0);
+  --accent:        var(--ctms-red);          /* buttons, active nav marker */
+  --accent-hover:  var(--ctms-red-dark);
+  --accent-press:  var(--ctms-red-deep);
+  --accent-text:   var(--ctms-red);          /* red text and links */
+  --accent-surface: var(--ctms-red-tint);
+  --on-accent:     var(--ctms-neutral-0);
+  --success:       var(--ctms-success);
+  --info:          var(--ctms-info);
+  --warning:       var(--ctms-warning);
+  --warning-text:  var(--ctms-warning-text);
+  --danger:        var(--ctms-danger);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --logo-light-display: none;
+  --logo-dark-display: block;
+  --bg:            var(--ctms-neutral-900);
+  --surface:       var(--ctms-neutral-800);
+  --surface-2:     var(--ctms-neutral-750);
+  --surface-inverse: var(--ctms-neutral-0);
+  --border:        var(--ctms-neutral-700);
+  --border-strong: var(--ctms-neutral-600);
+  --text:          #F2F2F2;
+  --text-muted:    var(--ctms-neutral-300);
+  --text-subtle:   var(--ctms-neutral-400);
+  --text-inverse:  var(--ctms-neutral-900);
+  --accent:        var(--ctms-red);
+  --accent-hover:  #BC0300;
+  --accent-press:  var(--ctms-red-dark);
+  --accent-text:   var(--ctms-red-bright);
+  --accent-surface: rgb(167 2 0 / 0.18);
+  --on-accent:     var(--ctms-neutral-0);
+  --success:       var(--ctms-success-on-dark);
+  --info:          var(--ctms-info-on-dark);
+  --warning:       var(--ctms-warning);
+  --warning-text:  var(--ctms-warning);
+  --danger:        var(--ctms-danger-on-dark);
+  --focus-ring:    0 0 0 3px rgb(255 107 94 / 0.45);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow:    0 4px 12px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --logo-light-display: none;
+    --logo-dark-display: block;
+    --bg:            var(--ctms-neutral-900);
+    --surface:       var(--ctms-neutral-800);
+    --surface-2:     var(--ctms-neutral-750);
+    --surface-inverse: var(--ctms-neutral-0);
+    --border:        var(--ctms-neutral-700);
+    --border-strong: var(--ctms-neutral-600);
+    --text:          #F2F2F2;
+    --text-muted:    var(--ctms-neutral-300);
+    --text-subtle:   var(--ctms-neutral-400);
+    --text-inverse:  var(--ctms-neutral-900);
+    --accent-hover:  #BC0300;
+    --accent-press:  var(--ctms-red-dark);
+    --accent-text:   var(--ctms-red-bright);
+    --accent-surface: rgb(167 2 0 / 0.18);
+    --success:       var(--ctms-success-on-dark);
+    --info:          var(--ctms-info-on-dark);
+    --warning-text:  var(--ctms-warning);
+    --danger:        var(--ctms-danger-on-dark);
+    --focus-ring:    0 0 0 3px rgb(255 107 94 / 0.45);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow:    0 4px 12px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.6);
+  }
+}

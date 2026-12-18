@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top Bar Navigation | CTMS Templates</title>
+  <link rel="icon" href="../brand-assets/logos/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css">
+  <script src="assets/ctms.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- TOP BAR: logo left, primary links center-left, actions right. Collapses to a menu button under 860px. -->
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="#" aria-label="CTMS home">
+        <img class="logo-light" src="../brand-assets/logos/ctms-logo-horizontal-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/ctms-logo-horizontal-white.svg" alt="CTMS">
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li class="has-dropdown">
+            <a href="#" aria-haspopup="true">Services
+              <svg width="14" height="14" style="display:inline;vertical-align:-2px"><use href="#i-chevron-down"/></svg></a>
+            <div class="dropdown">
+              <a href="#"><strong>Managed IT</strong><small>Proactive management of your environment</small></a>
+              <a href="#"><strong>Cybersecurity</strong><small>Zero trust, monitoring, endpoint protection</small></a>
+              <a href="#"><strong>Microsoft 365 &amp; Cloud</strong><small>Deploy, manage and optimize</small></a>
+              <a href="#"><strong>vCIO Consulting</strong><small>IT strategy aligned to business goals</small></a>
+            </div>
+          </li>
+          <li><a href="#">Industries</a></li>
+          <li><a href="#" aria-current="page">About</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="topbar-actions">
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-secondary btn-sm hide-mobile" href="signin.html">Client Portal</a>
+        <a class="btn btn-sm hide-mobile" href="#">Get a Free Assessment</a>
+        <button class="icon-btn menu-toggle" data-action="mobile-menu" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu: full-screen sheet under the top bar -->
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="#">Services</a>
+    <a href="#">Industries</a>
+    <a href="#" aria-current="page">About</a>
+    <a href="#">Resources</a>
+    <a href="#">Contact</a>
+    <div class="stack" style="margin-top:var(--sp-5)">
+      <a class="btn btn-block" href="#" style="color:#fff;border:0">Get a Free Assessment</a>
+      <a class="btn btn-secondary btn-block" href="signin.html" style="border:1px solid var(--border-strong)">Client Portal</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero is-dark">
+      <div class="container">
+        <div style="max-width:720px">
+          <div class="eyebrow">Ohio-based IT &amp; cybersecurity partner</div>
+          <h1>The IT partner Midwest organizations trust when security and uptime matter most</h1>
+          <p class="lead">30+ years of real, local engineers. No outsourcing. Microsoft Solutions Partner with enterprise-grade capability.</p>
+          <div class="row" style="margin-top:var(--sp-5)">
+            <a class="btn btn-lg" href="#">Get a Free Assessment <svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-lg btn-secondary" href="#"><svg><use href="#i-phone"/></svg> 844-286-7644</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow">What we do</div>
+        <h2>Security-first managed IT</h2>
+        <p class="lead" style="max-width:640px">Direct and practical. We keep your systems secure, stable and supported.</p>
+        <div class="grid grid-3" style="margin-top:var(--sp-6)">
+          <article class="card">
+            <div class="feature-icon"><svg><use href="#i-server"/></svg></div>
+            <h4>Managed IT Services</h4>
+            <p class="muted">Proactive management of your full IT environment, from endpoints to network.</p>
+            <a href="#">Learn more</a>
+          </article>
+          <article class="card">
+            <div class="feature-icon"><svg><use href="#i-shield"/></svg></div>
+            <h4>Cybersecurity</h4>
+            <p class="muted">Zero-trust security, 24/7 threat monitoring and endpoint protection.</p>
+            <a href="#">Learn more</a>
+          </article>
+          <article class="card">
+            <div class="feature-icon"><svg><use href="#i-cloud"/></svg></div>
+            <h4>Microsoft 365 &amp; Cloud</h4>
+            <p class="muted">Deployment, management and optimization of Microsoft 365 and Azure.</p>
+            <a href="#">Learn more</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready for IT you don't have to think about?</h2>
+            <p style="margin:var(--sp-2) 0 0;opacity:.9">Talk to a local engineer today.</p>
+          </div>
+          <a class="btn btn-lg" href="#">Schedule a Call</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="grid grid-4">
+        <div>
+          <span class="logo on-dark">
+            <img class="logo-light" src="../brand-assets/logos/ctms-logo-tagline-black.svg" alt="CTMS">
+            <img class="logo-dark" src="../brand-assets/logos/ctms-logo-tagline-white.svg" alt="CTMS, Tech with Integrity" style="height:44px">
+          </span>
+          <p style="margin-top:var(--sp-4)">847 Pier Dr., Akron, OH 44307<br>844-286-7644</p>
+        </div>
+        <div><h4>Services</h4><ul><li><a href="#">Managed IT</a></li><li><a href="#">Cybersecurity</a></li><li><a href="#">Help Desk</a></li><li><a href="#">Business Continuity</a></li></ul></div>
+        <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Leadership</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+        <div><h4>Support</h4><ul><li><a href="signin.html">Client Portal</a></li><li><a href="#">Submit a Ticket</a></li><li><a href="#">Remote Support</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Command Technology Management Services. All rights reserved.</span>
+        <span><a href="#">Privacy</a> &middot; <a href="#">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

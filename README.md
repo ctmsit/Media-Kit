@@ -48,11 +48,17 @@ Healthcare · Manufacturing · Legal · Professional Services · Automotive Deal
 
 ### Brand Colors
 
-| Color | Usage |
-|---|---|
-| **CTMS Red** | Primary brand color — CTAs, accents, logo mark |
-| **Black** | Primary text, dark backgrounds |
-| **White** | Reversed logos, light backgrounds |
+| Color | Hex | Usage |
+|---|---|---|
+| **CTMS Red** | `#A70200` | Primary brand color: CTAs, accents, logo mark |
+| **CTMS Dark** | `#171717` | Primary text, dark backgrounds |
+| **White** | `#FFFFFF` | Reversed logos, light backgrounds |
+
+The full palette (red tones, neutrals, status colors, light and dark themes), PNG swatches, contrast rules and fonts are in the [brand kit](brand-assets/README.md).
+
+### Typography
+
+**Open Sans** (Regular 400, SemiBold 600, Bold 700) for headings, body and UI, matching www.ctmsit.com. Font files are in [`brand-assets/fonts/`](brand-assets/fonts/).
 
 ### Brand Voice
 
@@ -60,6 +66,22 @@ Healthcare · Manufacturing · Legal · Professional Services · Automotive Deal
 - Direct and practical — no jargon for jargon's sake
 - Local and trustworthy — real people, real engineers
 - Microsoft Solutions Partner with enterprise-grade capability
+
+---
+
+## What's in this kit
+
+| Folder | Contents |
+|---|---|
+| [`Logo/`](Logo/README.md) | Official logo files, standardized app logos in `Logo/main/`, 2027 PNG and SVG masters |
+| [`brand-assets/`](brand-assets/README.md) | Brand kit: color palette and PNG swatches, contrast sheet, type specimen, Open Sans fonts, cropped UI logos, design tokens (CSS and JSON) |
+| [`style-guide/`](style-guide/README.md) | Style guide for sites and templates: layout, color and type use, buttons, forms, navigation, sign-in, mobile, dark mode, copy, accessibility |
+| [`templates/`](templates/README.md) | HTML samples: top bar nav, sidebar nav, sign-in, mobile views, light/dark mode, components, with screenshots |
+| [`img/`](Brand-Assets.md#executive-officers) | Banner and executive photos |
+| [`tools/`](tools/) | Scripts that regenerate the brand PNGs and template screenshots |
+| [`Brand-Assets.md`](Brand-Assets.md) | Quick-reference sheet with copy-paste snippets |
+
+<p align="center"><img src="templates/screenshots/sidebar-nav-light.png" alt="CTMS client portal template, light mode" width="45%"> <img src="templates/screenshots/signin-dark.png" alt="CTMS sign-in template, dark mode" width="45%"></p>
 
 ---
 
