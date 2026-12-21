@@ -308,7 +308,7 @@ def build():
     (KIT / "images").mkdir(exist_ok=True)
     for src, dst in [("sidebar-nav-light", "product-client-portal-light"), ("sidebar-nav-dark", "product-client-portal-dark"),
                      ("sidebar-nav-glass-dark", "product-client-portal-liquid-glass"), ("mobile-light", "product-mobile"),
-                     ("signin-light", "product-sign-in"), ("email-light", "product-email-templates")]:
+                     ("signin-light", "product-sign-in")]:
         shutil.copy2(SHOTS / f"{src}.png", KIT / "images" / f"{dst}.png")
 
     # downloads

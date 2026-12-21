@@ -71,9 +71,11 @@ The full palette (red tones, neutrals, status colors, light and dark themes), PN
 
 ## What's in this kit
 
-**Version:** 1.2.0 ([changelog](CHANGELOG.md))
+**Version:** 1.3.0 ([changelog](CHANGELOG.md))
 
 **Live site:** https://ctmsit.github.io/Media-Kit/ (templates in both themes and both versions, motion, liquid glass, icons, white label). It is published from `main` by GitHub Pages.
+
+**Email templates:** the CTMS email templates, the email signing tool and the email security guide are kept in the internal GitLab repository (`ctms/labs/media-kit`), not in this public copy, so they can't be used to imitate CTMS emails. CTMS staff: use the GitLab repository for the real email templates and that information. Customers: see [how to tell a real CTMS email](https://ctmsit.github.io/Media-Kit/templates/email.html).
 
 | Folder | Contents |
 |---|---|
@@ -83,7 +85,7 @@ The full palette (red tones, neutrals, status colors, light and dark themes), PN
 | [`templates/`](templates/README.md) | HTML samples: top bar nav, sidebar nav, sign-in, mobile views, light/dark mode, components, icon gallery, motion examples, liquid glass, white-label (client-branded) set, with screenshots |
 | [`Press-Kit/`](Press-Kit/README.md) | Press and convention kit: boilerplate, fact sheet, LinkedIn highlights, logos, product images, booth print files (banner, backdrop, table throw, table sign, one-pager), social cards, booth layout and zip downloads. No personal data |
 | [`img/`](Brand-Assets.md#executive-officers) | Banner and executive photos |
-| [`tools/`](tools/) | Scripts that regenerate the brand PNGs and template screenshots |
+| [`tools/`](tools/) | Scripts that regenerate the brand PNGs, template screenshots and press kit |
 | [`Brand-Assets.md`](Brand-Assets.md) | Quick-reference sheet with copy-paste snippets |
 
 <p align="center"><img src="templates/screenshots/sidebar-nav-light.png" alt="CTMS client portal template, light mode" width="45%"> <img src="templates/screenshots/signin-dark.png" alt="CTMS sign-in template, dark mode" width="45%"></p>

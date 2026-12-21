@@ -345,23 +345,6 @@
       "body": "Use your work email and password, then approve the MFA prompt. Locked out? Call **844-286-7644**. CTMS staff will **never** ask for your password or code."
     },
     {
-      "id": "email-templates",
-      "title": "Email templates",
-      "icon": "square-pen",
-      "summary": "Approval, report, reminder, ticket update and sign-in code emails, with .eml downloads.",
-      "keywords": [
-        "email",
-        "template",
-        "eml",
-        "outlook",
-        "button",
-        "approval"
-      ],
-      "page": "email.html",
-      "target": "#mail-list",
-      "body": "Pick a template on the left. Switch **Desktop / Phone**, **Light / Dark** and **HTML / Plain text** above the preview, then **Download .eml** to open it in Outlook."
-    },
-    {
       "id": "error-reference",
       "title": "What to do on an error page",
       "icon": "circle-help",
@@ -399,6 +382,25 @@
       "page": "press.html",
       "target": "#convention",
       "body": "1. Open **Press kit** from the samples page.\n2. Copy a company description from **About CTMS**, or download a zip at the top.\n3. For an event, use **Convention kit**: copy the sign-up answers and download the print files.\n\nNo personal data is in the kit. Add staff contacts on the event's own form."
+    },
+    {
+      "id": "real-email",
+      "title": "Check that an email is really from CTMS",
+      "icon": "circle-help",
+      "summary": "How to spot a fake CTMS email and check the reference code.",
+      "keywords": [
+        "phishing",
+        "fake",
+        "scam",
+        "email",
+        "verify",
+        "reference",
+        "suspicious",
+        "real"
+      ],
+      "page": "email.html",
+      "target": "#verify",
+      "body": "1. Don't click links in an email you're not sure about.\n2. Go to **portal.ctmsit.com** yourself and open **Verify an email**.\n3. Enter the **Ref CT-XXXX-XXXX** code from the bottom of the email.\n\nCTMS never asks for your password, MFA codes or payment details by email."
     }
   ],
   "tours": [

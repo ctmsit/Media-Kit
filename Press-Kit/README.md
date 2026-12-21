@@ -6,7 +6,7 @@ For journalists, event organizers, partners and anyone writing about CTMS. Web p
 |---|---|
 | [`press/`](press/) | [Boilerplate](press/boilerplate.md) (25 to 200 words), [fact sheet](press/fact-sheet.md), [recent highlights](press/highlights.md) |
 | [`logos/`](logos/) | 2027 logos: full color, white, with tagline, mark only (SVG and PNG) |
-| [`images/`](images/) | Product images: client portal (light, dark, Liquid Glass), mobile, sign-in, email templates |
+| [`images/`](images/) | Product images: client portal (light, dark, Liquid Glass), mobile, sign-in |
 | [`convention/`](convention/README.md) | Booth and trade-show kit: exhibitor sign-up text, banner, backdrop, table throw, table sign, one-pager, social cards, booth layout, checklists |
 | [`downloads/`](downloads/) | `ctms-press-kit.zip`, `ctms-convention-kit.zip`, `ctms-logos.zip` |
 

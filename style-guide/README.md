@@ -500,22 +500,9 @@ Live sample: [`templates/error.html`](../templates/error.html) (switch with `?co
 
 ## Email templates
 
-Live gallery: [`templates/email.html`](../templates/email.html). Files: [`templates/email/`](../templates/email/README.md) (HTML, plain text and `.eml` for each template, plus copy-paste partials). Builder: `tools/build_emails.py`.
+The CTMS email templates, the email signing tool and the anti-phishing guide are kept in the internal GitLab repository (`ctms/labs/media-kit`), not in this public copy, so they can't be reused to imitate CTMS emails. CTMS staff: see `templates/email/` and `docs/email-security.md` there.
 
-These rules come from the emails Teams Hub sends today, with their differences settled:
-
-| Topic | Rule |
-|---|---|
-| Layout | 600 px card on `#F4F4F4`, single column, table layout, inline styles, 8 px radius, 1 px `#E1E1E1` border |
-| Header | Black logo (140 px) from the hosted URL, never a `data:` URI. 3 px red rule under the header. The white logo swaps in for dark mode |
-| Type | Saira 24 px headings, Open Sans 15 px body (line height 24 px), 13 px fine print. Fallback Segoe UI, Arial |
-| Colors | Tokens only: red `#A70200`, text `#171717`, body `#333333`, muted `#515151`, borders `#E1E1E1`. (Teams Hub's `#A60200` is replaced by `#A70200`.) |
-| Buttons | Bulletproof (VML for Outlook). 44 px, 4 px radius. One primary (red) per email; second choice outline; dark for staff emails. Stack full width on phones |
-| Interactions | Links only, no forms or scripts. Approve or deny opens a confirmation page; the change happens on POST, so link scanners cannot trigger it. Tokens expire and work once; say when |
-| Parts | Preheader on every email. HTML and plain text (Graph sends HTML only; keep the text for SMTP and tests) |
-| Dark mode | `color-scheme` meta plus `prefers-color-scheme` and `[data-ogsc]` rules: Apple Mail, iOS, Outlook.com, Outlook for Mac |
-| Footer | Why they got it, links (Client portal, Manage notifications, Get help), address and phone: 847 Pier Dr., Akron, OH 44307 · 844-286-7644 |
-| Safety | Escape every inserted value. Never ask for passwords or codes by email |
+How to tell a real CTMS email: [templates/email.html](../templates/email.html).
 
 ---
 

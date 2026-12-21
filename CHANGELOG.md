@@ -2,6 +2,13 @@
 
 All notable changes to the CTMS Media Kit. Versions follow [SemVer](https://semver.org/): MAJOR for a breaking change (renamed or removed files that apps link to), MINOR for new assets, templates or guidance, PATCH for fixes. The live site footer shows the current version.
 
+## 1.3.0 - 2026-12-21
+
+- The internal GitLab repository (`ctms/labs/media-kit`) is now the full source. The public GitHub copy is exported from it with `tools/export_public.py` and leaves out the email templates
+- New public page: how to tell a real CTMS email (the Email page in the public copy)
+- Help search: "Check that an email is really from CTMS"
+- Press kit: the email templates image is removed
+
 ## 1.2.0 - 2026-12-21
 
 - New `Press-Kit/` folder and Press page: boilerplate (25 to 200 words), fact sheet, recent LinkedIn highlights, logos, product images and three zip downloads

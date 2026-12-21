@@ -7,7 +7,7 @@
  */
 (function () {
   /* Media kit version: keep in step with VERSION, README.md and CHANGELOG.md (tools/check_version.sh). */
-  var KIT_VERSION = '1.2.0';
+  var KIT_VERSION = '1.3.0';
   var ISSUES_URL = 'https://github.com/ctmsit/Media-Kit/issues/new';
   var KEY = 'ctms-theme';
   var root = document.documentElement;
