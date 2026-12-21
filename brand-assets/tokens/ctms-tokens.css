@@ -101,7 +101,7 @@
   --border-strong: var(--ctms-neutral-300);
   --text:          var(--ctms-neutral-900);
   --text-muted:    var(--ctms-neutral-600);
-  --text-subtle:   var(--ctms-neutral-500);
+  --text-subtle:   #666666; /* 5:1 on neutral-100 (#EFEFEF); neutral-500 failed on gray surfaces */
   --text-inverse:  var(--ctms-neutral-0);
   --accent:        var(--ctms-red);          /* buttons, active nav marker */
   --accent-hover:  var(--ctms-red-dark);

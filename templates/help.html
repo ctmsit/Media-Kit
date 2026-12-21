@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help | CTMS Templates</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css?v=1.1.0">
+  <link rel="stylesheet" href="assets/ctms-assist.css?v=1.1.0">
+  <script src="assets/ctms.js?v=1.1.0"></script>
+  <style>
+    .doc-hero { padding: var(--sp-8) 0 var(--sp-5); }
+    .doc-hero .lead { max-width: 800px; }
+    .doc-sec { padding: var(--sp-7) 0 0; }
+    .doc-sec > p.muted { max-width: 800px; }
+    .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--sp-4); margin-top: var(--sp-4); }
+    .doc-grid .card h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-2); display: flex; gap: var(--sp-2); align-items: center; }
+    .doc-grid .card p, .doc-grid .card li { font-size: var(--fs-sm); color: var(--text-muted); }
+    .doc-grid .card ul { padding-left: 1.2em; margin: 0; display: grid; gap: 4px; }
+    pre.code { background: var(--ctms-neutral-900); color: #eee; padding: var(--sp-4); border-radius: var(--radius); overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+    .callout { border-left: 4px solid var(--accent); background: var(--accent-surface); padding: var(--sp-4) var(--sp-5); border-radius: 0 var(--radius) var(--radius) 0; max-width: 900px; }
+    .callout p { margin: 0; }
+    .toc { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+    .toc a { font-size: var(--fs-sm); padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: var(--text); }
+    .toc a:hover { border-color: var(--accent); }
+    .tbl-wrap { overflow-x: auto; margin-top: var(--sp-4); border: 1px solid var(--border); border-radius: var(--radius); }
+    .tbl-wrap table { margin: 0; }
+    kbd { font: 600 12px/1 var(--font-mono); padding: 3px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--surface-2); }
+    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-4); margin-top: var(--sp-4); }
+    .flow-steps .card b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 13px; }
+    .flow-steps .card h3 { font-size: var(--fs-md); margin: var(--sp-3) 0 var(--sp-2); }
+    .flow-steps .card p { font-size: var(--fs-sm); color: var(--text-muted); margin: 0; }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--sp-4); margin-top: var(--sp-4); }
+    .media-grid figure { margin: 0; padding: 0; overflow: hidden; }
+    .media-grid img, .media-grid video { width: 100%; display: block; border-bottom: 1px solid var(--border); }
+    .media-grid figcaption { padding: var(--sp-4); font-size: var(--fs-sm); color: var(--text-muted); display: grid; gap: var(--sp-2); justify-items: start; }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Templates index">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <span class="badge no-dot">Help</span>
+      <nav class="topbar-actions" aria-label="Guides">
+        <a class="btn btn-ghost btn-sm hide-mobile" href="walkthrough.html">Walkthrough</a>
+        <a class="btn btn-ghost btn-sm" href="index.html">All samples</a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main" style="padding-bottom:var(--sp-9)">
+    <section class="doc-hero">
+      <span class="eyebrow">Help highlight</span>
+      <h1>Help that shows you where</h1>
+      <p class="lead muted">Search for a task in plain words. Help explains it with text, pictures, GIFs or video from the site's wiki, then <strong>Show me</strong> scrolls to the exact place and highlights it, even on another page. It also finds words on the page you're on and searches your tickets.</p>
+      <div class="row" style="margin-top:var(--sp-4)">
+        <button class="btn" data-assist="search:ticket"><svg><use href="#i-search"/></svg> Search "ticket"</button>
+        <button class="btn btn-secondary" data-assist="show:dark-mode">Show me: dark mode</button>
+        <button class="btn btn-secondary" data-assist="show:new-ticket">Show me on another page</button>
+        <button class="btn btn-secondary" data-assist="tour:site-tools">Tour the help tools</button>
+      </div>
+      <nav class="toc" aria-label="On this page"><a href="#how">How it works</a><a href="#tabs">What it searches</a><a href="#wiki">Wiki format</a><a href="#media">Pictures, GIFs and video</a><a href="#links">Deep links</a><a href="#write">Writing help</a><a href="#backend">Backend</a></nav>
+    </section>
+
+    <section class="doc-sec" id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <div class="flow-steps">
+        <div class="card"><b>1</b><h3>Search</h3><p>Select <strong>Help</strong> at the bottom right or press <kbd>/</kbd>. Type "new ticket", "dark mode", "bigger text"…</p></div>
+        <div class="card"><b>2</b><h3>Read</h3><p>Pick an article: short steps, plus a picture, GIF or captioned video when it helps.</p></div>
+        <div class="card"><b>3</b><h3>Show me</h3><p>The page dims, scrolls and puts a ring around the control with a short tip. On another page, Help opens that page first.</p></div>
+        <div class="card"><b>4</b><h3>Walk through</h3><p>Tours chain highlights into steps (Next, Back, Done). Arrow keys work; Esc stops.</p></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="tabs" aria-labelledby="tabs-h">
+      <h2 id="tabs-h">What it searches</h2>
+      <div class="doc-grid">
+        <div class="card"><h3>Help</h3><p>Articles from the wiki, ranked by title, keywords and text. No results? It offers to ask AI with the same words.</p></div>
+        <div class="card"><h3>On this page</h3><p>Finds and highlights every match in the page text, like Ctrl + F but inside the site: list of matches with context, Enter for next, Shift + Enter for previous.</p></div>
+        <div class="card"><h3>Tickets</h3><p>Searches the user's tickets by number, title, engineer or status. Selecting one opens Ticket lookup in the chat.</p></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="wiki" aria-labelledby="wiki-h">
+      <h2 id="wiki-h">Wiki format</h2>
+      <p class="muted">One JSON file per app (sample: <a href="help/help-wiki.json"><code>templates/help/help-wiki.json</code></a>). The app can serve it from its backend wiki instead; the shape stays the same.</p>
+      <pre class="code">{
+  "articles": [{
+    "id": "new-ticket",                       // used in links: ?help=new-ticket
+    "title": "Open a new ticket",             // a task, starting with a verb
+    "summary": "Report a problem or ask for something.",
+    "keywords": ["ticket", "new", "problem", "broken"],   // words people actually type
+    "page": "sidebar-nav.html",               // where it lives (null = any page)
+    "target": ".topbar-actions .btn",         // CSS selector to highlight
+    "body": "1. Select **New Ticket**...",    // chat formatting
+    "media": [{ "type": "gif", "src": "help/media/x.gif", "still": "help/media/x.jpg", "alt": "..." }]
+  }],
+  "tours": [{ "id": "portal", "title": "Tour of the client portal", "page": "sidebar-nav.html",
+              "steps": [{ "target": ".sidebar nav", "title": "Main menu", "text": "..." }] }],
+  "tickets": [ ... ]                          // demo only; real apps call the ticket API
+}</pre>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="table">
+        <thead><tr><th scope="col">Field</th><th scope="col">Rule</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>target</code></th><td>Use stable selectors: <code>data-help="new-ticket"</code> attributes are best. If the element is hidden on phones, Help says "open the menu".</td></tr>
+          <tr><th scope="row"><code>page</code></th><td>Relative to the site root. Include a query (<code>error.html?code=500</code>) when the state matters.</td></tr>
+          <tr><th scope="row"><code>keywords</code></th><td>Add the words from "no results" searches every month.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="doc-sec" id="media" aria-labelledby="media-h">
+      <h2 id="media-h">Pictures, GIFs and video</h2>
+      <div class="media-grid">
+        <figure class="card"><img src="help/media/theme-toggle.gif" data-anim="help/media/theme-toggle.gif" data-still="help/media/theme-toggle-still.jpg" alt="The dashboard switching from light mode to dark mode." id="demo-gif"><figcaption><strong>GIF</strong> with a still image and a Pause button (WCAG 2.2.2). Stops automatically when Stop motion or reduced motion is on. <button class="btn btn-sm btn-secondary" type="button" id="gif-btn" aria-pressed="false">Pause</button></figcaption></figure>
+        <figure class="card"><video controls preload="metadata" playsinline poster="help/media/views-poster.jpg"><source src="help/media/views.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="help/media/views.vtt"></video><figcaption><strong>Video</strong> with captions (WebVTT) and a <a href="help/media/views-transcript.txt">transcript</a>. No autoplay, no sound needed.</figcaption></figure>
+        <figure class="card"><img src="screenshots/sidebar-nav-light.png" alt="Client portal dashboard with four number cards at the top." loading="lazy"><figcaption><strong>Screenshot</strong> with alt text that says what matters, not "screenshot of page".</figcaption></figure>
+      </div>
+      <ul class="muted" style="margin-top:var(--sp-4);display:grid;gap:4px;max-width:800px">
+        <li>Keep GIFs under 1 MB and 10 seconds; use video for anything longer.</li>
+        <li>Crop to the part that matters. Show the control in both light and dark if it changes.</li>
+        <li>Every video gets captions and a transcript; every image gets alt text.</li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" id="links" aria-labelledby="links-h">
+      <h2 id="links-h">Deep links</h2>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="table">
+        <thead><tr><th scope="col">Link</th><th scope="col">Does</th><th scope="col">Try</th></tr></thead>
+        <tbody>
+          <tr><td><code>?help=&lt;id&gt;</code></td><td>Opens the page and highlights the article's target</td><td><a href="sidebar-nav.html?help=recent-tickets">sidebar-nav.html?help=recent-tickets</a></td></tr>
+          <tr><td><code>?tour=&lt;id&gt;</code></td><td>Starts a walkthrough</td><td><a href="sidebar-nav.html?tour=portal">sidebar-nav.html?tour=portal</a></td></tr>
+          <tr><td><code>?assist=help|chat|a11y</code></td><td>Opens a panel</td><td><a href="sidebar-nav.html?assist=a11y">sidebar-nav.html?assist=a11y</a></td></tr>
+          <tr><td><code>data-assist="show:&lt;id&gt;"</code></td><td>Any button or link in a page can trigger Help (also <code>tour:</code>, <code>search:</code>, <code>ask:</code>, <code>chat</code>, <code>a11y</code>)</td><td><button class="btn btn-sm btn-secondary" data-assist="ask:How do I reset my password?">Ask AI about passwords</button></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="doc-sec" id="write" aria-labelledby="write-h">
+      <h2 id="write-h">Writing help</h2>
+      <div class="doc-grid">
+        <div class="card"><ul><li>Title is the task: "Open a new ticket", not "Tickets".</li><li>Summary in one sentence. Steps: 1 to 5, one action each.</li><li>Name controls exactly as they appear, in bold: <strong>New Ticket</strong>.</li></ul></div>
+        <div class="card"><ul><li>Plain words, short sentences, no jargon. Say what happens next.</li><li>Give the keyboard way too ("press <kbd>/</kbd>").</li><li>Add a phone or person option for anything urgent.</li></ul></div>
+        <div class="card"><ul><li>Review articles when the screen changes; the highlight breaks if the selector does.</li><li>Check "no results" searches monthly and add keywords or articles.</li><li>Keep tours to 10 steps or fewer.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="backend" aria-labelledby="be-h">
+      <h2 id="be-h">Backend</h2>
+      <p class="muted">In an app, serve the wiki from the backend so support staff can edit it without a release:</p>
+      <pre class="code">GET /api/help?app=client-portal         → { articles, tours }   (cache 5 min)
+GET /api/help/search?q=new+ticket       → ranked articles (server-side search, synonyms)
+POST /api/help/events { q, results, articleId, shown }   → "no results" and "Show me" analytics
+GET /api/tickets?q=48213                → tickets the signed-in user can see</pre>
+      <p class="muted" style="font-size:var(--fs-sm)">Store articles in the existing wiki (GitLab wiki, Wiki.js or SharePoint) with front matter for <code>page</code>, <code>target</code> and <code>keywords</code>, and convert to this JSON at build or request time. Media lives next to the article.</p>
+    </section>
+
+    <script>
+    (function () {
+      var img = document.getElementById('demo-gif'), b = document.getElementById('gif-btn');
+      function stillMode() { return document.documentElement.classList.contains('a11y-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches; }
+      function set(play) { img.src = play ? img.dataset.anim : img.dataset.still; b.textContent = play ? 'Pause' : 'Play'; b.setAttribute('aria-pressed', String(!play)); }
+      set(!stillMode());
+      b.onclick = function () { set(b.textContent === 'Play'); };
+    })();
+    </script>
+
+  </main>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+</body>
+</html>

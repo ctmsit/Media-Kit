@@ -2,8 +2,15 @@
 
 All notable changes to the CTMS Media Kit. Versions follow [SemVer](https://semver.org/): MAJOR for a breaking change (renamed or removed files that apps link to), MINOR for new assets, templates or guidance, PATCH for fixes. The live site footer shows the current version.
 
-## 1.1.0 - 2026-12-18
+## 1.1.0 - 2026-12-21
 
+- Help widgets on every page, in the same place: Accessibility toolbar (bottom left, Alt + A), Help search (bottom right, /) and Ask AI chat with ticket lookup (bottom right, Alt + C); full screen on phones
+- Accessibility toolbar: profiles, text size, spacing, fonts, contrast, color-blind palette, reading guide, read aloud with word highlight, bigger targets, strong focus, stop motion, captions, page structure
+- Help highlight: wiki articles with screenshots, GIFs and captioned video; Show me highlights the place on the page, across pages; on-page find; guided tours
+- Chat: Teams-style composer (formatting toolbar, emoji, attach, mention), safe formatting, message types, hand over to a person
+- New pages: Walkthrough, Accessibility (ADA and WCAG 2.2 AA checklist), Help, Chat
+- Accessibility fixes found with axe-core (0 WCAG 2.2 A/AA violations on all pages now): darker subtle text, version button name, keyboard access to scrolling tables, sign-in panel, white-label contrast
+- Re-applies the 1.0.0 work (email templates, kit header and footer) that was reverted on main
 - Error page template (`templates/error.html`): 404, 403, 500, 503, offline and session expired, with a reference ID that carries into Report Issue, plus patterns for errors inside a page (failed panel, form errors, connection lost, failed action)
 - The live site shows the CTMS 404 page for missing addresses (`404.html`)
 - Fix: the media kit bar and footer no longer show inside embedded previews (mobile frames, email gallery)

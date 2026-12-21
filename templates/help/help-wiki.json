@@ -1,0 +1,174 @@
+{
+  "about": "CTMS help wiki sample. Each app ships its own file in this format. page is relative to templates/; target is a CSS selector to highlight; media types are image, gif and video. See templates/help.html.",
+  "articles": [
+    {
+      "id": "new-ticket", "title": "Open a new ticket", "icon": "ticket",
+      "summary": "Report a problem or ask for something. An engineer answers within the response time on your plan.",
+      "keywords": ["ticket", "new", "request", "problem", "issue", "support", "help", "broken", "create"],
+      "page": "sidebar-nav.html", "target": ".topbar-actions .btn.hide-mobile",
+      "body": "1. Select **New Ticket** at the top right.\n2. Give it a short title, for example *Outlook won't open*.\n3. Say what happened, when it started and who is affected.\n4. Add a screenshot if you have one.\n\nUrgent? Call **844-286-7644**, we're available 24/7."
+    },
+    {
+      "id": "find-ticket", "title": "Find a ticket", "icon": "search",
+      "summary": "Search by ticket number, title or engineer. You can also use the Tickets tab in Help.",
+      "keywords": ["ticket", "find", "search", "lookup", "status", "number", "where"],
+      "page": "sidebar-nav.html", "target": ".app-header .search",
+      "body": "Type a ticket number (like **48213**) or words from the title in the search box at the top.\n\nIn **Help**, the **Tickets** tab searches your tickets too, and **Ask AI** can look one up for you: *What's the status of 48213?*"
+    },
+    {
+      "id": "dashboard-numbers", "title": "Read the dashboard numbers", "icon": "list-checks",
+      "summary": "Open tickets, protected devices, average response time and patch compliance at a glance.",
+      "keywords": ["dashboard", "stats", "numbers", "kpi", "devices", "patch", "response", "overview"],
+      "page": "sidebar-nav.html", "target": ".card.stat",
+      "body": "The four cards at the top show the state of your IT right now. The small line under each number compares it with last week. **Green** is better, **red** needs attention.",
+      "media": [{ "type": "image", "src": "screenshots/sidebar-nav-light.png", "alt": "Client portal dashboard with four number cards at the top: open tickets, devices protected, average response and patch compliance." }]
+    },
+    {
+      "id": "action-items", "title": "What needs me (action items)", "icon": "circle-help",
+      "summary": "Things only you can do: approvals, users without MFA, critical updates.",
+      "keywords": ["action", "todo", "approve", "mfa", "need", "waiting", "vulnerabilities"],
+      "page": "sidebar-nav.html", "target": "section.accent-top",
+      "body": "**Action items** lists what is waiting on you. Each row has a button that takes you straight to the task."
+    },
+    {
+      "id": "recent-tickets", "title": "Recent tickets and their status", "icon": "ticket",
+      "summary": "Open, Waiting on you and Closed tickets, with the engineer and last update.",
+      "keywords": ["tickets", "recent", "status", "waiting", "closed", "open", "engineer"],
+      "page": "sidebar-nav.html", "target": "section[aria-labelledby='tickets-h']",
+      "body": "Use the tabs above the table to switch between **Open**, **Waiting on you** and **Closed**. *Waiting on you* means the engineer needs an answer before they can continue."
+    },
+    {
+      "id": "navigation", "title": "Move around the portal", "icon": "compass",
+      "summary": "The menu on the left takes you to Dashboard, Tickets, Devices, Security, Reports and your account.",
+      "keywords": ["menu", "navigate", "sidebar", "pages", "where", "go", "navigation"],
+      "page": "sidebar-nav.html", "target": ".sidebar nav",
+      "body": "The left menu is on every page. The current page is marked. On a phone, open it with the **menu** button at the top left.\n\nKeyboard: press **Tab** to move, **Enter** to open."
+    },
+    {
+      "id": "mobile-menu", "title": "Use the menu on a phone", "icon": "list",
+      "summary": "Tap the menu button at the top left to open the side menu. Tap outside it to close.",
+      "keywords": ["phone", "mobile", "menu", "hamburger", "small screen"],
+      "page": "sidebar-nav.html", "target": ".app-header .menu-toggle",
+      "body": "On screens narrower than a tablet, the left menu folds away. Tap **☰** to open it, then tap a page or the dark area to close it."
+    },
+    {
+      "id": "dark-mode", "title": "Switch light and dark mode", "icon": "contrast",
+      "summary": "Use the sun or moon button in the header. Your choice is saved on this device.",
+      "keywords": ["dark", "light", "theme", "mode", "night", "contrast", "colors"],
+      "page": null, "target": ".theme-toggle",
+      "body": "Select the **sun / moon** button in the header. The site starts in your device's setting and remembers your choice.\n\nNeed stronger contrast? Open **Accessibility** (bottom left) and choose **High contrast**.",
+      "media": [{ "type": "gif", "src": "help/media/theme-toggle.gif", "still": "help/media/theme-toggle-still.jpg", "alt": "The dashboard switching from light mode to dark mode." }]
+    },
+    {
+      "id": "versions", "title": "CTMS, Liquid Glass and White Label", "icon": "palette",
+      "summary": "The media kit bar at the top switches between the three versions of every sample.",
+      "keywords": ["version", "liquid glass", "glass", "white label", "brand", "look", "standard"],
+      "page": null, "target": ".kit-bar",
+      "body": "- **CTMS**: the standard look, solid surfaces.\n- **Liquid Glass**: frosted, see-through surfaces for showcase screens.\n- **White Label**: the client's brand instead of CTMS.",
+      "media": [{ "type": "video", "src": "help/media/views.mp4", "poster": "help/media/views-poster.jpg", "captions": "help/media/views.vtt", "transcript": "help/media/views-transcript.txt", "alt": "Video: the dashboard in the three versions." }]
+    },
+    {
+      "id": "accessibility-tools", "title": "Accessibility tools", "icon": "accessibility",
+      "summary": "Bigger text, high contrast, dyslexia-friendly font, reading guide, read aloud and more.",
+      "keywords": ["accessibility", "a11y", "bigger text", "zoom", "contrast", "dyslexia", "font", "blind", "color blind", "read aloud", "screen reader", "ada", "wcag", "large"],
+      "page": null, "target": ".ia-fab-a11y",
+      "body": "Select the **Accessibility** button at the bottom left (or press **Alt + A**). Pick a profile like *Low vision* or *Dyslexia*, or set each option yourself. Settings are saved on this device. **Reset** puts everything back.\n\nRead more on the [Accessibility page](accessibility.html)."
+    },
+    {
+      "id": "read-aloud", "title": "Have the page read aloud", "icon": "volume-2",
+      "summary": "The page is read to you and each word is highlighted as it is spoken.",
+      "keywords": ["read aloud", "speech", "listen", "voice", "text to speech", "tts", "highlight", "dyslexia", "blind"],
+      "page": null, "target": ".ia-fab-a11y",
+      "body": "Open **Accessibility**, then **Read aloud**:\n\n- **Read page** reads the main content.\n- **Click to read** reads any paragraph you select.\n\nThe sentence is shaded and the current word is highlighted, so you can follow along. Change the speed with the slider."
+    },
+    {
+      "id": "help-search", "title": "Search help and highlight it on the page", "icon": "search",
+      "summary": "Search for a task. Help shows how, then highlights the exact place on the page.",
+      "keywords": ["help", "search", "how", "find", "highlight", "show me", "where is"],
+      "page": null, "target": ".ia-fab-help",
+      "body": "Select **Help** at the bottom right (or press **/**). Type what you want to do. Pick an article and select **Show me**: the page scrolls to the right place and highlights it. If it's on another page, Help takes you there first.\n\n**On this page** finds and highlights words on the page you're on."
+    },
+    {
+      "id": "ai-chat", "title": "Ask AI and look up tickets", "icon": "sparkles",
+      "summary": "Ask questions in plain words, look up a ticket, or get handed to a person.",
+      "keywords": ["ai", "chat", "assistant", "bot", "ask", "question", "human", "agent", "talk"],
+      "page": null, "target": ".ia-fab-chat",
+      "body": "Select **Ask AI** at the bottom right (or press **Alt + C**). Switch to **Ticket lookup** to search by number. Answers can be wrong: check important details, and type **talk to a person** at any time.\n\nNever type passwords or MFA codes in chat."
+    },
+    {
+      "id": "report-issue", "title": "Report a problem with the site", "icon": "circle-help",
+      "summary": "Use Report Issue at the bottom of any page. Version, page and view are filled in for you.",
+      "keywords": ["report", "bug", "issue", "problem", "broken", "feedback", "accessibility problem"],
+      "page": null, "target": ".kit-footer [data-action='report-issue']",
+      "body": "Select **Report Issue** at the bottom of the page. Choose a type (for example **Accessibility**), write a short summary and what happened. The version and page are added automatically."
+    },
+    {
+      "id": "version", "title": "See what changed (version)", "icon": "rotate-ccw-clock",
+      "summary": "The version number next to Report Issue opens the changelog.",
+      "keywords": ["version", "changelog", "release", "what's new", "update", "new"],
+      "page": null, "target": ".kit-footer [data-action='changelog']",
+      "body": "Select **v1.x.x** at the bottom of any page to see the changelog: what is new and what was fixed in each version."
+    },
+    {
+      "id": "keyboard", "title": "Use the site with a keyboard", "icon": "keyboard",
+      "summary": "Everything works without a mouse. Shortcuts for help, chat, accessibility and search.",
+      "keywords": ["keyboard", "shortcut", "tab", "no mouse", "keys", "navigate", "switch", "voice control"],
+      "page": null, "target": null,
+      "body": "- **Tab / Shift + Tab**: next / previous control\n- **Enter / Space**: select\n- **Esc**: close a panel or menu\n- **Alt + A**: Accessibility\n- **/**: Help search\n- **Alt + C**: Ask AI\n- **Ctrl + K**: command search (where available)\n\nThe first Tab on every page shows **Skip to content**."
+    },
+    {
+      "id": "sign-in", "title": "Sign in and stay safe", "icon": "log-in",
+      "summary": "Sign in with your Microsoft work account. CTMS never asks for your password by email or chat.",
+      "keywords": ["sign in", "login", "password", "mfa", "account", "locked", "microsoft"],
+      "page": "signin.html", "target": "form",
+      "body": "Use your work email and password, then approve the MFA prompt. Locked out? Call **844-286-7644**. CTMS staff will **never** ask for your password or code."
+    },
+    {
+      "id": "email-templates", "title": "Email templates", "icon": "square-pen",
+      "summary": "Approval, report, reminder, ticket update and sign-in code emails, with .eml downloads.",
+      "keywords": ["email", "template", "eml", "outlook", "button", "approval"],
+      "page": "email.html", "target": "#mail-list",
+      "body": "Pick a template on the left. Switch **Desktop / Phone**, **Light / Dark** and **HTML / Plain text** above the preview, then **Download .eml** to open it in Outlook."
+    },
+    {
+      "id": "error-reference", "title": "What to do on an error page", "icon": "circle-help",
+      "summary": "Copy the reference ID and report the problem; support can find the exact log.",
+      "keywords": ["error", "500", "404", "403", "reference", "broken page", "not found", "access"],
+      "page": "error.html?code=500", "target": ".err-ref",
+      "body": "Select **Try again** first. If it keeps happening, copy the **Reference** and select **Report this problem**: the reference is added to the report for you."
+    }
+  ],
+  "tours": [
+    {
+      "id": "portal", "title": "Tour of the client portal", "page": "sidebar-nav.html",
+      "steps": [
+        { "target": ".sidebar nav", "title": "Main menu", "text": "Every section of the portal is here. The current page is marked." },
+        { "target": ".app-header .search", "title": "Search", "text": "Find tickets, devices and users by name or number." },
+        { "target": ".topbar-actions .btn.hide-mobile", "title": "New ticket", "text": "Report a problem or ask for something. Urgent? Call 844-286-7644." },
+        { "target": ".grid", "title": "Your numbers", "text": "Open tickets, protected devices, response time and patch compliance, compared with last week." },
+        { "target": "section.accent-top", "title": "Action items", "text": "Things only you can do, with a button for each." },
+        { "target": "section[aria-labelledby='tickets-h']", "title": "Recent tickets", "text": "Open, Waiting on you and Closed. Waiting on you means the engineer needs your answer." },
+        { "target": ".theme-toggle", "title": "Light and dark", "text": "Switch the theme. Your choice is saved." },
+        { "target": ".ia-fab-a11y", "title": "Accessibility", "text": "Bigger text, high contrast, dyslexia-friendly font, reading guide and read aloud. Alt + A." },
+        { "target": ".ia-launch-right", "title": "Help and Ask AI", "text": "Search help (it highlights the place on the page) or ask the AI assistant. / and Alt + C." },
+        { "target": ".kit-footer", "title": "Report Issue and version", "text": "Report a problem from any page. The version opens the changelog." }
+      ]
+    },
+    {
+      "id": "site-tools", "title": "Help tools on every page", "page": null,
+      "steps": [
+        { "target": ".ia-fab-a11y", "title": "Accessibility", "text": "Make the page easier to read, see and use. Settings are saved on this device." },
+        { "target": ".ia-fab-help", "title": "Help search", "text": "Type a task. Help explains it and highlights where to click." },
+        { "target": ".ia-fab-chat", "title": "Ask AI", "text": "Ask in plain words, look up a ticket, or ask for a person." },
+        { "target": ".kit-footer", "title": "Report Issue and version", "text": "Tell us about a problem. Page and version are filled in." }
+      ]
+    }
+  ],
+  "tickets": [
+    { "id": "48230", "title": "MFA reset for new phone", "status": "New", "tone": "info", "engineer": "Unassigned", "updated": "10 min ago", "priority": "High" },
+    { "id": "48213", "title": "Outlook not syncing on shared mailbox", "status": "Waiting on you", "tone": "warning", "engineer": "M. Alvarez", "updated": "Today, 2:14 PM", "priority": "Medium" },
+    { "id": "48190", "title": "New laptop setup for J. Patel", "status": "In progress", "tone": "info", "engineer": "R. Chen", "updated": "Yesterday", "priority": "Medium" },
+    { "id": "48177", "title": "VPN drops every 30 minutes", "status": "Resolved", "tone": "success", "engineer": "M. Alvarez", "updated": "Dec 16", "priority": "High" },
+    { "id": "48122", "title": "Printer jams on 2nd floor", "status": "Closed", "tone": "neutral", "engineer": "T. Brooks", "updated": "Dec 12", "priority": "Low" }
+  ]
+}

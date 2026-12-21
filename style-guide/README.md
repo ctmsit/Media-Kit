@@ -463,6 +463,21 @@ Target WCAG 2.2 AA.
 
 ---
 
+## Help widgets: Accessibility, Help and Ask AI
+
+Every CTMS site has the same three buttons in the same place (WCAG 3.2.6 Consistent Help). `ctms.js` loads them from `templates/assets/ctms-assist.js` and `ctms-assist.css`. Turn them off on a page with `<html data-assist="off">`.
+
+| Button | Place | Shortcut | Does |
+|---|---|---|---|
+| Accessibility (blue) | Bottom left | Alt + A | Profiles (low vision, dyslexia, color blind, motor, seizure safe, focus), text size to 200%, line height, text spacing, easy-to-read and dyslexia-friendly fonts, contrast (high, soft, invert), color-blind safe palette, highlight links and headings, big cursor, reading ruler and mask, read aloud with word highlight, bigger buttons, strong focus, stop motion, captions, page structure. Saved per device |
+| Help (round) | Bottom right | / | Searches help articles, words on this page and tickets. Show me highlights the place, on another page if needed (`?help=<id>`). Guided tours (`?tour=<id>`) |
+| Ask AI (red) | Bottom right | Alt + C | AI Assistant and Ticket lookup, Teams-style composer with formatting, hand over to a person |
+
+- Live pages: [Accessibility](../templates/accessibility.html), [Help](../templates/help.html), [Chat](../templates/chat.html), [Walkthrough](../templates/walkthrough.html).
+- The toolbar is extra help. A site is compliant only if its own code meets WCAG 2.2 AA (the CTMS target; ADA Title II requires WCAG 2.1 AA from April 26, 2027 for large governments). Never claim compliance because of a toolbar.
+- Help content lives in a wiki JSON file (`templates/help/help-wiki.json`) or the app's backend in the same shape.
+- Every app ships a walkthrough page and a guided tour for its main screen.
+
 ## Error pages and error states
 
 Live sample: [`templates/error.html`](../templates/error.html) (switch with `?code=404|403|500|503|offline|expired`).

@@ -246,7 +246,7 @@
       h = h.toUpperCase();
       var on = onColor(h), tl = shade(h, '#FFFFFF', 4.5, -1), td = shade(h, '#171717', 4.6, +1), pd = shade(h, '#171717', 3, +1), ond = onColor(pd);
       document.getElementById('demo-light').innerHTML = '<span class="b" style="background:' + h + ';color:' + on + '">Primary button</span><span class="b" style="border:1px solid #C9C9C9">Secondary</span><a href="#" style="color:' + tl + '">Text link</a><span class="b" style="background:color-mix(in srgb,' + h + ' 11%, white);color:' + tl + '">Selected nav</span>';
-      document.getElementById('demo-dark').innerHTML = '<span class="b" style="background:' + pd + ';color:' + ond + '">Primary button</span><span class="b" style="border:1px solid #515151">Secondary</span><a href="#" style="color:' + td + '">Text link</a><span class="b" style="background:color-mix(in srgb,' + pd + ' 20%, transparent);color:' + td + '">Selected nav</span>';
+      document.getElementById('demo-dark').innerHTML = '<span class="b" style="background:' + pd + ';color:' + ond + '">Primary button</span><span class="b" style="border:1px solid #515151">Secondary</span><a href="#" style="color:' + td + '">Text link</a><span class="b" style="background:color-mix(in srgb,' + pd + ' 20%, transparent);color:#F2F2F2;box-shadow:inset 3px 0 0 ' + td + '">Selected nav</span>';
       var rows = [['Button text on primary', cr(on, h), 4.5], ['Link on white', cr(tl, '#FFFFFF'), 4.5], ['Link on dark', cr(td, '#171717'), 4.5], ['Dark-mode button vs page', cr(pd, '#171717'), 3], ['Text on dark-mode button', cr(ond, pd), 4.5]];
       var notes = [];
       if (tl !== h) notes.push('Brand color is too light for text on white; links use a darker shade.');
@@ -268,7 +268,7 @@
   <footer class="kit-footer">
     <button type="button" data-action="report-issue">Report Issue</button>
     <span aria-hidden="true">-</span>
-    <button type="button" data-action="changelog" aria-label="Version and changelog">v<span data-kit-version></span></button>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
   </footer>
 </body>
 </html>

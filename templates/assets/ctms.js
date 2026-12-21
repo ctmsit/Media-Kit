@@ -27,6 +27,27 @@
   /* White-label pages show the client brand; they always use the Standard surfaces. */
   var IS_WL = /\/whitelabel\//.test(location.pathname);
   if (look === 'glass' && !IS_WL) root.setAttribute('data-look', 'glass');
+  /* Accessibility preferences, set in the toolbar (ctms-assist.js). Applied here, before first paint. */
+  var A11Y_KEY = 'ctms-a11y';
+  var A11Y_DEFAULTS = { text: 100, line: '', spacing: false, font: '', contrast: '', color: '', links: false, headings: false,
+    focus: false, cursor: false, motion: false, images: false, targets: false, align: false, guide: '', captions: false, rate: 1 };
+  var A11Y_FONTS = { hyperlegible: 'Atkinson+Hyperlegible:wght@400;700', dyslexia: 'Lexend:wght@400;600' };
+  function readA11y() {
+    var s = {}; try { s = JSON.parse(localStorage.getItem(A11Y_KEY) || '{}') || {}; } catch (e) {}
+    var out = {}; Object.keys(A11Y_DEFAULTS).forEach(function (k) { out[k] = k in s ? s[k] : A11Y_DEFAULTS[k]; }); return out;
+  }
+  function applyA11y(s) {
+    root.style.fontSize = s.text && +s.text !== 100 ? s.text + '%' : '';
+    ['line', 'font', 'contrast', 'color', 'guide'].forEach(function (k) { if (s[k]) root.setAttribute('data-a11y-' + k, s[k]); else root.removeAttribute('data-a11y-' + k); });
+    ['spacing', 'links', 'headings', 'focus', 'cursor', 'motion', 'images', 'targets', 'align', 'captions'].forEach(function (k) { root.classList.toggle('a11y-' + k, !!s[k]); });
+    if (s.font && A11Y_FONTS[s.font] && !document.getElementById('a11y-font-' + s.font)) {
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'a11y-font-' + s.font;
+      l.href = 'https://fonts.googleapis.com/css2?family=' + A11Y_FONTS[s.font] + '&display=swap'; document.head.appendChild(l);
+    }
+  }
+  function saveA11y(s) { try { localStorage.setItem(A11Y_KEY, JSON.stringify(s)); } catch (e) {} applyA11y(s); }
+  applyA11y(readA11y());
+
   if (new URLSearchParams(location.search).has('shot')) root.classList.add('is-shot'); /* screenshots: hide sample controls */
   /* Inside a frame (mobile previews, email gallery): hide the media kit bar and footer. */
   try { if (window.self !== window.top) root.classList.add('is-embed'); } catch (e) { root.classList.add('is-embed'); }
@@ -88,6 +109,7 @@
     if (typeof engines !== 'undefined' && engines.length) { stopLiquid(); startLiquid(); }
     if (typeof syncViewSwitch === 'function' && document.body) syncViewSwitch();
     document.querySelectorAll('.theme-toggle').forEach(function (b) {
+      if (b.textContent.trim()) { b.removeAttribute('aria-label'); return; } /* visible text is the name (WCAG 2.5.3) */
       b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     });
   }
@@ -123,9 +145,7 @@
     chevron: '<path d="m9 6 6 6-6 6"/>',
     'chevron-left': '<path d="m15 6-6 6 6 6"/>',
     external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
-    refresh: '<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/>',
     'wifi-off': '<path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.2-1.6M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 10.7 5M2 2l20 20"/>',
-    copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
     'chevron-right': '<path d="m9 6 6 6-6 6"/>',
     'chevron-down': '<path d="m6 9 6 6 6-6"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
@@ -174,7 +194,9 @@
     stack.appendChild(t);
     setTimeout(leave, 4000);
   }
-  window.CTMS = { toast: toast, closeDialog: closeDialog, version: KIT_VERSION };
+  window.CTMS = { toast: toast, closeDialog: closeDialog, version: KIT_VERSION, src: SRC,
+    a11y: { read: readA11y, save: saveA11y, apply: applyA11y, defaults: A11Y_DEFAULTS },
+    reportIssue: function (type) { reportIssue(type); } };
 
   /* ---- Footer: Report Issue - vX.Y.Z (same pattern as Teams Hub) ---- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -192,8 +214,8 @@
   }
   function currentView() { return IS_WL ? 'White Label' : (look === 'glass' ? 'Liquid Glass' : 'CTMS'); }
   function pagePath() { var p = location.pathname; var i = p.indexOf('/templates/'); return i >= 0 ? p.slice(i + 1) : p; }
-  function reportIssue() {
-    var types = ['Bug', 'Feature', 'Improvement', 'Question', 'Other'];
+  function reportIssue(preset) {
+    var types = ['Bug', 'Accessibility', 'Feature', 'Improvement', 'Question', 'Other'];
     var d = modal('kit-report', 'Report Issue - v' + KIT_VERSION,
       '<div class="kit-support-prefill"><div><span>Version</span><strong>v' + KIT_VERSION + '</strong></div><div><span>Page</span><strong>' + esc(pagePath()) + '</strong></div><div><span>View</span><strong>' + currentView() + ', ' + root.getAttribute('data-theme') + '</strong></div></div>' +
       '<div class="field"><label class="label" for="kit-type">Type</label><select class="select" id="kit-type">' + types.map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select></div>' +
@@ -204,6 +226,7 @@
     /* Error pages: carry the reference ID into the report. */
     var ref = document.querySelector('[data-error-ref]:not([hidden]) code');
     if (ref) d.querySelector('#kit-details').value = 'Reference: ' + ref.textContent + '\n\n';
+    if (typeof preset === 'string') d.querySelector('#kit-type').value = preset;
     var sum = d.querySelector('#kit-summary'); sum.focus();
     d.querySelector('#kit-send').onclick = function () {
       if (!sum.value.trim()) { sum.focus(); sum.setAttribute('aria-invalid', 'true'); return; }
@@ -244,6 +267,13 @@
     setTheme(root.getAttribute('data-theme'));
     setLook(look);
     document.querySelectorAll('[data-kit-version]').forEach(function (el) { el.textContent = KIT_VERSION; });
+    /* Help widgets: accessibility (bottom left), help search and AI chat (bottom right). Opt out with <html data-assist="off">. */
+    if (SRC && root.getAttribute('data-assist') !== 'off') {
+      var v = '?v=' + KIT_VERSION;
+      if (!document.querySelector('link[href*="ctms-assist.css"]')) {
+      var al = document.createElement('link'); al.rel = 'stylesheet'; al.href = new URL('ctms-assist.css' + v, SRC).href; document.head.appendChild(al); }
+      var as = document.createElement('script'); as.src = new URL('ctms-assist.js' + v, SRC).href; as.defer = true; document.head.appendChild(as);
+    }
 
     document.addEventListener('click', function (e) {
       var t = e.target.closest('[data-action]');

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility | CTMS Templates</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css?v=1.1.0">
+  <link rel="stylesheet" href="assets/ctms-assist.css?v=1.1.0">
+  <script src="assets/ctms.js?v=1.1.0"></script>
+  <style>
+    .doc-hero { padding: var(--sp-8) 0 var(--sp-5); }
+    .doc-hero .lead { max-width: 800px; }
+    .doc-sec { padding: var(--sp-7) 0 0; }
+    .doc-sec > p.muted { max-width: 800px; }
+    .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--sp-4); margin-top: var(--sp-4); }
+    .doc-grid .card h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-2); display: flex; gap: var(--sp-2); align-items: center; }
+    .doc-grid .card p, .doc-grid .card li { font-size: var(--fs-sm); color: var(--text-muted); }
+    .doc-grid .card ul { padding-left: 1.2em; margin: 0; display: grid; gap: 4px; }
+    pre.code { background: var(--ctms-neutral-900); color: #eee; padding: var(--sp-4); border-radius: var(--radius); overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+    .callout { border-left: 4px solid var(--accent); background: var(--accent-surface); padding: var(--sp-4) var(--sp-5); border-radius: 0 var(--radius) var(--radius) 0; max-width: 900px; }
+    .callout p { margin: 0; }
+    .toc { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+    .toc a { font-size: var(--fs-sm); padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: var(--text); }
+    .toc a:hover { border-color: var(--accent); }
+    .tbl-wrap { overflow-x: auto; margin-top: var(--sp-4); border: 1px solid var(--border); border-radius: var(--radius); }
+    .tbl-wrap table { margin: 0; }
+    kbd { font: 600 12px/1 var(--font-mono); padding: 3px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--surface-2); }
+    .a11y-try { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: var(--sp-5); margin-top: var(--sp-4); align-items: start; }
+    .a11y-inline { max-height: 760px; overflow: auto; }
+    .sample-read p { max-width: 65ch; }
+    .cb-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--sp-5); margin-top: var(--sp-4); }
+    .cb-col { display: grid; gap: var(--sp-3); align-content: start; }
+    .cb-dots { display: flex; gap: 10px; } .cb-dots i { width: 28px; height: 28px; border-radius: 50%; }
+    .cb-bars { display: flex; align-items: flex-end; gap: 10px; height: 90px; } .cb-bars span { flex: 1; border-radius: 4px 4px 0 0; }
+    .cb-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cb-seg button { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; font: 600 var(--fs-xs)/1 var(--font-sans); cursor: pointer; min-height: 36px; }
+    .cb-seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .cl-table td, .cl-table th { vertical-align: top; font-size: var(--fs-sm); }
+    .cl-table td:nth-child(2) { min-width: 200px; } .cl-table td:nth-child(4), .cl-table td:nth-child(5) { min-width: 240px; }
+    .cl-table input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
+    .cl-tools { flex-wrap: wrap; align-items: center; }
+    @media (max-width: 900px) { .a11y-try { grid-template-columns: 1fr; } }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Templates index">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <span class="badge no-dot">Accessibility</span>
+      <nav class="topbar-actions" aria-label="Guides">
+        <a class="btn btn-ghost btn-sm hide-mobile" href="walkthrough.html">Walkthrough</a>
+        <a class="btn btn-ghost btn-sm" href="index.html">All samples</a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main" style="padding-bottom:var(--sp-9)">
+    <section class="doc-hero">
+      <span class="eyebrow">ADA · WCAG 2.2 AA</span>
+      <h1>Accessibility</h1>
+      <p class="lead muted">Every CTMS site must work for people who are blind or have low vision, are color blind, Deaf or hard of hearing, dyslexic, or who use a keyboard, voice control or a switch instead of a mouse. This page sets the standard, shows the built-in toolbar and gives the full checklist.</p>
+      <div class="row" style="margin-top:var(--sp-4)">
+        <button class="btn" data-assist="a11y"><svg><use href="#i-eye"/></svg> Open the toolbar</button>
+        <a class="btn btn-secondary" href="#checklist">WCAG 2.2 AA checklist</a>
+      </div>
+      <nav class="toc" aria-label="On this page"><a href="#law">The law</a><a href="#needs">Features by need</a><a href="#try">Try the toolbar</a><a href="#colorblind">Color-blind check</a><a href="#checklist">Checklist</a><a href="#testing">Testing</a><a href="#avoid">Avoid</a><a href="#statement">Statement</a></nav>
+    </section>
+
+    <div class="callout" role="note"><p><strong>The toolbar is extra help, not the fix.</strong> ADA.gov warns that overlays and automated checkers "need to be used carefully" and that a clean report does not mean a site is accessible. A CTMS site is compliant only when its own HTML, CSS and content meet WCAG 2.2 AA, tested by hand. The toolbar then lets each person tune the page further.</p></div>
+
+    <section class="doc-sec" id="law" aria-labelledby="law-h">
+      <h2 id="law-h">The law and the standard</h2>
+      <div class="doc-grid">
+        <div class="card"><h3>ADA Title II: governments</h3><ul>
+          <li>The DOJ rule (published April 24, 2024) sets <strong>WCAG 2.1 Level AA</strong> for state and local government websites and mobile apps.</li>
+          <li>Compliance dates (Interim Final Rule, April 20, 2026): <strong>April 26, 2027</strong> for populations of 50,000 or more; <strong>April 26, 2028</strong> for smaller governments and special districts.</li>
+          <li>Vendors and contractors that build or post content for a government are covered. CTMS builds for public-sector clients, so this applies to us.</li>
+        </ul></div>
+        <div class="card"><h3>ADA Title III: businesses</h3><ul>
+          <li>Businesses open to the public must make their websites accessible. DOJ guidance names WCAG and Section 508 as the existing standards to follow.</li>
+          <li>There is no fixed version in the rule for businesses; WCAG 2.1 AA is the level courts and settlements usually expect.</li>
+          <li>Give people a way to report problems and get help another way (phone, email).</li>
+        </ul></div>
+        <div class="card"><h3>The CTMS target: WCAG 2.2 AA</h3><ul>
+          <li>WCAG 2.2 (W3C Recommendation, October 2023) includes all of WCAG 2.1 AA and adds focus, target size, dragging, help and sign-in criteria.</li>
+          <li>Meeting 2.2 AA meets 2.1 AA, so one target covers Title II, Title III and the European Accessibility Act.</li>
+          <li>This page is guidance, not legal advice. Sources: <a href="https://www.ada.gov/resources/web-guidance/" target="_blank" rel="noopener">ADA.gov web guidance</a>, <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener">DOJ web rule fact sheet</a>.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="needs" aria-labelledby="needs-h">
+      <h2 id="needs-h">Features by need</h2>
+      <p class="muted">What the base site must do (left) and what the toolbar adds (right), for each group of people.</p>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="table">
+        <thead><tr><th scope="col">Who</th><th scope="col">Built into every CTMS site</th><th scope="col">Toolbar adds</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Blind, screen reader users</th><td>Semantic HTML, landmarks, one H1 and ordered headings, alt text, labelled controls, skip link, live regions for toasts and chat, dialogs that manage focus</td><td>Page structure list, read aloud (for people without a screen reader)</td></tr>
+          <tr><th scope="row">Low vision</th><td>Text resizes to 200% and reflows at 320 px, 4.5:1 text contrast, 3:1 for controls, visible focus, dark mode</td><td>Text size up to 200%, high contrast, invert, big cursor, highlight links, strong focus</td></tr>
+          <tr><th scope="row">Color blind</th><td>Color is never the only signal: badges have words, errors have icons and text, links are underlined in body text</td><td>Color-blind safe palette (blue and orange), grayscale, more or less color</td></tr>
+          <tr><th scope="row">Deaf, hard of hearing</th><td>Captions on every video, transcripts, no information in sound only, chat and email as alternatives to phone</td><td>Always show captions</td></tr>
+          <tr><th scope="row">Dyslexia, cognitive, learning</th><td>Plain words, short sentences, consistent layout and help in the same place, clear error messages, no time limits without warning</td><td>Dyslexia-friendly and easy-to-read fonts, text spacing, line height, soft contrast, align left, reading guide, read aloud with word highlight</td></tr>
+          <tr><th scope="row">Motor, keyboard, voice, switch</th><td>Everything works by keyboard, logical tab order, no keyboard traps, targets at least 24 px (44 px on touch), visible labels match accessible names for voice control, no drag-only actions</td><td>Bigger buttons, strong focus, big cursor, keyboard shortcuts</td></tr>
+          <tr><th scope="row">Seizures, vestibular, migraine</th><td>Nothing flashes more than 3 times a second, motion follows the reduced-motion setting, GIFs and videos can be paused</td><td>Stop motion profile, less color, soft contrast</td></tr>
+          <tr><th scope="row">ADHD, focus</th><td>One primary action per screen, no auto-playing media, calm layout</td><td>Reading mask, stop motion, hide images</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="doc-sec" id="try" aria-labelledby="try-h">
+      <h2 id="try-h">Try the toolbar</h2>
+      <p class="muted">The same controls as the <strong>Accessibility</strong> button at the bottom left of every page (Alt + A). Changes apply to the whole site and are saved on this device.</p>
+      <div class="a11y-try">
+        <div class="card a11y-inline" id="a11y-inline" aria-label="Accessibility settings"></div>
+        <article class="card sample-read" aria-labelledby="sample-h">
+          <span class="eyebrow">Sample text</span>
+          <h3 id="sample-h">Your monthly IT review</h3>
+          <p>Your environment is healthy. We patched <strong>128 devices</strong> this month and blocked 1,284 phishing emails. Six people still need to set up <a href="#">multi-factor authentication</a>.</p>
+          <p>Next review: Thursday, January 8 at 10:00 AM. Reply to this email or call 844-286-7644 to change the time.</p>
+          <div class="row"><span class="badge badge-success">Healthy</span><span class="badge badge-warning">MFA 94%</span><span class="badge badge-danger">1 critical</span></div>
+          <img src="screenshots/sidebar-nav-light.png" alt="Client portal dashboard showing four summary numbers and a list of action items." style="width:100%;border-radius:var(--radius);margin-top:var(--sp-4);border:1px solid var(--border)">
+          <div class="row" style="margin-top:var(--sp-4)"><button class="btn btn-sm" data-assist="a11y">Open the floating toolbar</button><button class="btn btn-sm btn-secondary" id="read-sample"><svg><use href="#i-eye"/></svg> Read this aloud</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="colorblind" aria-labelledby="cb-h">
+      <h2 id="cb-h">Color-blind check (for designers)</h2>
+      <p class="muted">See how status colors look to people with each type of color blindness. If two states look the same, add a word or an icon. These filters simulate; they are not a fix.</p>
+      <div class="cb-seg" role="group" aria-label="Simulation" style="margin-top:var(--sp-3)">
+        <button type="button" data-cb="none" aria-pressed="true">Normal</button><button type="button" data-cb="protan" aria-pressed="false">Protanopia (red)</button><button type="button" data-cb="deutan" aria-pressed="false">Deuteranopia (green)</button><button type="button" data-cb="tritan" aria-pressed="false">Tritanopia (blue)</button><button type="button" data-cb="achroma" aria-pressed="false">No color</button>
+      </div>
+      <div class="cb-stage card" id="cb-stage">
+        <div class="cb-col"><strong>Color only (fails 1.4.1)</strong><div class="cb-dots"><i style="background:var(--success)"></i><i style="background:var(--warning)"></i><i style="background:var(--danger)"></i></div><p class="muted">Which server is down?</p></div>
+        <div class="cb-col"><strong>Color plus words and icons (passes)</strong><div class="row"><span class="badge badge-success">✓ Online</span><span class="badge badge-warning">! Degraded</span><span class="badge badge-danger">✕ Down</span></div><p class="muted">Clear for everyone.</p></div>
+        <div class="cb-col"><strong>Chart</strong><div class="cb-bars" aria-hidden="true"><span style="height:80%;background:var(--accent)"></span><span style="height:55%;background:var(--success)"></span><span style="height:35%;background:var(--warning)"></span><span style="height:65%;background:var(--info)"></span></div><p class="muted">Label bars directly; don't rely on a color legend.</p></div>
+      </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <filter id="cb-protan"><feColorMatrix values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+        <filter id="cb-deutan"><feColorMatrix values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+        <filter id="cb-tritan"><feColorMatrix values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+        <filter id="cb-achroma"><feColorMatrix values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/></filter>
+      </svg>
+    </section>
+
+    <section class="doc-sec" id="checklist" aria-labelledby="cl-h">
+      <h2 id="cl-h">WCAG 2.2 AA checklist</h2>
+      <p class="muted">All 55 Level A and AA success criteria, in plain words, with how the CTMS templates meet each one. Use the boxes to audit your own app; they are saved in this browser.</p>
+      <div class="row cl-tools" style="margin-top:var(--sp-4)">
+        <label class="sr-only" for="cl-q">Filter the checklist</label><input class="input" id="cl-q" type="search" placeholder="Filter, e.g. focus, contrast, captions" style="max-width:320px">
+        <label class="sr-only" for="cl-need">Who it helps</label>
+        <select class="select" id="cl-need" style="max-width:220px"><option value="">Everyone</option><option value="v">Blind / screen reader</option><option value="lv">Low vision</option><option value="cb">Color blind</option><option value="h">Deaf / hard of hearing</option><option value="c">Dyslexia / cognitive</option><option value="m">Motor / keyboard / voice</option><option value="s">Seizure / motion</option></select>
+        <span class="muted" id="cl-progress" aria-live="polite" style="font-size:var(--fs-sm)"></span>
+        <button class="btn btn-sm btn-secondary" id="cl-reset" type="button">Clear my checks</button>
+      </div>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="table cl-table">
+        <caption class="sr-only">WCAG 2.2 Level A and AA success criteria</caption>
+        <thead><tr><th scope="col">Done</th><th scope="col">Criterion</th><th scope="col">Level</th><th scope="col">What it means</th><th scope="col">How CTMS templates meet it</th></tr></thead>
+        <tbody id="cl-body"></tbody>
+      </table></div>
+    </section>
+
+    <section class="doc-sec" id="testing" aria-labelledby="test-h">
+      <h2 id="test-h">Testing</h2>
+      <div class="doc-grid">
+        <div class="card"><h3>Automated (catches about a third)</h3><ul>
+          <li>Run <strong>axe</strong> (browser extension or <code>@axe-core/cli</code>) on every page in light and dark, Standard and Liquid Glass.</li>
+          <li>Lighthouse accessibility score of 100 is the floor, not the goal.</li>
+          <li>Add Pa11y or axe to CI so new violations fail the pipeline.</li>
+          <li id="axe-result"><strong>Media kit result (v1.1.0, axe-core 4.14):</strong> 0 WCAG 2.2 A/AA violations on all 29 pages in light, dark and Liquid Glass, with the help panels open and during a tour.</li>
+        </ul></div>
+        <div class="card"><h3>Manual, every release</h3><ul>
+          <li><strong>Keyboard only:</strong> put the mouse away. Tab through every page; every control reachable, visible focus, no traps, Esc closes.</li>
+          <li><strong>Zoom 200% and 400%:</strong> nothing cut off, no sideways scroll at 320 px wide.</li>
+          <li><strong>Text spacing:</strong> turn on Text spacing in the toolbar; nothing overlaps.</li>
+          <li><strong>Contrast:</strong> check new colors in both themes (WebAIM contrast checker).</li>
+          <li><strong>Reduced motion</strong> and <strong>Windows high contrast</strong> (forced colors).</li>
+        </ul></div>
+        <div class="card"><h3>Assistive technology</h3><ul>
+          <li><strong>NVDA</strong> + Firefox or Chrome (Windows), <strong>JAWS</strong> for government clients.</li>
+          <li><strong>VoiceOver</strong> on Mac (Safari) and iPhone; <strong>TalkBack</strong> on Android.</li>
+          <li><strong>Voice Control</strong> (Mac/iOS) or Dragon: say "click New Ticket" — visible labels must match.</li>
+          <li>Test with people with disabilities before a major launch.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="avoid" aria-labelledby="avoid-h">
+      <h2 id="avoid-h">Avoid</h2>
+      <div class="doc-grid">
+        <div class="card"><ul>
+          <li>Claiming a site is "ADA compliant" because it has a toolbar or overlay.</li>
+          <li>Turning off zoom (<code>maximum-scale=1</code>, <code>user-scalable=no</code>).</li>
+          <li>Placeholder text as the only label.</li>
+          <li>Removing focus outlines without a stronger replacement.</li>
+        </ul></div>
+        <div class="card"><ul>
+          <li>Color as the only signal (red/green status dots, colored text for errors).</li>
+          <li>Auto-playing video with sound, or motion that can't be paused.</li>
+          <li>Puzzle or image-only CAPTCHAs, sign-in that needs memorizing or transcribing codes without paste.</li>
+          <li>Session timeouts with no warning or way to extend.</li>
+        </ul></div>
+        <div class="card"><ul>
+          <li>"Click here" and "Read more" links.</li>
+          <li>Images of text, and charts without a text summary.</li>
+          <li>Chat or help widgets that cover the focused element or page content.</li>
+          <li>Phone-only support: always offer email, chat or a form too.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="statement" aria-labelledby="st-h">
+      <h2 id="st-h">Accessibility statement (template)</h2>
+      <p class="muted">Publish one on every client site, linked from the footer and the toolbar.</p>
+      <div class="card" style="max-width:900px">
+        <p><strong>[Organization]</strong> wants everyone to be able to use <strong>[site]</strong>. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA.</p>
+        <p>We test with keyboards, screen readers (NVDA, JAWS, VoiceOver), zoom and automated tools. The Accessibility button at the bottom left of each page lets you change text size, contrast, fonts, spacing and more.</p>
+        <p><strong>Known issues:</strong> [list anything that doesn't meet AA yet and when it will be fixed, or how to get the content another way].</p>
+        <p><strong>Need help or found a problem?</strong> Use Report Issue (choose Accessibility), email <strong>[accessibility@client]</strong> or call <strong>[phone]</strong>. We reply within 2 business days and can provide information in another format.</p>
+        <p class="muted" style="font-size:var(--fs-sm)">Last reviewed: [date].</p>
+        <button class="btn btn-sm btn-secondary" type="button" onclick="CTMS.reportIssue && CTMS.reportIssue('Accessibility')">Report an accessibility problem</button>
+      </div>
+    </section>
+
+    <script>
+    (function () {
+      var C = [
+        ['1.1.1', 'Non-text content', 'A', 'Images, icons and charts have a text alternative; decorative ones are hidden.', 'Logos have alt "CTMS"; icon buttons have aria-label; decorative SVGs are aria-hidden; screenshots have descriptive alt.', 'v'],
+        ['1.2.1', 'Audio-only and video-only (prerecorded)', 'A', 'Silent video or audio-only content has a transcript or description.', 'Help videos are silent and ship with a text transcript.', 'v h'],
+        ['1.2.2', 'Captions (prerecorded)', 'A', 'Videos with sound have synchronized captions.', 'Help videos include a WebVTT captions track; toolbar can force captions on.', 'h c'],
+        ['1.2.3', 'Audio description or media alternative', 'A', 'Visual information in video is described in audio or a text alternative.', 'Captions and transcripts describe what is shown.', 'v'],
+        ['1.2.4', 'Captions (live)', 'AA', 'Live video with sound has captions.', 'Use Teams live captions or CART for live webinars.', 'h'],
+        ['1.2.5', 'Audio description (prerecorded)', 'AA', 'Important visual content in video is described in the audio track.', 'Help videos are short screen captures; the transcript describes every step.', 'v'],
+        ['1.3.1', 'Info and relationships', 'A', 'Structure shown visually (headings, lists, tables, labels) is also in the code.', 'Semantic HTML: header, nav, main, footer, real headings, th scope, label for every input.', 'v'],
+        ['1.3.2', 'Meaningful sequence', 'A', 'Reading order in the code makes sense.', 'DOM order follows visual order; CSS grid does not reorder content.', 'v'],
+        ['1.3.3', 'Sensory characteristics', 'A', 'Instructions don\'t rely only on shape, color, size or position ("the red button on the right").', 'Help text names controls ("select New Ticket"), not just positions.', 'v cb c'],
+        ['1.3.4', 'Orientation', 'AA', 'Works in portrait and landscape.', 'No orientation lock; layouts are responsive.', 'm lv'],
+        ['1.3.5', 'Identify input purpose', 'AA', 'Personal data fields use autocomplete so browsers can fill them.', 'Sign-in uses autocomplete="username" and "current-password"; forms use name, email, tel.', 'c m'],
+        ['1.4.1', 'Use of color', 'A', 'Color is not the only way information is shown.', 'Badges carry words; errors have text and icons; body links are underlined.', 'cb lv'],
+        ['1.4.2', 'Audio control', 'A', 'Sound that plays automatically can be paused or muted.', 'Nothing plays sound automatically.', 'v h'],
+        ['1.4.3', 'Contrast (minimum)', 'AA', 'Text contrast is at least 4.5:1 (3:1 for large text).', 'Tokens are checked in both themes; muted text #515151 on white is 8:1.', 'lv cb'],
+        ['1.4.4', 'Resize text', 'AA', 'Text can be zoomed to 200% without losing content.', 'Type sizes use rem; toolbar text size goes to 200%.', 'lv'],
+        ['1.4.5', 'Images of text', 'AA', 'Real text is used instead of pictures of text.', 'Only the logo is an image of text (allowed).', 'lv c'],
+        ['1.4.10', 'Reflow', 'AA', 'At 320 px wide (400% zoom) content fits without sideways scrolling.', 'Mobile layouts at 320 px; tables scroll inside their own container.', 'lv'],
+        ['1.4.11', 'Non-text contrast', 'AA', 'Borders of inputs, focus rings, icons and chart parts have 3:1 contrast.', 'Input borders use --border-strong; focus ring is red or yellow at 3:1 or more.', 'lv cb'],
+        ['1.4.12', 'Text spacing', 'AA', 'Nothing breaks when users increase line, letter, word and paragraph spacing.', 'No fixed-height text boxes; toolbar Text spacing applies the exact WCAG values.', 'c lv'],
+        ['1.4.13', 'Content on hover or focus', 'AA', 'Tooltips can be dismissed (Esc), hovered and stay until dismissed.', 'Popovers close with Esc and stay open while hovered.', 'lv m'],
+        ['2.1.1', 'Keyboard', 'A', 'Everything works with a keyboard.', 'All controls are buttons, links or inputs; widgets have keyboard shortcuts.', 'm v'],
+        ['2.1.2', 'No keyboard trap', 'A', 'Keyboard focus can always move away.', 'Dialogs trap focus only while open and release it on Esc.', 'm v'],
+        ['2.1.4', 'Character key shortcuts', 'A', 'Single-key shortcuts can be turned off or only work when focused.', 'The "/" shortcut is ignored while typing in a field; other shortcuts use Alt or Ctrl.', 'm'],
+        ['2.2.1', 'Timing adjustable', 'A', 'Time limits can be turned off, adjusted or extended.', 'Session expiry warns 2 minutes before and offers "Stay signed in".', 'c m'],
+        ['2.2.2', 'Pause, stop, hide', 'A', 'Moving, blinking or auto-updating content can be paused.', 'GIFs have a Pause button; no carousels; motion respects reduced-motion.', 's c'],
+        ['2.3.1', 'Three flashes or below', 'A', 'Nothing flashes more than three times per second.', 'No flashing content.', 's'],
+        ['2.4.1', 'Bypass blocks', 'A', 'A way to skip repeated content (skip link, landmarks).', 'Every page starts with "Skip to content" and uses landmarks.', 'v m'],
+        ['2.4.2', 'Page titled', 'A', 'Each page has a title that describes it.', 'Titles follow "Page | Site".', 'v c'],
+        ['2.4.3', 'Focus order', 'A', 'Tab order follows a logical sequence.', 'No positive tabindex; panels move focus in and back out.', 'm v'],
+        ['2.4.4', 'Link purpose (in context)', 'A', 'Link text says where it goes.', 'No "click here"; links name the destination.', 'v c'],
+        ['2.4.5', 'Multiple ways', 'AA', 'More than one way to find a page (menu, search, sitemap).', 'Menu, search, help search and Ctrl + K command search.', 'c v'],
+        ['2.4.6', 'Headings and labels', 'AA', 'Headings and labels describe their content.', 'Task-based headings; every field has a visible label.', 'v c'],
+        ['2.4.7', 'Focus visible', 'AA', 'You can see which element has keyboard focus.', 'Focus ring on every control; toolbar Strong focus makes it thicker.', 'm lv'],
+        ['2.4.11', 'Focus not obscured (minimum)', 'AA', 'The focused element is not completely hidden by sticky headers, banners or chat widgets.', 'Sticky header uses scroll-padding; help widgets sit in the corners and panels never cover the focused field.', 'm lv'],
+        ['2.5.1', 'Pointer gestures', 'A', 'Multi-finger or path gestures have a single-tap alternative.', 'No gesture-only actions.', 'm'],
+        ['2.5.2', 'Pointer cancellation', 'A', 'Actions happen on release, so a slip can be cancelled.', 'Native buttons and links (activate on click/up).', 'm'],
+        ['2.5.3', 'Label in name', 'A', 'The accessible name contains the visible label, so voice control works.', 'Icon buttons with tooltips use the same words in aria-label.', 'm v'],
+        ['2.5.4', 'Motion actuation', 'A', 'Shaking or tilting is not the only way to do something.', 'No motion-triggered actions.', 'm'],
+        ['2.5.7', 'Dragging movements', 'AA', 'Anything done by dragging can also be done with single clicks.', 'No drag-only controls; reorder lists use up/down buttons.', 'm'],
+        ['2.5.8', 'Target size (minimum)', 'AA', 'Click targets are at least 24 × 24 px or spaced apart.', 'Buttons are 36–44 px; icon buttons 36 px; toolbar Bigger buttons makes them 44 px.', 'm lv'],
+        ['3.1.1', 'Language of page', 'A', 'The page language is set.', 'html lang="en".', 'v c'],
+        ['3.1.2', 'Language of parts', 'AA', 'Text in another language is marked.', 'Mark Spanish content with lang="es".', 'v'],
+        ['3.2.1', 'On focus', 'A', 'Focusing a control does not change the page.', 'No focus-triggered navigation.', 'c v'],
+        ['3.2.2', 'On input', 'A', 'Changing a setting does not unexpectedly change context.', 'Selects and toggles never navigate on change without warning.', 'c v'],
+        ['3.2.3', 'Consistent navigation', 'AA', 'Menus are in the same place and order on every page.', 'Shared header, sidebar and footer.', 'c v'],
+        ['3.2.4', 'Consistent identification', 'AA', 'Same function, same name and icon.', 'Icon set and labels from the media kit.', 'c'],
+        ['3.2.6', 'Consistent help', 'A', 'Help (contact, chat, FAQ) is in the same place on every page.', 'Accessibility bottom left; Help and Ask AI bottom right; Report Issue in the footer.', 'c'],
+        ['3.3.1', 'Error identification', 'A', 'Errors are described in text and the field is identified.', 'Error summary plus message under each field, aria-invalid, aria-describedby.', 'v c cb'],
+        ['3.3.2', 'Labels or instructions', 'A', 'Fields have labels and needed instructions.', 'Visible labels and hints; required fields say "required".', 'c v'],
+        ['3.3.3', 'Error suggestion', 'AA', 'Errors suggest how to fix them.', 'Messages say what to type ("Enter a work email, like jordan@acme.com").', 'c'],
+        ['3.3.4', 'Error prevention (legal, financial, data)', 'AA', 'Important submissions can be reviewed, confirmed or undone.', 'Approvals use a confirmation page; destructive actions confirm.', 'c'],
+        ['3.3.7', 'Redundant entry', 'A', 'Don\'t ask for the same information twice in one process.', 'Forms prefill known details (user, page, version in Report Issue).', 'c m'],
+        ['3.3.8', 'Accessible authentication (minimum)', 'AA', 'Signing in does not require a memory or puzzle test; paste and password managers work.', 'Microsoft sign-in, paste allowed in password and one-time code fields, no CAPTCHA puzzles.', 'c'],
+        ['4.1.2', 'Name, role, value', 'A', 'Custom controls expose their name, role and state to assistive technology.', 'Toggles use aria-pressed, tabs aria-selected, menus aria-expanded.', 'v m'],
+        ['4.1.3', 'Status messages', 'AA', 'Status updates are announced without moving focus.', 'Toasts, search counts and chat replies use live regions.', 'v']
+      ];
+      var KEY = 'ctms-a11y-audit', done = {};
+      try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+      var body = document.getElementById('cl-body'), q = document.getElementById('cl-q'), need = document.getElementById('cl-need');
+      function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+      function render() {
+        var v = q.value.toLowerCase(), n = need.value;
+        body.innerHTML = C.filter(function (c) { return (!v || c.join(' ').toLowerCase().indexOf(v) >= 0) && (!n || c[5].split(' ').indexOf(n) >= 0); }).map(function (c) {
+          var id = 'wc-' + c[0].replace(/\./g, '-');
+          return '<tr><td><input type="checkbox" id="' + id + '" data-sc="' + c[0] + '"' + (done[c[0]] ? ' checked' : '') + ' aria-label="Done: ' + c[0] + ' ' + esc(c[1]) + '"></td><td><label for="' + id + '"><strong>' + c[0] + '</strong> ' + esc(c[1]) + '</label></td><td><span class="badge ' + (c[2] === 'A' ? '' : 'badge-info') + '">' + c[2] + '</span></td><td>' + esc(c[3]) + '</td><td class="muted">' + esc(c[4]) + '</td></tr>';
+        }).join('') || '<tr><td colspan="5" class="muted">No criteria match.</td></tr>';
+        var count = Object.keys(done).filter(function (k) { return done[k]; }).length;
+        document.getElementById('cl-progress').textContent = count + ' of ' + C.length + ' checked';
+      }
+      body.addEventListener('change', function (e) { var c = e.target.dataset.sc; if (!c) return; done[c] = e.target.checked; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (x) {} render(); });
+      q.addEventListener('input', render); need.addEventListener('change', render);
+      document.getElementById('cl-reset').onclick = function () { done = {}; try { localStorage.removeItem(KEY); } catch (x) {} render(); };
+      render();
+      document.querySelectorAll('[data-cb]').forEach(function (b) {
+        b.onclick = function () {
+          document.querySelectorAll('[data-cb]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          document.getElementById('cb-stage').style.filter = b.dataset.cb === 'none' ? '' : 'url(#cb-' + b.dataset.cb + ')';
+        };
+      });
+      function mount() {
+        if (!window.CTMSAssist) return setTimeout(mount, 100);
+        CTMSAssist.mountA11y(document.getElementById('a11y-inline'));
+      }
+      mount();
+      document.getElementById('read-sample').onclick = function () {
+        if (!('speechSynthesis' in window)) { CTMS.toast('Read aloud is not supported in this browser'); return; }
+        var t = document.querySelector('.sample-read'); var u = new SpeechSynthesisUtterance(Array.prototype.map.call(t.querySelectorAll('h3, p'), function (p) { return p.textContent; }).join('. '));
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+      };
+    })();
+    </script>
+
+  </main>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+</body>
+</html>

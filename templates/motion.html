@@ -438,7 +438,7 @@
         <div class="card demo">
           <div class="demo-head"><h3>Theme change and page change</h3><span class="spec">icon turns 260 ms · page cross-fade 180 ms</span></div>
           <div class="stage"><div class="row">
-            <button class="btn btn-secondary theme-toggle" data-action="theme" aria-label="Switch theme"><svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg> Switch theme</button>
+            <button class="btn btn-secondary theme-toggle" data-action="theme"><svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg> Switch theme</button>
             <a class="btn btn-ghost" href="components.html">Go to components <svg class="nudge"><use href="#i-arrow"/></svg></a>
           </div></div>
           <p class="rule">Page changes cross-fade in browsers that support view transitions. Other browsers change at once.</p>
@@ -589,7 +589,7 @@
   <footer class="kit-footer">
     <button type="button" data-action="report-issue">Report Issue</button>
     <span aria-hidden="true">-</span>
-    <button type="button" data-action="changelog" aria-label="Version and changelog">v<span data-kit-version></span></button>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
   </footer>
 </body>
 </html>
