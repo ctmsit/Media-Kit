@@ -7,7 +7,7 @@
     "linejoin": "round",
     "color": "currentColor"
   },
-  "count": 356,
+  "count": 371,
   "categories": [
     {
       "title": "Security",
@@ -413,6 +413,26 @@
         "heart",
         "thumbs-up",
         "thumbs-down"
+      ]
+    },
+    {
+      "title": "Text and chat",
+      "icons": [
+        "type-outline",
+        "italic",
+        "underline",
+        "strikethrough",
+        "highlighter",
+        "baseline",
+        "a-large-small",
+        "quote",
+        "text-quote",
+        "remove-formatting",
+        "pen-line",
+        "face-slightly-smiling",
+        "send-horizontal",
+        "maximize-2",
+        "minimize-2"
       ]
     }
   ],
@@ -6764,6 +6784,186 @@
       "dislike",
       "bad",
       "emotion"
+    ],
+    "type-outline": [
+      "alphabet",
+      "character",
+      "text",
+      "font",
+      "typography",
+      "silhouette",
+      "profile",
+      "contour",
+      "stroke",
+      "line"
+    ],
+    "italic": [
+      "alphabet",
+      "character",
+      "text",
+      "font",
+      "typography",
+      "oblique",
+      "format"
+    ],
+    "underline": [
+      "alphabet",
+      "character",
+      "text",
+      "font",
+      "typography",
+      "format"
+    ],
+    "strikethrough": [
+      "alphabet",
+      "character",
+      "text",
+      "font",
+      "typography",
+      "minus",
+      "remove",
+      "delete",
+      "cancel",
+      "erase",
+      "subtract",
+      "reduce",
+      "clear",
+      "exclude",
+      "-",
+      "cross out",
+      "format"
+    ],
+    "highlighter": [
+      "mark",
+      "text"
+    ],
+    "baseline": [
+      "alphabet",
+      "character",
+      "text",
+      "font",
+      "typography",
+      "format",
+      "color"
+    ],
+    "a-large-small": [
+      "alphabet",
+      "character",
+      "text",
+      "font",
+      "typography",
+      "letter",
+      "font size",
+      "formatting"
+    ],
+    "quote": [
+      "quotation"
+    ],
+    "text-quote": [
+      "text",
+      "typography",
+      "typesetting",
+      "formatting",
+      "writing",
+      "lines",
+      "paragraph",
+      "blockquote",
+      "quotation",
+      "indent",
+      "reply",
+      "response"
+    ],
+    "remove-formatting": [
+      "alphabet",
+      "character",
+      "text",
+      "font",
+      "typography",
+      "minus",
+      "remove",
+      "delete",
+      "cancel",
+      "erase",
+      "subtract",
+      "reduce",
+      "clear",
+      "exclude",
+      "-",
+      "format",
+      "x",
+      "times"
+    ],
+    "pen-line": [
+      "edit",
+      "modify",
+      "update",
+      "revise",
+      "amend",
+      "create",
+      "change",
+      "write",
+      "writer",
+      "writing",
+      "pencil",
+      "compose",
+      "draft",
+      "author",
+      "annotate",
+      "comment",
+      "note",
+      "draw",
+      "sketch",
+      "doodle",
+      "rename",
+      "customize",
+      "biro",
+      "ink",
+      "marker",
+      "felt tip",
+      "stationery",
+      "artist"
+    ],
+    "face-slightly-smiling": [
+      "emoji",
+      "emotion",
+      "mood",
+      "feeling",
+      "expression",
+      "reaction",
+      "smile",
+      "happy",
+      "happiness",
+      "good",
+      "positive",
+      "friendly",
+      "patronizing",
+      "passive aggressive",
+      "ironic"
+    ],
+    "send-horizontal": [
+      "email",
+      "message",
+      "mail",
+      "paper airplane",
+      "paper aeroplane",
+      "submit",
+      "invite",
+      "invitation"
+    ],
+    "maximize-2": [
+      "fullscreen",
+      "expand",
+      "unfold",
+      "dashed",
+      "arrows"
+    ],
+    "minimize-2": [
+      "collapse",
+      "fold",
+      "exit fullscreen",
+      "close",
+      "shrink",
+      "arrows"
     ]
   }
 }

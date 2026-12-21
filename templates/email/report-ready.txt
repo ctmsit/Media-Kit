@@ -1,0 +1,15 @@
+Your root cause analysis is ready
+
+We finished the root cause analysis (RCA) for the firewall outage on December 12.
+
+Incident: INC-2041
+Impact: Internet down at the Akron office for 47 minutes
+Status: Resolved
+
+View the report: https://portal.ctmsit.com/#rca-report?token=EXAMPLE
+
+The PDF is attached. The link is valid for 30 days. Questions? Reply to this email or call 844-286-7644.
+
+--
+You get this email because you are a contact on incident INC-2041.
+CTMS · 847 Pier Dr., Akron, OH 44307 · 844-286-7644

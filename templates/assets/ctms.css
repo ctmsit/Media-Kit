@@ -4,9 +4,9 @@
  * Plain CSS, no build step. Copy this file and the tokens file into a project to reuse.
  */
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Saira:wght@600;700&display=swap");
-@import url("../../brand-assets/tokens/ctms-tokens.css");
-@import url("ctms-motion.css");
-@import url("ctms-glass.css");
+@import url("../../brand-assets/tokens/ctms-tokens.css?v=1.1.0");
+@import url("ctms-motion.css?v=1.1.0");
+@import url("ctms-glass.css?v=1.1.0");
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -336,3 +336,75 @@ dialog.palette::backdrop { background: rgb(0 0 0 / 0.35); }
 .sample-bar { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4); background: var(--ctms-neutral-900); color: var(--ctms-neutral-300); font-size: var(--fs-xs); }
 .sample-bar a { color: #fff; }
 .sample-bar .spacer { flex: 1; }
+
+/* ---------- Media kit chrome (sample pages only) ----------
+   .kit-bar: header strip with the view toggle. .kit-footer: Report Issue - vX.Y.Z (Teams Hub pattern). */
+.kit-bar { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: 6px var(--sp-4); background: var(--ctms-neutral-900); color: var(--ctms-neutral-300); font: 600 12px/1 var(--font-sans); position: relative; z-index: 45; }
+.kit-bar .kit-home { color: #fff; text-decoration: none; margin-right: auto; }
+.kit-bar .kit-home:hover { text-decoration: underline; }
+.kit-seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px; background: rgb(255 255 255 / 0.08); }
+.kit-seg button { border: 0; background: transparent; color: var(--ctms-neutral-300); font: inherit; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.kit-seg button:hover { color: #fff; }
+.kit-seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.kit-seg button:focus-visible, .kit-footer button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.kit-footer { display: flex; justify-content: center; align-items: center; gap: 6px; padding: var(--sp-4); font-size: var(--fs-xs); color: var(--text-subtle); border-top: 1px solid var(--border); background: var(--bg); }
+.kit-footer button { border: 0; background: none; padding: 4px 2px; font: inherit; color: var(--text-muted); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.kit-footer button:hover { color: var(--accent-text); }
+.kit-support-prefill { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--radius-sm); background: var(--surface-2); font-size: var(--fs-xs); }
+.kit-support-prefill span { display: block; color: var(--text-subtle); }
+.kit-support-prefill strong { display: block; overflow-wrap: anywhere; }
+.kit-changelog { max-height: 60vh; overflow-y: auto; font-size: var(--fs-sm); }
+.kit-changelog h2 { font-size: var(--fs-lg); margin-top: var(--sp-4); }
+.kit-changelog ul { padding-left: 1.2em; }
+@media (max-width: 640px) { .kit-bar .kit-home { width: 100%; margin-bottom: 4px; } }
+@media print { .kit-bar, .kit-footer { display: none; } }
+.is-shot .kit-bar, .is-shot .kit-footer,
+.is-embed .kit-bar, .is-embed .kit-footer { display: none; }
+
+/* ---------------------------------------------------------------------------
+   Accessibility preferences (set by the toolbar in ctms-assist.js, applied by ctms.js)
+   The base site must meet WCAG 2.2 AA without these. They are extra help, not the fix.
+--------------------------------------------------------------------------- */
+html[data-a11y-line="1.5"] body :where(p, li, td, th, dd, dt, label, a, span, div, blockquote) { line-height: 1.5 !important; }
+html[data-a11y-line="1.8"] body :where(p, li, td, th, dd, dt, label, a, span, div, blockquote) { line-height: 1.8 !important; }
+html[data-a11y-line="2"] body :where(p, li, td, th, dd, dt, label, a, span, div, blockquote) { line-height: 2 !important; }
+/* WCAG 1.4.12 text spacing values */
+html.a11y-spacing body *:not(svg):not(svg *) { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+html.a11y-spacing body p { margin-bottom: 2em !important; }
+html[data-a11y-font="hyperlegible"] body *:not(code):not(pre):not(kbd):not(svg *) { font-family: 'Atkinson Hyperlegible', var(--font-sans) !important; }
+html[data-a11y-font="dyslexia"] body *:not(code):not(pre):not(kbd):not(svg *) { font-family: 'Lexend', 'Comic Sans MS', var(--font-sans) !important; }
+html[data-a11y-font="dyslexia"] body :where(p, li, td, label) { letter-spacing: 0.04em; word-spacing: 0.1em; }
+/* Contrast: high (black, white, yellow), soft (lower glare for dyslexia and migraine) */
+html[data-a11y-contrast="high"] {
+  --bg: #000; --surface: #000; --surface-2: #111; --surface-inverse: #fff; --border: #fff; --border-strong: #fff;
+  --text: #fff; --text-muted: #fff; --text-subtle: #f0f0f0; --text-inverse: #000;
+  --accent: #ffd400; --accent-hover: #ffe34d; --accent-press: #e6bf00; --accent-text: #ffd400; --accent-surface: #222; --on-accent: #000;
+  --success: #5cff8f; --info: #7cc4ff; --warning: #ffd400; --warning-text: #ffd400; --danger: #ff8a80;
+  --logo-light-display: none; --logo-dark-display: block;
+}
+html[data-a11y-contrast="high"] body { background: #000 !important; color: #fff !important; }
+html[data-a11y-contrast="high"] a:not(.btn) { color: #ffd400 !important; text-decoration: underline !important; }
+html[data-a11y-contrast="high"] :where(.card, .topbar, .app-header, .sidebar, .dropdown, .popover, dialog, .input, .select, .textarea) { background: #000 !important; border-color: #fff !important; box-shadow: none !important; backdrop-filter: none !important; }
+html[data-a11y-contrast="high"] img:not(.logo-light):not(.logo-dark) { filter: contrast(1.2); }
+html[data-a11y-contrast="soft"][data-theme="light"] { --bg: #f6f1e7; --surface: #fbf7ef; --surface-2: #efe8da; --text: #2e2e2e; --text-muted: #464646; --border: #ddd3c2; }
+html[data-a11y-contrast="soft"][data-theme="dark"] { --bg: #26262a; --surface: #2e2e33; --surface-2: #38383e; --text: #dcdcdc; --text-muted: #c4c4c4; }
+html[data-a11y-contrast="invert"] body > *:not(.ia-root) { filter: invert(1) hue-rotate(180deg); }
+html[data-a11y-contrast="invert"] body > *:not(.ia-root) :where(img, video) { filter: invert(1) hue-rotate(180deg); }
+/* Color vision: safe palette (Okabe-Ito blue and orange), grayscale, saturation */
+html[data-a11y-color="safe"] { --success: #0072b2; --danger: #d55e00; --warning: #e69f00; --warning-text: #8a5a00; --info: #56b4e9; }
+html[data-a11y-color="safe"][data-theme="dark"] { --success: #56b4e9; --danger: #ff9a4d; --warning: #f0c05a; --warning-text: #f0c05a; }
+html[data-a11y-color="grayscale"] body > *:not(.ia-root) { filter: grayscale(1); }
+html[data-a11y-color="low"] body > *:not(.ia-root) { filter: saturate(0.5); }
+html[data-a11y-color="high"] body > *:not(.ia-root) { filter: saturate(1.7); }
+html.a11y-links a:not(.btn):not(.icon-btn) { text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; background: color-mix(in srgb, #ffd400 30%, transparent); }
+html.a11y-links :where(.btn, .icon-btn, button) { outline: 2px dashed var(--accent); outline-offset: 2px; }
+html.a11y-headings :where(h1, h2, h3, h4, h5, h6) { outline: 2px dashed var(--accent); outline-offset: 4px; }
+html.a11y-focus *:focus-visible, html.a11y-focus *:focus { outline: 4px solid #ffbf47 !important; outline-offset: 2px !important; box-shadow: 0 0 0 7px #0b0c0c !important; }
+html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 10-7 1.5L16 21l-3 1.5-4-7.5L4 19z' fill='%23000' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3, auto !important; }
+html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+html.a11y-images img:not(.logo-light):not(.logo-dark), html.a11y-images video, html.a11y-images picture { visibility: hidden !important; }
+html.a11y-targets :where(button, .btn, .icon-btn, select, [role="tab"], input:not([type="checkbox"]):not([type="radio"])) { min-height: 44px !important; }
+html.a11y-targets .icon-btn { min-width: 44px !important; }
+html.a11y-targets :where(input[type="checkbox"], input[type="radio"]) { width: 24px !important; height: 24px !important; }
+html.a11y-targets :where(.side-nav a, nav a) { padding-top: 12px !important; padding-bottom: 12px !important; }
+html.a11y-align body :where(p, li, td, dd, blockquote) { text-align: left !important; }

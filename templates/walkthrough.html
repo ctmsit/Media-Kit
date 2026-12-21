@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walkthrough | CTMS Templates</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css?v=1.1.0">
+  <link rel="stylesheet" href="assets/ctms-assist.css?v=1.1.0">
+  <script src="assets/ctms.js?v=1.1.0"></script>
+  <style>
+    .doc-hero { padding: var(--sp-8) 0 var(--sp-5); }
+    .doc-hero .lead { max-width: 800px; }
+    .doc-sec { padding: var(--sp-7) 0 0; }
+    .doc-sec > p.muted { max-width: 800px; }
+    .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--sp-4); margin-top: var(--sp-4); }
+    .doc-grid .card h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-2); display: flex; gap: var(--sp-2); align-items: center; }
+    .doc-grid .card p, .doc-grid .card li { font-size: var(--fs-sm); color: var(--text-muted); }
+    .doc-grid .card ul { padding-left: 1.2em; margin: 0; display: grid; gap: 4px; }
+    pre.code { background: var(--ctms-neutral-900); color: #eee; padding: var(--sp-4); border-radius: var(--radius); overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+    .callout { border-left: 4px solid var(--accent); background: var(--accent-surface); padding: var(--sp-4) var(--sp-5); border-radius: 0 var(--radius) var(--radius) 0; max-width: 900px; }
+    .callout p { margin: 0; }
+    .toc { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+    .toc a { font-size: var(--fs-sm); padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: var(--text); }
+    .toc a:hover { border-color: var(--accent); }
+    .tbl-wrap { overflow-x: auto; margin-top: var(--sp-4); border: 1px solid var(--border); border-radius: var(--radius); }
+    .tbl-wrap table { margin: 0; }
+    kbd { font: 600 12px/1 var(--font-mono); padding: 3px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--surface-2); }
+    .walk { list-style: none; padding: 0; margin: var(--sp-5) 0 0; display: grid; gap: var(--sp-5); }
+    .walk-ch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: var(--sp-6); align-items: center; padding: var(--sp-6); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+    .walk-ch.is-done { border-color: color-mix(in srgb, var(--success) 50%, var(--border)); }
+    .walk-ch h2 { font-size: var(--fs-2xl); margin: var(--sp-2) 0 var(--sp-3); }
+    .walk-ch p, .walk-ch li { color: var(--text-muted); }
+    .walk-ch ul { padding-left: 1.2em; display: grid; gap: 6px; }
+    .walk-ch img { width: 100%; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+    .walk-n { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 14px/1 var(--font-sans); }
+    .walk-ch.is-done .walk-n { background: var(--success); }
+    .walk-done { display: inline-flex; gap: 8px; align-items: center; font-size: var(--fs-sm); margin-left: auto; cursor: pointer; }
+    .walk-done input { width: 20px; height: 20px; accent-color: var(--success); }
+    .walk .row { flex-wrap: wrap; margin-top: var(--sp-4); }
+    .keys td { font-size: var(--fs-sm); }
+    .walk-ch:has(.keys) { grid-template-columns: 1fr; }
+    @media (max-width: 900px) { .walk-ch { grid-template-columns: 1fr; padding: var(--sp-5); } }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Templates index">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <span class="badge no-dot">Walkthrough</span>
+      <nav class="topbar-actions" aria-label="Guides">
+        <a class="btn btn-ghost btn-sm hide-mobile" href="walkthrough.html">Walkthrough</a>
+        <a class="btn btn-ghost btn-sm" href="index.html">All samples</a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main" style="padding-bottom:var(--sp-9)">
+    <section class="doc-hero">
+      <span class="eyebrow">Walkthrough</span>
+      <h1>How to use a CTMS site</h1>
+      <p class="lead muted">Every CTMS site is built for one client, but they all work the same way. Ten minutes here and you can find your way around any of them. Each chapter has a <strong>Show me</strong> button that highlights the real thing.</p>
+      <div class="row" style="margin-top:var(--sp-4)">
+        <button class="btn" data-assist="tour:portal"><svg><use href="#i-arrow"/></svg> Start the guided tour</button>
+        <button class="btn btn-secondary" data-assist="tour:site-tools">Tour the help tools (1 minute)</button>
+      </div>
+      <p class="muted walk-progress" aria-live="polite"></p>
+    </section>
+
+    <ol class="walk">
+      <li class="walk-ch" id="layout">
+        <div><span class="walk-n" aria-hidden="true">1</span><h2>The layout</h2>
+          <p>Every page has the same four parts: the <strong>header</strong> (search, theme, notifications, New Ticket), the <strong>menu</strong> on the left, the <strong>content</strong> in the middle and the <strong>footer</strong> with Report Issue and the version.</p>
+          <p>Help is always in the corners: <strong>Accessibility</strong> bottom left, <strong>Help</strong> and <strong>Ask AI</strong> bottom right.</p>
+          <div class="row"><button class="btn btn-sm btn-secondary" data-assist="show:navigation">Show me the menu</button><label class="walk-done"><input type="checkbox" data-done="layout"> I've got it</label></div></div>
+        <img src="screenshots/sidebar-nav-light.png" alt="Client portal: menu on the left, header with search at the top, summary cards and lists in the middle." loading="lazy">
+      </li>
+      <li class="walk-ch" id="navigate">
+        <div><span class="walk-n" aria-hidden="true">2</span><h2>Move around</h2>
+          <ul><li>Select a page in the <strong>menu</strong>. The current page is marked.</li><li><strong>Breadcrumbs</strong> above the title take you back up.</li><li>On a phone, open the menu with <strong>☰</strong> at the top left.</li><li>Keyboard: <kbd>Tab</kbd> moves, <kbd>Enter</kbd> opens, the first <kbd>Tab</kbd> shows <strong>Skip to content</strong>.</li></ul>
+          <div class="row"><button class="btn btn-sm btn-secondary" data-assist="show:mobile-menu">Show me the phone menu</button><label class="walk-done"><input type="checkbox" data-done="navigate"> I've got it</label></div></div>
+        <img src="screenshots/mobile-light.png" alt="The same pages on a phone: the menu is folded behind a button at the top." loading="lazy">
+      </li>
+      <li class="walk-ch" id="help">
+        <div><span class="walk-n" aria-hidden="true">3</span><h2>Find anything with Help</h2>
+          <p>Select <strong>Help</strong> (or press <kbd>/</kbd>) and type what you want to do. Pick an article and select <strong>Show me</strong>: the page scrolls and highlights the exact place. <strong>On this page</strong> highlights words on the current page; <strong>Tickets</strong> finds your tickets.</p>
+          <div class="row"><button class="btn btn-sm btn-secondary" data-assist="search:new ticket">Try: search "new ticket"</button><a class="btn btn-sm btn-ghost" href="help.html">How Help works</a><label class="walk-done"><input type="checkbox" data-done="help"> I've got it</label></div></div>
+        <img src="help/media/walk-help.png" alt="Help panel open at the bottom right with a search box, tabs for Help, On this page and Tickets, and popular articles." loading="lazy">
+      </li>
+      <li class="walk-ch" id="chat">
+        <div><span class="walk-n" aria-hidden="true">4</span><h2>Ask AI or look up a ticket</h2>
+          <p>Select <strong>Ask AI</strong> (or <kbd>Alt</kbd> + <kbd>C</kbd>). Ask in plain words, or switch to <strong>Ticket lookup</strong> and type a number. Type <strong>talk to a person</strong> at any time. Never type passwords or codes.</p>
+          <div class="row"><button class="btn btn-sm btn-secondary" data-assist="ask:Status of ticket 48213">Try: "Status of ticket 48213"</button><a class="btn btn-sm btn-ghost" href="chat.html">About chat</a><label class="walk-done"><input type="checkbox" data-done="chat"> I've got it</label></div></div>
+        <img src="help/media/walk-chat.png" alt="Chat panel with the AI Assistant greeting, suggestion buttons and a message box." loading="lazy">
+      </li>
+      <li class="walk-ch" id="a11y">
+        <div><span class="walk-n" aria-hidden="true">5</span><h2>Make it easier to read and use</h2>
+          <p>Select <strong>Accessibility</strong> at the bottom left (or <kbd>Alt</kbd> + <kbd>A</kbd>). Choose a profile (Low vision, Dyslexia, Color blind, Motor, Seizure safe, Focus) or set text size, contrast, font, spacing, reading guide and read aloud yourself. Your settings are saved on this device.</p>
+          <div class="row"><button class="btn btn-sm btn-secondary" data-assist="a11y">Open Accessibility</button><a class="btn btn-sm btn-ghost" href="accessibility.html">Accessibility page</a><label class="walk-done"><input type="checkbox" data-done="a11y"> I've got it</label></div></div>
+        <img src="help/media/walk-a11y.png" alt="Accessibility panel with profiles, text size, line height and font options." loading="lazy">
+      </li>
+      <li class="walk-ch" id="theme">
+        <div><span class="walk-n" aria-hidden="true">6</span><h2>Light, dark and versions</h2>
+          <p>The <strong>sun / moon</strong> button switches light and dark. In the media kit, the dark bar at the very top switches <strong>CTMS</strong>, <strong>Liquid Glass</strong> and <strong>White Label</strong> (client sites only have one).</p>
+          <div class="row"><button class="btn btn-sm btn-secondary" data-assist="show:dark-mode">Show me</button><label class="walk-done"><input type="checkbox" data-done="theme"> I've got it</label></div></div>
+        <img src="help/media/theme-toggle-still.jpg" alt="The dashboard in light mode; the theme button is in the header." loading="lazy">
+      </li>
+      <li class="walk-ch" id="tickets">
+        <div><span class="walk-n" aria-hidden="true">7</span><h2>Tickets</h2>
+          <ul><li><strong>New Ticket</strong> at the top right reports a problem.</li><li><span class="badge badge-info">New</span> <span class="badge badge-info">In progress</span> we're on it. <span class="badge badge-warning">Waiting on you</span> we need your answer. <span class="badge badge-success">Resolved</span> fixed; it closes after 3 days.</li><li>Reply in the portal or by email; it's added to the ticket.</li><li>Urgent? Call 844-286-7644 (24/7).</li></ul>
+          <div class="row"><button class="btn btn-sm btn-secondary" data-assist="show:new-ticket">Show me New Ticket</button><label class="walk-done"><input type="checkbox" data-done="tickets"> I've got it</label></div></div>
+        <img src="screenshots/sidebar-nav-dark.png" alt="Recent tickets table with status badges, in dark mode." loading="lazy">
+      </li>
+      <li class="walk-ch" id="problems">
+        <div><span class="walk-n" aria-hidden="true">8</span><h2>When something goes wrong</h2>
+          <p>Error pages say what happened and what to do. On a server error, copy the <strong>Reference</strong> and select <strong>Report this problem</strong>. <strong>Report Issue</strong> in the footer works on every page and fills in the page and version; choose <strong>Accessibility</strong> if something doesn't work with your tools. The <strong>version</strong> next to it opens the changelog.</p>
+          <div class="row"><a class="btn btn-sm btn-secondary" href="error.html?code=500">See an error page</a><button class="btn btn-sm btn-ghost" data-assist="show:report-issue">Show me Report Issue</button><label class="walk-done"><input type="checkbox" data-done="problems"> I've got it</label></div></div>
+        <img src="screenshots/error-light.png" alt="A 404 page with a large 404, a short explanation, a search box and buttons to go to the dashboard or back." loading="lazy">
+      </li>
+      <li class="walk-ch" id="keys">
+        <div><span class="walk-n" aria-hidden="true">9</span><h2>Keyboard shortcuts</h2>
+          <table class="table keys"><tbody>
+            <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Next / previous control</td></tr>
+            <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td>Select</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Close a panel, menu, tour or stop reading</td></tr>
+            <tr><td><kbd>/</kbd></td><td>Help search</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>C</kbd></td><td>Ask AI</td></tr>
+            <tr><td><kbd>Alt</kbd>+<kbd>A</kbd></td><td>Accessibility</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Command search (where available)</td></tr>
+            <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous / next step in a tour</td></tr>
+          </tbody></table>
+          <div class="row"><label class="walk-done"><input type="checkbox" data-done="keys"> I've got it</label></div></div>
+      </li>
+    </ol>
+
+    <section class="doc-sec" id="for-teams" aria-labelledby="ft-h">
+      <h2 id="ft-h">For app teams: add a walkthrough</h2>
+      <div class="doc-grid">
+        <div class="card"><h3>Ship one with every app</h3><ul><li>A walkthrough page like this one, linked from Help and the user menu.</li><li>A guided tour (<code>tours</code> in the help wiki) for the main screen.</li><li>Help articles for the 10 most common tasks.</li></ul></div>
+        <div class="card"><h3>First-run tour rules</h3><ul><li>Offer it, don't force it: "Take a 1-minute tour?" with Skip.</li><li>10 steps or fewer, one idea each, highlight the real control.</li><li>Can always be restarted from Help. Never blocks work; Esc ends it.</li><li>Respect reduced motion; keyboard (←/→/Esc) and screen readers work.</li></ul></div>
+        <div class="card"><h3>Keep it current</h3><ul><li>Update screenshots and steps in the same merge request that changes the screen.</li><li>Use <code>data-help</code> attributes as tour targets so redesigns don't break them.</li><li>Put the walkthrough's last-reviewed date and app version at the bottom.</li></ul></div>
+      </div>
+      <pre class="code">"tours": [{
+  "id": "portal", "title": "Tour of the client portal", "page": "sidebar-nav.html",
+  "steps": [
+    { "target": "[data-help='menu']",       "title": "Main menu",  "text": "Every section is here." },
+    { "target": "[data-help='new-ticket']", "title": "New ticket", "text": "Report a problem." }
+  ]
+}]
+&lt;button data-assist="tour:portal"&gt;Start the tour&lt;/button&gt;   or link to  page.html?tour=portal</pre>
+    </section>
+
+    <script>
+    (function () {
+      var KEY = 'ctms-walkthrough', done = {};
+      try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+      var boxes = document.querySelectorAll('[data-done]'), out = document.querySelector('.walk-progress');
+      function show() { var n = 0; boxes.forEach(function (b) { b.checked = !!done[b.dataset.done]; b.closest('.walk-ch').classList.toggle('is-done', b.checked); if (b.checked) n++; }); out.textContent = n + ' of ' + boxes.length + ' chapters done'; }
+      boxes.forEach(function (b) { b.onchange = function () { done[b.dataset.done] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} show(); }; });
+      show();
+    })();
+    </script>
+
+  </main>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+</body>
+</html>

@@ -377,3 +377,20 @@ circle-dashed
 heart
 thumbs-up
 thumbs-down
+
+## Text and chat
+type-outline
+italic
+underline
+strikethrough
+highlighter
+baseline
+a-large-small
+quote
+text-quote
+remove-formatting
+pen-line
+face-slightly-smiling
+send-horizontal
+maximize-2
+minimize-2

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guide | White-label Templates</title>
   <link rel="icon" href="brands/_template/mark.svg">
-  <link rel="stylesheet" href="../assets/ctms.css">
+  <link rel="stylesheet" href="../assets/ctms.css?v=1.1.0">
   <link rel="stylesheet" href="assets/whitelabel.css">
-  <script src="../assets/ctms.js"></script>
+  <script src="../assets/ctms.js?v=1.1.0"></script>
   <script src="assets/whitelabel.js"></script>
   <style>
     .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
@@ -35,6 +35,18 @@
   </style>
 </head>
 <body>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="../index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
   <div class="wl-bar" role="region" aria-label="White-label preview controls">
     <span>White-label preview</span>
     <label>Brand <select id="wl-brand" aria-label="Client brand"></select></label>
@@ -234,7 +246,7 @@
       h = h.toUpperCase();
       var on = onColor(h), tl = shade(h, '#FFFFFF', 4.5, -1), td = shade(h, '#171717', 4.6, +1), pd = shade(h, '#171717', 3, +1), ond = onColor(pd);
       document.getElementById('demo-light').innerHTML = '<span class="b" style="background:' + h + ';color:' + on + '">Primary button</span><span class="b" style="border:1px solid #C9C9C9">Secondary</span><a href="#" style="color:' + tl + '">Text link</a><span class="b" style="background:color-mix(in srgb,' + h + ' 11%, white);color:' + tl + '">Selected nav</span>';
-      document.getElementById('demo-dark').innerHTML = '<span class="b" style="background:' + pd + ';color:' + ond + '">Primary button</span><span class="b" style="border:1px solid #515151">Secondary</span><a href="#" style="color:' + td + '">Text link</a><span class="b" style="background:color-mix(in srgb,' + pd + ' 20%, transparent);color:' + td + '">Selected nav</span>';
+      document.getElementById('demo-dark').innerHTML = '<span class="b" style="background:' + pd + ';color:' + ond + '">Primary button</span><span class="b" style="border:1px solid #515151">Secondary</span><a href="#" style="color:' + td + '">Text link</a><span class="b" style="background:color-mix(in srgb,' + pd + ' 20%, transparent);color:#F2F2F2;box-shadow:inset 3px 0 0 ' + td + '">Selected nav</span>';
       var rows = [['Button text on primary', cr(on, h), 4.5], ['Link on white', cr(tl, '#FFFFFF'), 4.5], ['Link on dark', cr(td, '#171717'), 4.5], ['Dark-mode button vs page', cr(pd, '#171717'), 3], ['Text on dark-mode button', cr(ond, pd), 4.5]];
       var notes = [];
       if (tl !== h) notes.push('Brand color is too light for text on white; links use a darker shade.');
@@ -253,10 +265,10 @@
     build(hexIn.value);
   })();
   </script>
-  <div class="look-switch" role="group" aria-label="Design version" data-liquid>
-    <span>Version</span>
-    <button type="button" data-action="look" data-look="standard" aria-pressed="true">Standard</button>
-    <button type="button" data-action="look" data-look="glass" aria-pressed="false">Liquid Glass</button>
-  </div>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
 </body>
 </html>

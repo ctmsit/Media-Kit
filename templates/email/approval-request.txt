@@ -1,0 +1,18 @@
+Approve 6 Microsoft 365 licenses?
+
+Jordan Doe asked for new licenses for Acme Manufacturing.
+
+Product: Microsoft 365 Business Premium
+Quantity: 6
+Monthly cost: $132.00
+Requested by: Jordan Doe
+Reason: New hires starting January 6
+
+Approve: https://portal.ctmsit.com/approvals/confirm?token=EXAMPLE&decision=approve
+Deny: https://portal.ctmsit.com/approvals/confirm?token=EXAMPLE&decision=deny
+
+Each link opens a confirmation page. Nothing changes until you confirm there. The link expires in 7 days.
+
+--
+You get this email because you are the License Officer for Acme Manufacturing.
+CTMS · 847 Pier Dr., Akron, OH 44307 · 844-286-7644

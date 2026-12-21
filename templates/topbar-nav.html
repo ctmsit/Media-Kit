@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Top Bar Navigation | CTMS Templates</title>
   <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
-  <link rel="stylesheet" href="assets/ctms.css">
-  <script src="assets/ctms.js"></script>
+  <link rel="stylesheet" href="assets/ctms.css?v=1.1.0">
+  <script src="assets/ctms.js?v=1.1.0"></script>
   <style>
     .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-8); align-items: start; }
     .service-list { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -24,6 +24,18 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
 
   <!-- TOP BAR: logo left, primary links center-left, actions right. Collapses to a menu button under 860px. -->
   <header class="topbar">
@@ -147,10 +159,10 @@
       </div>
     </div>
   </footer>
-  <div class="look-switch" role="group" aria-label="Design version" data-liquid>
-    <span>Version</span>
-    <button type="button" data-action="look" data-look="standard" aria-pressed="true">Standard</button>
-    <button type="button" data-action="look" data-look="glass" aria-pressed="false">Liquid Glass</button>
-  </div>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
 </body>
 </html>

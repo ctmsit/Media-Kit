@@ -53,7 +53,7 @@ Liquid Glass is a layer on top of Standard, in [`templates/assets/ctms-glass.css
 <html lang="en" data-look="glass">        <!-- Liquid Glass; leave it out for Standard -->
 ```
 
-- The sample pages set it with `?look=glass` or `?look=standard`, a saved choice (`ctms-look`), or the **Version** switch at the bottom of each page.
+- The sample pages set it with `?look=glass` or `?look=standard`, a saved choice (`ctms-look`), or the view toggle at the bottom of each page (**CTMS | Liquid Glass | White Label** and **Light | Dark**). White-label pages always use Standard surfaces.
 - Add `data-liquid` to a small floating control (a nav pill, a status chip) to get real refraction from quickLiquid. `ctms.js` loads it only in the Liquid Glass version and only over http(s).
 - Screenshots of both versions: `tools/screenshots.sh` and `LOOK=glass tools/screenshots.sh` (saved as `<page>-glass-<theme>.png`).
 
@@ -335,6 +335,7 @@ Live example: [`templates/liquid-glass.html`](../templates/liquid-glass.html). I
 - Primary actions stay solid accent. Glass is for secondary controls.
 - Every glass control has a visible focus outline (2 px white, 2 px offset).
 - With "reduce transparency" on, surfaces become solid. quickLiquid follows reduced motion and reduced transparency by default (`respectPreferences: true`).
+- Keep the rim soft and the curve shallow. CTMS defaults: `edgeHighlight: 0.35`, `specularStrength: 0.08`, `chromaticAberration: 0.05`, `bezelWidth: 16`, `thickness: 10`, `refractionStrength: 10`. Stronger values glare at the edge.
 - Use `quality: "medium"` for repeated controls and `"high"` for one focal surface. Call `destroy()` when a view unmounts.
 - The page must look finished with the script blocked: the CSS frost (`.lg`) is the baseline.
 
@@ -462,14 +463,59 @@ Target WCAG 2.2 AA.
 
 ---
 
+## Help widgets: Accessibility, Help and Ask AI
+
+Every CTMS site has the same three buttons in the same place (WCAG 3.2.6 Consistent Help). `ctms.js` loads them from `templates/assets/ctms-assist.js` and `ctms-assist.css`. Turn them off on a page with `<html data-assist="off">`.
+
+| Button | Place | Shortcut | Does |
+|---|---|---|---|
+| Accessibility (blue) | Bottom left | Alt + A | Profiles (low vision, dyslexia, color blind, motor, seizure safe, focus), text size to 200%, line height, text spacing, easy-to-read and dyslexia-friendly fonts, contrast (high, soft, invert), color-blind safe palette, highlight links and headings, big cursor, reading ruler and mask, read aloud with word highlight, bigger buttons, strong focus, stop motion, captions, page structure. Saved per device |
+| Help (round) | Bottom right | / | Searches help articles, words on this page and tickets. Show me highlights the place, on another page if needed (`?help=<id>`). Guided tours (`?tour=<id>`) |
+| Ask AI (red) | Bottom right | Alt + C | AI Assistant and Ticket lookup, Teams-style composer with formatting, hand over to a person |
+
+- Live pages: [Accessibility](../templates/accessibility.html), [Help](../templates/help.html), [Chat](../templates/chat.html), [Walkthrough](../templates/walkthrough.html).
+- The toolbar is extra help. A site is compliant only if its own code meets WCAG 2.2 AA (the CTMS target; ADA Title II requires WCAG 2.1 AA from April 26, 2027 for large governments). Never claim compliance because of a toolbar.
+- Help content lives in a wiki JSON file (`templates/help/help-wiki.json`) or the app's backend in the same shape.
+- Every app ships a walkthrough page and a guided tour for its main screen.
+
+## Error pages and error states
+
+Live sample: [`templates/error.html`](../templates/error.html) (switch with `?code=404|403|500|503|offline|expired`).
+
+| Case | Title | Way forward |
+|---|---|---|
+| 404 | We can't find that page | Search, Go to dashboard, Go back |
+| 403 | You don't have access to this page | Request access, Go to dashboard |
+| 500 | Something went wrong on our side | Try again, Report this problem (reference ID filled in) |
+| 503 | We're doing scheduled maintenance | Back time, Call support 844-286-7644 |
+| Offline | You're offline | Try again; reload when the connection returns |
+| Session expired | Your session has ended | Sign in again, then return to the same page |
+
+- Use a full error page only when the whole page fails. When one part fails, keep the page and show the error in that part with Try again.
+- Plain words: say what happened and what to do. No "Oops", no stack traces, no blame.
+- Keep the header and navigation. One red primary button.
+- Server errors show a reference ID and time that the user can copy.
+- Forms: error summary at the top with links to fields, a message under each field, keep what the user typed.
+- Return the real HTTP status and mark error pages `noindex`.
+
 ## Email templates
 
-- 600 px wide, single column, table layout, inline CSS.
-- White background, CTMS Dark text, one red button (white text, 4 px radius, 44 px tall).
-- Header: horizontal black logo PNG at 160 px wide on white, or the white logo on a `#171717` band.
-- Fonts: Saira headings and Open Sans body, with fallback Segoe UI, Arial. Most mail clients use the fallback.
-- Footer: address (847 Pier Dr., Akron, OH 44307), phone, unsubscribe link.
-- Do not rely on dark-mode CSS in email. Use logos with enough padding to read on both.
+Live gallery: [`templates/email.html`](../templates/email.html). Files: [`templates/email/`](../templates/email/README.md) (HTML, plain text and `.eml` for each template, plus copy-paste partials). Builder: `tools/build_emails.py`.
+
+These rules come from the emails Teams Hub sends today, with their differences settled:
+
+| Topic | Rule |
+|---|---|
+| Layout | 600 px card on `#F4F4F4`, single column, table layout, inline styles, 8 px radius, 1 px `#E1E1E1` border |
+| Header | Black logo (140 px) from the hosted URL, never a `data:` URI. 3 px red rule under the header. The white logo swaps in for dark mode |
+| Type | Saira 24 px headings, Open Sans 15 px body (line height 24 px), 13 px fine print. Fallback Segoe UI, Arial |
+| Colors | Tokens only: red `#A70200`, text `#171717`, body `#333333`, muted `#515151`, borders `#E1E1E1`. (Teams Hub's `#A60200` is replaced by `#A70200`.) |
+| Buttons | Bulletproof (VML for Outlook). 44 px, 4 px radius. One primary (red) per email; second choice outline; dark for staff emails. Stack full width on phones |
+| Interactions | Links only, no forms or scripts. Approve or deny opens a confirmation page; the change happens on POST, so link scanners cannot trigger it. Tokens expire and work once; say when |
+| Parts | Preheader on every email. HTML and plain text (Graph sends HTML only; keep the text for SMTP and tests) |
+| Dark mode | `color-scheme` meta plus `prefers-color-scheme` and `[data-ogsc]` rules: Apple Mail, iOS, Outlook.com, Outlook for Mac |
+| Footer | Why they got it, links (Client portal, Manage notifications, Get help), address and phone: 847 Pier Dr., Akron, OH 44307 · 844-286-7644 |
+| Safety | Escape every inserted value. Never ask for passwords or codes by email |
 
 ---
 
