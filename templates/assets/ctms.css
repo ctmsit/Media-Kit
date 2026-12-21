@@ -4,9 +4,9 @@
  * Plain CSS, no build step. Copy this file and the tokens file into a project to reuse.
  */
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Saira:wght@600;700&display=swap");
-@import url("../../brand-assets/tokens/ctms-tokens.css?v=1.1.0");
-@import url("ctms-motion.css?v=1.1.0");
-@import url("ctms-glass.css?v=1.1.0");
+@import url("../../brand-assets/tokens/ctms-tokens.css?v=1.2.0");
+@import url("ctms-motion.css?v=1.2.0");
+@import url("ctms-glass.css?v=1.2.0");
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
