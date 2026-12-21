@@ -31,6 +31,7 @@ declare -A SIZE=(
   [walkthrough]=1440x1000
   [accessibility]=1440x1000
   [help]=1440x1000
+  [press]=1440x1000
   [chat]=1440x1000
   [email-confirm]=1440x900
   [whitelabel/index]=1440x1000

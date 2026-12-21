@@ -2,6 +2,13 @@
 
 All notable changes to the CTMS Media Kit. Versions follow [SemVer](https://semver.org/): MAJOR for a breaking change (renamed or removed files that apps link to), MINOR for new assets, templates or guidance, PATCH for fixes. The live site footer shows the current version.
 
+## 1.2.0 - 2026-12-21
+
+- New `Press-Kit/` folder and Press page: boilerplate (25 to 200 words), fact sheet, recent LinkedIn highlights, logos, product images and three zip downloads
+- Convention kit: exhibitor sign-up answers, retractable banner, 8 ft backdrop, table throw, table sign and one-pager (SVG, PDF, PNG), event social cards, 10 x 10 ft booth layout and checklists
+- No personal data in the kit: no staff names, photos or personal contacts
+- `tools/build_press_kit.py` rebuilds the generated files
+
 ## 1.1.0 - 2026-12-21
 
 - Help widgets on every page, in the same place: Accessibility toolbar (bottom left, Alt + A), Help search (bottom right, /) and Ask AI chat with ticket lookup (bottom right, Alt + C); full screen on phones
