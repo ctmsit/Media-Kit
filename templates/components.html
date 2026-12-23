@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Components | CTMS Templates</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css?v=1.3.2">
+  <script src="assets/ctms.js?v=1.3.2"></script>
+  <style>
+    .demo { display: grid; gap: var(--sp-4); }
+    .demo-block { padding: var(--sp-6) 0; border-bottom: 1px solid var(--border); }
+    .demo-block > h2 { font-size: var(--fs-2xl); }
+    .swatch-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-3); }
+    .sw { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); font-size: var(--fs-xs); }
+    .sw div { height: 64px; }
+    .sw p { margin: 0; padding: var(--sp-2) var(--sp-3); }
+    .sw code { background: none; padding: 0; color: var(--text-muted); }
+    .type-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--sp-4); align-items: baseline; padding: var(--sp-3) 0; border-bottom: 1px dashed var(--border); }
+    .type-row > span { font-size: var(--fs-xs); color: var(--text-subtle); font-family: var(--font-mono); }
+  </style>
+</head>
+<body>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Templates index">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <span class="badge no-dot">Components</span>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">All samples</a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section class="demo-block">
+      <div class="eyebrow">Foundations</div>
+      <h1>CTMS UI components</h1>
+      <p class="lead">Every component reads from <code>ctms-tokens.css</code>. Switch the theme in the top bar to check both modes.</p>
+    </section>
+
+    <section class="demo-block demo">
+      <h2>Color</h2>
+      <div class="swatch-row">
+        <div class="sw"><div style="background:var(--ctms-red)"></div><p><strong>CTMS Red</strong><br><code>#A70200</code></p></div>
+        <div class="sw"><div style="background:var(--ctms-red-dark)"></div><p><strong>Red Dark</strong><br><code>#930200</code></p></div>
+        <div class="sw"><div style="background:var(--ctms-red-deep)"></div><p><strong>Red Deep</strong><br><code>#7A0100</code></p></div>
+        <div class="sw"><div style="background:var(--ctms-red-bright)"></div><p><strong>Red Bright</strong><br><code>#FF6B5E</code></p></div>
+        <div class="sw"><div style="background:var(--ctms-ink)"></div><p><strong>Ink</strong><br><code>#231F20</code></p></div>
+        <div class="sw"><div style="background:var(--ctms-neutral-900)"></div><p><strong>CTMS Dark</strong><br><code>#171717</code></p></div>
+        <div class="sw"><div style="background:var(--ctms-neutral-600)"></div><p><strong>Gray 600</strong><br><code>#515151</code></p></div>
+        <div class="sw"><div style="background:var(--ctms-neutral-200)"></div><p><strong>Gray 200</strong><br><code>#E1E1E1</code></p></div>
+        <div class="sw"><div style="background:var(--ctms-neutral-50)"></div><p><strong>Gray 50</strong><br><code>#F7F7F7</code></p></div>
+        <div class="sw"><div style="background:var(--success)"></div><p><strong>Success</strong><br><code>var(--success)</code></p></div>
+        <div class="sw"><div style="background:var(--info)"></div><p><strong>Info</strong><br><code>var(--info)</code></p></div>
+        <div class="sw"><div style="background:var(--warning)"></div><p><strong>Warning</strong><br><code>var(--warning)</code></p></div>
+        <div class="sw"><div style="background:var(--danger)"></div><p><strong>Danger</strong><br><code>var(--danger)</code></p></div>
+      </div>
+    </section>
+
+    <section class="demo-block">
+      <h2>Typography</h2>
+      <p class="muted">Saira for headings and stat numbers (700). Open Sans for body (400) and UI labels (600).</p>
+      <div class="type-row"><span>H1 36-48/700</span><h1 style="margin:0">Security first</h1></div>
+      <div class="type-row"><span>H2 32/700</span><h2 style="margin:0">Uptime that matters</h2></div>
+      <div class="type-row"><span>H3 24/700</span><h3 style="margin:0">Real local engineers</h3></div>
+      <div class="type-row"><span>H4 20/700</span><h4 style="margin:0">Managed IT services</h4></div>
+      <div class="type-row"><span>Lead 18/400</span><p class="lead" style="margin:0">Direct and practical, with no jargon for jargon's sake.</p></div>
+      <div class="type-row"><span>Body 16/400</span><p style="margin:0">CTMS partners with businesses that treat security and uptime as non-negotiable. <a href="#">Inline link</a>.</p></div>
+      <div class="type-row"><span>Small 14/400</span><p style="margin:0;font-size:var(--fs-sm)" class="muted">Supporting copy, table cells and helper text.</p></div>
+      <div class="type-row"><span>Eyebrow 12/700</span><div class="eyebrow" style="margin:0">Ohio-based IT partner</div></div>
+    </section>
+
+    <section class="demo-block demo">
+      <h2>Buttons</h2>
+      <div class="row">
+        <a class="btn" href="#">Primary</a>
+        <a class="btn btn-secondary" href="#">Secondary</a>
+        <a class="btn btn-ghost" href="#">Ghost</a>
+        <a class="btn btn-dark" href="#">Dark</a>
+        <a class="btn btn-danger" href="#">Delete</a>
+        <a class="btn is-disabled" href="#" aria-disabled="true">Disabled</a>
+      </div>
+      <div class="row">
+        <a class="btn btn-sm" href="#">Small</a>
+        <a class="btn" href="#">Default</a>
+        <a class="btn btn-lg" href="#">Large <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-secondary" href="#"><svg><use href="#i-plus"/></svg> With icon</a>
+        <button class="icon-btn" aria-label="Filter"><svg><use href="#i-filter"/></svg></button>
+      </div>
+      <p class="hint">One primary button per view. Labels are verbs: "Get a Free Assessment", "Submit Ticket", "Sign in".</p>
+    </section>
+
+    <section class="demo-block">
+      <h2>Forms</h2>
+      <form class="grid grid-2" action="#" onsubmit="return false">
+        <div class="field"><label class="label" for="f1">Full name</label><input class="input" id="f1" placeholder="Jordan Doe"></div>
+        <div class="field"><label class="label" for="f2">Work email</label><input class="input" id="f2" type="email" placeholder="name@company.com"><span class="hint">We never share your email.</span></div>
+        <div class="field"><label class="label" for="f3">Company size</label><select class="select" id="f3"><option>1-25</option><option>26-100</option><option>101-500</option><option>500+</option></select></div>
+        <div class="field is-invalid"><label class="label" for="f4">Phone</label><input class="input" id="f4" value="555-01" aria-invalid="true" aria-describedby="f4h"><span class="hint" id="f4h">Enter a 10-digit phone number.</span></div>
+        <div class="field" style="grid-column:1/-1"><label class="label" for="f5">How can we help?</label><textarea class="textarea" id="f5" placeholder="Tell us about your environment"></textarea></div>
+        <div class="row"><label class="check"><input type="checkbox" checked> Email me updates</label><label class="switch"><input type="checkbox" checked> 24/7 monitoring</label></div>
+        <div class="row" style="justify-content:flex-end"><button class="btn btn-secondary" type="reset">Cancel</button><button class="btn" type="submit">Submit</button></div>
+      </form>
+    </section>
+
+    <section class="demo-block demo">
+      <h2>Alerts and badges</h2>
+      <div class="alert alert-info"><svg><use href="#i-info"/></svg><div><strong>Heads up</strong>Your monthly IT review is scheduled for Jan 8.</div></div>
+      <div class="alert alert-success"><svg><use href="#i-check"/></svg><div><strong>Backup verified</strong>All 12 servers restored successfully in last night's test.</div></div>
+      <div class="alert alert-warning"><svg><use href="#i-alert"/></svg><div><strong>Action needed</strong>6 users have not enrolled in MFA.</div></div>
+      <div class="alert alert-danger"><svg><use href="#i-x"/></svg><div><strong>Threat blocked</strong>Phishing email quarantined for 3 mailboxes.</div></div>
+      <div class="row">
+        <span class="badge">Default</span><span class="badge badge-red">Brand</span><span class="badge badge-success">Healthy</span>
+        <span class="badge badge-info">In progress</span><span class="badge badge-warning">Pending</span><span class="badge badge-danger">Critical</span>
+      </div>
+    </section>
+
+    <section class="demo-block">
+      <h2>Cards and action items</h2>
+      <div class="grid grid-3">
+        <div class="card stat"><span class="stat-label">Uptime (30d)</span><span class="stat-value">99.98%</span><span class="stat-delta up">+0.02%</span></div>
+        <div class="card accent-top">
+          <div class="card-header"><h4>Action items</h4><span class="badge badge-red">2</span></div>
+          <ul class="action-list">
+            <li class="action-item"><input type="checkbox" id="c1" aria-label="Mark complete"><div><label class="title" for="c1"><span class="priority p1"></span>Approve firewall change</label><div class="meta">Due today</div></div><a class="btn btn-sm" href="#">Review</a></li>
+            <li class="action-item"><input type="checkbox" id="c2" checked aria-label="Mark complete"><div><label class="title" for="c2">Sign service agreement</label><div class="meta">Done</div></div><span class="badge badge-success">Done</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="feature-icon"><svg><use href="#i-shield"/></svg></div>
+          <h4>Feature card</h4>
+          <p class="muted">Icon tile, heading, one short sentence and a link that names its destination.</p>
+          <a href="#">How endpoint protection works</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-block demo">
+      <h2>Navigation pieces</h2>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Services</a><span>/</span><span aria-current="page">Cybersecurity</span></nav>
+      <div class="tabs" role="tablist"><a class="tab" role="tab" aria-selected="true" href="#">Overview</a><a class="tab" role="tab" aria-selected="false" href="#">Devices</a><a class="tab" role="tab" aria-selected="false" href="#">Users</a><a class="tab" role="tab" aria-selected="false" href="#">Billing</a></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Device</th><th>User</th><th>Status</th><th>Last seen</th></tr></thead>
+          <tbody>
+            <tr><td>ACME-LT-0142</td><td>J. Doe</td><td><span class="badge badge-success">Protected</span></td><td>2m ago</td></tr>
+            <tr><td>ACME-SRV-01</td><td>System</td><td><span class="badge badge-warning">Patch pending</span></td><td>5m ago</td></tr>
+            <tr><td>ACME-LT-0099</td><td>R. Smith</td><td><span class="badge badge-danger">Offline</span></td><td>3d ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+</body>
+</html>

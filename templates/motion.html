@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion | CTMS Templates</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css?v=1.3.2">
+  <script src="assets/ctms.js?v=1.3.2"></script>
+  <style>
+    .toolbar { position: sticky; top: var(--topbar-h); z-index: 20; display: flex; gap: var(--sp-5); align-items: center; flex-wrap: wrap; padding: var(--sp-3) 0; background: var(--bg); border-bottom: 1px solid var(--border); font-size: var(--fs-sm); }
+    .toc { display: flex; gap: var(--sp-3); flex-wrap: wrap; font-size: var(--fs-sm); margin-top: var(--sp-4); }
+    .toc a { color: var(--text-muted); }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: var(--sp-5); margin-top: var(--sp-4); }
+    .demo { display: grid; gap: var(--sp-4); align-content: start; }
+    .demo-head { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: flex-start; }
+    .demo-head h3 { font-size: var(--fs-lg); margin: 0; }
+    .spec { font: 12px/1.5 var(--font-mono); color: var(--text-subtle); }
+    .stage { padding: var(--sp-5); border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--bg); display: grid; gap: var(--sp-4); }
+    .rule { font-size: var(--fs-sm); color: var(--text-muted); margin: 0; }
+    .rule strong { color: var(--text); }
+    section.group { padding-top: var(--sp-7); }
+    section.group > h2 { margin-bottom: var(--sp-1); }
+    section.group > p { color: var(--text-muted); max-width: 760px; }
+    .tok-row { display: grid; grid-template-columns: 150px 120px 1fr; gap: var(--sp-3); align-items: center; font-size: var(--fs-sm); padding: var(--sp-2) 0; border-bottom: 1px solid var(--border); }
+    .tok-row code { font-size: 12px; }
+    .tok-track { height: 8px; background: var(--surface-2); border-radius: 4px; position: relative; overflow: hidden; }
+    .tok-dot { position: absolute; left: 0; top: 0; width: 24px; height: 8px; border-radius: 4px; background: var(--accent); }
+    .tok-run .tok-dot { transform: translateX(calc(var(--track) - 24px)); transition-property: transform; }
+    .mini-hero { height: 180px; border-radius: var(--radius); display: grid; place-items: center; color: #fff; text-align: center;
+      background-image: radial-gradient(600px 300px at 80% 0%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 60%), linear-gradient(var(--ctms-neutral-900), var(--ctms-neutral-900)); }
+    .mini-hero h4 { color: #fff; margin: 0; }
+    .ai-result { font-size: var(--fs-sm); }
+    .timing td { white-space: normal; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Templates index">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <span class="badge no-dot">Motion</span>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">All samples</a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main" style="padding-bottom:var(--sp-9)">
+    <section style="padding-top:var(--sp-7)">
+      <h1>Motion</h1>
+      <p class="lead" style="max-width:760px">Small, fast movements that confirm an action, show where something came from, or show that work is happening. Every example uses the tokens in <code>ctms-tokens.css</code> and the classes in <code>assets/ctms-motion.css</code>.</p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#tokens">Tokens</a><a href="#buttons">Buttons</a><a href="#tabs">Tabs</a><a href="#inputs">Inputs</a><a href="#choices">Radios and toggles</a><a href="#search">Search</a><a href="#popups">Pop-ups</a><a href="#menus">Menus</a><a href="#ai">AI star</a><a href="#loading">Loading</a><a href="#hover">Hover</a><a href="#images">Images</a><a href="#background">Background</a><a href="liquid-glass.html">Liquid glass</a>
+      </nav>
+    </section>
+
+    <div class="toolbar" role="group" aria-label="Motion preview settings">
+      <label class="switch"><input type="checkbox" id="reduce"> Simulate reduced motion</label>
+      <label class="switch"><input type="checkbox" id="slow"> Slow motion (5x)</label>
+      <span class="muted">Your OS setting: <strong id="os-motion">full motion</strong></span>
+    </div>
+
+    <!-- TOKENS -->
+    <section class="group" id="tokens">
+      <h2>Tokens</h2>
+      <p>Use these values only. Short for small things, longer for large things. Ease-out when something enters, ease-in when it leaves.</p>
+      <div class="card" id="tok-card">
+        <div class="tok-row"><code>--dur-instant</code><span>80 ms</span><div class="tok-track"><span class="tok-dot" style="transition-duration:var(--dur-instant);transition-timing-function:var(--ease-standard)"></span></div></div>
+        <div class="tok-row"><code>--dur-fast</code><span>120 ms</span><div class="tok-track"><span class="tok-dot" style="transition-duration:var(--dur-fast);transition-timing-function:var(--ease-standard)"></span></div></div>
+        <div class="tok-row"><code>--dur-base</code><span>180 ms</span><div class="tok-track"><span class="tok-dot" style="transition-duration:var(--dur-base);transition-timing-function:var(--ease-standard)"></span></div></div>
+        <div class="tok-row"><code>--dur-slow</code><span>260 ms</span><div class="tok-track"><span class="tok-dot" style="transition-duration:var(--dur-slow);transition-timing-function:var(--ease-standard)"></span></div></div>
+        <div class="tok-row"><code>--dur-slower</code><span>400 ms</span><div class="tok-track"><span class="tok-dot" style="transition-duration:var(--dur-slower);transition-timing-function:var(--ease-standard)"></span></div></div>
+        <div class="tok-row"><code>--ease-out</code><span>enter</span><div class="tok-track"><span class="tok-dot" style="transition-duration:var(--dur-slower);transition-timing-function:var(--ease-out)"></span></div></div>
+        <div class="tok-row"><code>--ease-in</code><span>leave</span><div class="tok-track"><span class="tok-dot" style="transition-duration:var(--dur-slower);transition-timing-function:var(--ease-in)"></span></div></div>
+        <div class="row" style="margin-top:var(--sp-4)"><button class="btn btn-secondary btn-sm" id="tok-play"><svg><use href="#i-refresh"/></svg> Play</button></div>
+      </div>
+    </section>
+
+    <!-- BUTTONS -->
+    <section class="group" id="buttons">
+      <h2>Buttons</h2>
+      <p>Buttons respond within 80 ms. Press scales to 98%. Loading keeps the button's width so the layout does not jump.</p>
+      <div class="demo-grid">
+        <div class="card demo">
+          <div class="demo-head"><h3>Press and hover</h3><span class="spec">80 ms scale(0.98) · 120 ms color</span></div>
+          <div class="stage"><div class="row">
+            <button class="btn">Primary</button><button class="btn btn-secondary">Secondary</button><button class="btn btn-ghost">Ghost</button>
+            <button class="icon-btn" aria-label="Notifications"><svg><use href="#i-bell"/></svg></button>
+            <a class="btn btn-secondary" href="#buttons">Next step <svg class="nudge"><use href="#i-arrow"/></svg></a>
+          </div></div>
+          <p class="rule"><strong>Do:</strong> color change on hover, small scale on press, arrow nudges 3 px. <strong>Do not:</strong> bounce, ripple waves, glow, or grow on hover.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Loading and success</h3><span class="spec">spinner 700 ms loop · check draws 260 ms</span></div>
+          <div class="stage"><div class="row">
+            <button class="btn" id="save-btn"><span>Save changes</span></button>
+            <button class="btn btn-secondary" data-action="toast" data-message="Settings saved">Save with toast</button>
+          </div></div>
+          <p class="rule"><strong>Do:</strong> show the spinner inside the button after 300 ms of waiting, then a check for about 1.5 s. <strong>Do not:</strong> disable the whole page or move the button.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABS -->
+    <section class="group" id="tabs">
+      <h2>Tab changes</h2>
+      <p>The indicator slides to the new tab. The new panel fades in and rises 4 px. The old panel leaves at once, without animation.</p>
+      <div class="demo-grid">
+        <div class="card demo">
+          <div class="demo-head"><h3>Sliding indicator</h3><span class="spec">180 ms --ease-standard · panel 180 ms fade-up</span></div>
+          <div class="stage">
+            <div class="tabs" data-tabs role="tablist" aria-label="Device views">
+              <a class="tab" role="tab" aria-selected="true" aria-controls="tp-1" href="#">Overview</a>
+              <a class="tab" role="tab" aria-selected="false" aria-controls="tp-2" href="#">Devices</a>
+              <a class="tab" role="tab" aria-selected="false" aria-controls="tp-3" href="#">Security events</a>
+              <a class="tab" role="tab" aria-selected="false" aria-controls="tp-4" href="#">Billing</a>
+            </div>
+            <div class="tab-panel" id="tp-1" role="tabpanel"><p class="muted" style="margin:0">128 devices, 97% patched, last backup 2 hours ago.</p></div>
+            <div class="tab-panel" id="tp-2" role="tabpanel" hidden><p class="muted" style="margin:0">ACME-LT-0142 · ACME-SRV-01 · ACME-LT-0099 and 125 more.</p></div>
+            <div class="tab-panel" id="tp-3" role="tabpanel" hidden><p class="muted" style="margin:0">1 suspicious sign-in blocked today. 1,284 phishing emails stopped this month.</p></div>
+            <div class="tab-panel" id="tp-4" role="tabpanel" hidden><p class="muted" style="margin:0">Next invoice Jan 1. Autopay on.</p></div>
+          </div>
+          <p class="rule"><strong>Do not</strong> slide whole panels sideways like a carousel, or animate panel height.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Segmented control</h3><span class="spec">same indicator, pill style</span></div>
+          <div class="stage">
+            <div class="tabs" data-tabs role="tablist" aria-label="Range" style="border:1px solid var(--border);border-radius:999px;padding:3px;width:max-content;max-width:100%">
+              <a class="tab" role="tab" aria-selected="true" href="#" style="border:0;border-radius:999px;padding:6px 16px;position:relative;z-index:1">7 days</a>
+              <a class="tab" role="tab" aria-selected="false" href="#" style="border:0;border-radius:999px;padding:6px 16px;position:relative;z-index:1">30 days</a>
+              <a class="tab" role="tab" aria-selected="false" href="#" style="border:0;border-radius:999px;padding:6px 16px;position:relative;z-index:1">12 months</a>
+            </div>
+          </div>
+          <p class="rule">For 2 to 4 short options. The selected background moves; text color changes in 120 ms.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INPUTS -->
+    <section class="group" id="inputs">
+      <h2>Input fields</h2>
+      <p>Focus shows within 120 ms. Errors appear under the field with a short fade and rise. Fields never shake.</p>
+      <div class="demo-grid">
+        <div class="card demo">
+          <div class="demo-head"><h3>Focus and validation</h3><span class="spec">border + ring 120 ms · error 180 ms fade-up</span></div>
+          <form class="stage" id="val-form" novalidate onsubmit="return false">
+            <div class="field" id="email-field">
+              <label class="label" for="m-email">Work email</label>
+              <input class="input" id="m-email" type="email" placeholder="name@company.com" aria-describedby="m-email-err">
+              <div id="m-email-err" aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label class="label" for="m-notes">Ticket details</label>
+              <textarea class="textarea" id="m-notes" maxlength="200" placeholder="What happened?"></textarea>
+              <span class="hint char-count" id="m-count">0 / 200</span>
+            </div>
+            <div class="row"><button class="btn" id="val-btn">Submit ticket</button></div>
+          </form>
+          <p class="rule"><strong>Do:</strong> validate when the user leaves the field or submits. <strong>Do not:</strong> shake fields, flash red, or show errors while the user is still typing.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Select and inline edit</h3><span class="spec">120 ms color · 180 ms fade</span></div>
+          <div class="stage">
+            <div class="field"><label class="label" for="m-sel">Priority</label><select class="select" id="m-sel"><option>Low</option><option>Medium</option><option>High</option></select></div>
+            <div class="field"><label class="label" for="m-pw">Password</label>
+              <div class="input-group"><input class="input" id="m-pw" type="password" value="correct-horse"><button type="button" class="icon-btn" data-action="reveal" aria-controls="m-pw" aria-label="Show password"><svg><use href="#i-eye"/></svg></button></div>
+            </div>
+          </div>
+          <p class="rule">Native controls keep their own platform motion. Only color and focus transitions are added.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RADIOS / CHECKBOX / SWITCH -->
+    <section class="group" id="choices">
+      <h2>Radio buttons, checkboxes and switches</h2>
+      <p>The selection mark appears with a quick scale. Switches slide in 180 ms. Nothing else on the page moves.</p>
+      <div class="demo-grid">
+        <div class="card demo">
+          <div class="demo-head"><h3>Radio group</h3><span class="spec">dot scale 0 → 1 · 180 ms --ease-out</span></div>
+          <fieldset class="stage" style="margin:0">
+            <legend class="label" style="padding:0 4px">Contact preference</legend>
+            <label class="radio"><input type="radio" name="contact" checked> Email</label>
+            <label class="radio"><input type="radio" name="contact"> Phone call</label>
+            <label class="radio"><input type="radio" name="contact"> Text message</label>
+          </fieldset>
+          <p class="rule">Use radios for one choice from 2 to 6 options. Group them in a <code>fieldset</code> with a <code>legend</code>.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Radio cards</h3><span class="spec">border + tint 120 ms</span></div>
+          <fieldset class="stage" style="margin:0">
+            <legend class="label" style="padding:0 4px">Support plan</legend>
+            <label class="radio radio-card"><input type="radio" name="plan" checked><span><strong>Essentials</strong><br><span class="muted">Business hours help desk</span></span></label>
+            <label class="radio radio-card"><input type="radio" name="plan"><span><strong>Complete</strong><br><span class="muted">24/7 help desk and SOC monitoring</span></span></label>
+          </fieldset>
+          <p class="rule">For choices that need a description. The whole card is the target.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Checkbox and switch</h3><span class="spec">checkbox pop 180 ms · switch 180 ms</span></div>
+          <div class="stage">
+            <label class="check"><input type="checkbox" checked> Email me when a ticket is updated</label>
+            <label class="check"><input type="checkbox"> Include closed tickets in reports</label>
+            <label class="switch"><input type="checkbox" checked> Two-factor reminders</label>
+            <label class="switch"><input type="checkbox"> Maintenance alerts by text</label>
+          </div>
+          <p class="rule">Switches apply at once. Checkboxes are for forms that are saved with a button.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="group" id="search">
+      <h2>Search bars</h2>
+      <p>Results appear below the field with a 180 ms fade. A spinner replaces the clear button while results load. Press <kbd>Ctrl</kbd> <kbd>K</kbd> for the command palette.</p>
+      <div class="demo-grid">
+        <div class="card demo">
+          <div class="demo-head"><h3>Live results</h3><span class="spec">results 180 ms fade-up · width 260 ms</span></div>
+          <div class="stage" style="min-height:250px;align-content:start">
+            <div class="search-box search-expand" id="live-search">
+              <svg><use href="#i-search"/></svg>
+              <input class="input" type="search" placeholder="Search tickets" aria-label="Search tickets" aria-controls="live-results" autocomplete="off">
+              <span class="search-end"></span>
+              <ul class="search-results" id="live-results" role="listbox" hidden></ul>
+            </div>
+          </div>
+          <p class="rule"><strong>Do:</strong> wait 150 to 250 ms after typing stops, show at most 8 results, highlight the match. <strong>Do not:</strong> animate each result in one by one.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Command palette</h3><span class="spec">dialog scale 0.96 → 1 · 180 ms</span></div>
+          <div class="stage">
+            <button class="btn btn-secondary" data-action="dialog-open" data-target="palette" style="justify-content:space-between;min-width:260px"><span class="row" style="gap:8px"><svg><use href="#i-search"/></svg> Search or jump to</span><span><kbd>Ctrl</kbd> <kbd>K</kbd></span></button>
+          </div>
+          <p class="rule">For apps with many pages. Opens centered and high on the screen; closes on Escape or a click outside.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPUPS -->
+    <section class="group" id="popups">
+      <h2>Pop-ups</h2>
+      <p>Dialogs scale from 96% and fade in 180 ms; they leave faster (120 ms). The backdrop fades. Pop-ups open only when the user asks.</p>
+      <div class="demo-grid">
+        <div class="card demo">
+          <div class="demo-head"><h3>Dialog</h3><span class="spec">in 180 ms --ease-out · out 120 ms --ease-in</span></div>
+          <div class="stage"><div class="row">
+            <button class="btn btn-danger" data-action="dialog-open" data-target="confirm-dialog">Remove device</button>
+            <button class="btn btn-secondary" data-action="dialog-open" data-target="form-dialog">Invite user</button>
+          </div></div>
+          <p class="rule">Use for decisions that block the task. Never open on page load or on scroll.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Popover, tooltip, toast</h3><span class="spec">popover 180 ms · tooltip 300 ms delay · toast 260 ms</span></div>
+          <div class="stage" style="min-height:200px;align-content:start"><div class="row">
+            <span class="popover-wrap">
+              <button class="btn btn-secondary" data-action="popover" aria-controls="acct-pop" aria-expanded="false">Account <svg class="chevron-turn"><use href="#i-chevron-down"/></svg></button>
+              <div class="popover" id="acct-pop" hidden>
+                <strong>Jordan Doe</strong><p class="muted" style="margin:0 0 var(--sp-3)">jordan@acme.example</p>
+                <a href="#">Profile settings</a><br><a href="#">Sign out</a>
+              </div>
+            </span>
+            <button class="icon-btn tooltip" data-tip="Export as CSV" aria-label="Export as CSV"><svg><use href="#i-download"/></svg></button>
+            <button class="btn btn-secondary" data-action="toast" data-message="Ticket #48213 updated">Show toast</button>
+          </div></div>
+          <p class="rule">Tooltips wait 300 ms so they do not flicker. Toasts stay 4 s and can be dismissed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENUS -->
+    <section class="group" id="menus">
+      <h2>Menus and disclosure</h2>
+      <div class="demo-grid">
+        <div class="card demo">
+          <div class="demo-head"><h3>Dropdown menu</h3><span class="spec">in 180 ms, 4 px drop · out 120 ms</span></div>
+          <div class="stage" style="min-height:220px;align-content:start">
+            <ul class="nav-links"><li class="has-dropdown"><a href="#" aria-haspopup="true">Services <svg width="14" height="14" style="display:inline;vertical-align:-2px"><use href="#i-chevron-down"/></svg></a>
+              <div class="dropdown"><a href="#"><strong>Managed IT</strong><small>Monitoring and support</small></a><a href="#"><strong>Cybersecurity</strong><small>SOC, MFA, endpoint</small></a><a href="#"><strong>Microsoft 365</strong><small>Licensing and migration</small></a></div>
+            </li></ul>
+          </div>
+          <p class="rule">Hover or focus opens it. The top bar menus on the marketing page use the same motion.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Accordion</h3><span class="spec">height 260 ms · chevron turns 180 ms</span></div>
+          <div class="stage">
+            <div>
+              <button class="btn btn-ghost" id="acc-btn" aria-expanded="false" aria-controls="acc-1" style="padding:0;justify-content:space-between;width:100%;color:var(--text)">What does onboarding include? <svg class="chevron-turn"><use href="#i-chevron-down"/></svg></button>
+              <div class="collapse" id="acc-1"><div><p class="muted" style="margin:var(--sp-3) 0 0">A network assessment, device inventory, MFA rollout and a kickoff call with your engineer. Most clients are fully onboarded in 30 days.</p></div></div>
+            </div>
+          </div>
+          <p class="rule">Use for FAQs and settings groups. Content below moves smoothly instead of jumping.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI STAR -->
+    <section class="group" id="ai">
+      <h2>AI star</h2>
+      <p>The sparkle icon marks an action or result produced by AI. It moves only while the AI is working, then stops. It is a status, not decoration.</p>
+      <div class="demo-grid">
+        <div class="card demo">
+          <div class="demo-head"><h3>Generate a summary</h3><span class="spec">star 1.6 s loop while working · result 180 ms fade-up</span></div>
+          <div class="stage">
+            <div class="row"><button class="btn btn-secondary" id="ai-btn">
+              <svg class="ai-star" id="ai-star-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="star" d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path class="spark" d="M20 2v4M22 4h-4"/><circle class="spark spark-2" cx="4" cy="20" r="2"/></svg>
+              Summarize ticket</button></div>
+            <div id="ai-out" aria-live="polite"></div>
+          </div>
+          <p class="rule"><strong>Do:</strong> label it in words ("Summarizing…"), stop the motion when done, mark AI output with a static star and let the user edit it. <strong>Do not:</strong> loop the star at rest, use rainbow or gradient text, or add sparkles to non-AI features.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>States</h3><span class="spec">idle · working · done</span></div>
+          <div class="stage">
+            <div class="ai-status"><svg class="ai-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="star" d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path class="spark" d="M20 2v4M22 4h-4"/><circle class="spark spark-2" cx="4" cy="20" r="2"/></svg> Idle: static, brand text color</div>
+            <div class="ai-status"><svg class="ai-star is-thinking" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="star" d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0-1.594-1.594z"/><path class="spark" d="M20 2v4M22 4h-4"/><circle class="spark spark-2" cx="4" cy="20" r="2"/></svg> Working: star breathes and turns 12°, sparks twinkle <span class="loader-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
+            <div class="ai-status"><svg class="ai-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="star" d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path class="spark" d="M20 2v4M22 4h-4"/><circle class="spark spark-2" cx="4" cy="20" r="2"/></svg> Done: static again, result marked "AI summary"</div>
+          </div>
+          <p class="rule">With reduced motion, the working star only fades in and out.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOADING -->
+    <section class="group" id="loading">
+      <h2>Throbbers and loading</h2>
+      <p>Pick the indicator by how long the wait is. Show nothing for waits under 300 ms, so fast actions do not flicker.</p>
+      <div class="table-wrap timing" style="margin-top:var(--sp-4)">
+        <table class="table">
+          <thead><tr><th>Wait</th><th>Show</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Under 300 ms</td><td>Nothing</td><td>Toggling a setting</td></tr>
+            <tr><td>300 ms to 1 s</td><td>Spinner in the button or field</td><td>Saving a form, searching</td></tr>
+            <tr><td>1 to 4 s</td><td>Skeleton in the shape of the content</td><td>Loading a dashboard card or ticket list</td></tr>
+            <tr><td>4 to 10 s</td><td>Progress bar with words ("Exporting 3 of 12 reports")</td><td>Export, upload, AI summary</td></tr>
+            <tr><td>Over 10 s</td><td>Progress, an estimate, and a Cancel button; let the user leave and notify when done</td><td>Backup restore, large report</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="demo-grid">
+        <div class="card demo">
+          <div class="demo-head"><h3>Spinners and dots</h3><span class="spec">spinner 700 ms linear · dots 1.2 s</span></div>
+          <div class="stage"><div class="row" style="gap:var(--sp-5)">
+            <span class="spinner spinner-sm" role="status" aria-label="Loading"></span>
+            <span class="spinner" role="status" aria-label="Loading"></span>
+            <span class="spinner spinner-lg" role="status" aria-label="Loading"></span>
+            <span class="loader-dots" role="status" aria-label="Loading"><span></span><span></span><span></span></span>
+            <span class="muted" style="font-size:var(--fs-sm)"><span class="spinner spinner-sm" aria-hidden="true"></span> Checking devices</span>
+          </div></div>
+          <p class="rule">One spinner per area. Give it <code>role="status"</code> and a label. Use the accent color for the moving part only.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Progress bars</h3><span class="spec">determinate 400 ms per step · indeterminate 1.4 s</span></div>
+          <div class="stage">
+            <div><div class="row" style="justify-content:space-between;font-size:var(--fs-sm)"><span id="prog-label">Exporting reports</span><span id="prog-val">0%</span></div>
+              <div class="progress" role="progressbar" aria-labelledby="prog-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><span></span></div></div>
+            <div><span style="font-size:var(--fs-sm)">Connecting to Microsoft 365</span><div class="progress is-indeterminate" role="progressbar" aria-label="Connecting"><span></span></div></div>
+            <div class="row"><button class="btn btn-secondary btn-sm" id="prog-run">Run export</button></div>
+          </div>
+          <p class="rule">Use a determinate bar whenever progress is known. It never moves backward.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Skeleton</h3><span class="spec">shimmer 1.6 s · content 180 ms fade-up</span></div>
+          <div class="stage" id="skel-stage"></div>
+          <div class="row"><button class="btn btn-secondary btn-sm" id="skel-run"><svg><use href="#i-refresh"/></svg> Reload</button></div>
+          <p class="rule">Match the real layout so nothing jumps when content arrives. Shimmer stops with reduced motion.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOVER -->
+    <section class="group" id="hover">
+      <h2>Hover</h2>
+      <p>Hover shows that something is interactive. It changes color or lifts 2 px, never more. Touch screens have no hover, so nothing important may depend on it.</p>
+      <div class="demo-grid">
+        <div class="card demo">
+          <div class="demo-head"><h3>Cards and links</h3><span class="spec">lift 2 px 120 ms · underline 180 ms</span></div>
+          <div class="stage">
+            <a class="card hover-lift" href="#hover" style="text-decoration:none;color:var(--text)"><strong>Monthly security report</strong><br><span class="muted" style="font-size:var(--fs-sm)">Clickable card: lifts, border darkens, soft shadow</span></a>
+            <p style="margin:0">Inline link: <a class="link-grow" href="#hover">view the full maintenance schedule</a></p>
+          </div>
+          <p class="rule">Only clickable cards lift. Static cards do not react to hover.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Rows and navigation</h3><span class="spec">background 120 ms</span></div>
+          <div class="stage">
+            <ul class="side-nav" style="max-width:240px"><li><a href="#hover" aria-current="page"><svg><use href="#i-grid"/></svg>Dashboard</a></li><li><a href="#hover"><svg><use href="#i-ticket"/></svg>Tickets</a></li><li><a href="#hover"><svg><use href="#i-server"/></svg>Devices</a></li></ul>
+          </div>
+          <p class="rule">Background tint only. Do not move or scale list items on hover.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMAGES -->
+    <section class="group" id="images">
+      <h2>Images</h2>
+      <div class="demo-grid">
+        <div class="card demo">
+          <div class="demo-head"><h3>Zoom inside the frame</h3><span class="spec">scale 1.03 · 400 ms</span></div>
+          <a class="img-frame" href="#images" style="display:block;aspect-ratio:16/7"><img src="../img/banenr.png" alt="CTMS banner"></a>
+          <p class="rule">For clickable image cards only. The frame stays still; the image scales 3% inside it.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Fade in on load</h3><span class="spec">opacity 260 ms --ease-out</span></div>
+          <div class="img-frame" style="aspect-ratio:16/7"><img class="img-fade" id="fade-img" src="../img/banenr.png" alt="CTMS banner" width="1200" height="525"></div>
+          <div class="row"><button class="btn btn-secondary btn-sm" id="fade-run"><svg><use href="#i-refresh"/></svg> Reload image</button></div>
+          <p class="rule">Reserve the space with width and height so the page does not shift. No blur-up or slide-in.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKGROUND -->
+    <section class="group" id="background">
+      <h2>Background</h2>
+      <div class="demo-grid">
+        <div class="card demo">
+          <div class="demo-head"><h3>Slow glow drift</h3><span class="spec">24 s alternate · one per page · hero only</span></div>
+          <div class="mini-hero bg-drift"><div><h4>Security and uptime, handled locally</h4><p style="margin:0;color:var(--ctms-neutral-300);font-size:var(--fs-sm)">The accent glow moves slowly enough to feel still</p></div></div>
+          <p class="rule">Optional. One background animation per page, behind the hero only, under 25% movement, at least 20 s per cycle. Off with reduced motion. Never animate backgrounds behind body text.</p>
+        </div>
+        <div class="card demo">
+          <div class="demo-head"><h3>Theme change and page change</h3><span class="spec">icon turns 260 ms · page cross-fade 180 ms</span></div>
+          <div class="stage"><div class="row">
+            <button class="btn btn-secondary theme-toggle" data-action="theme"><svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg> Switch theme</button>
+            <a class="btn btn-ghost" href="components.html">Go to components <svg class="nudge"><use href="#i-arrow"/></svg></a>
+          </div></div>
+          <p class="rule">Page changes cross-fade in browsers that support view transitions. Other browsers change at once.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dialogs -->
+  <dialog class="dialog" id="confirm-dialog" aria-labelledby="cd-title">
+    <div class="dialog-body"><h3 id="cd-title">Remove ACME-LT-0099?</h3><p class="muted" style="margin:0">The device stops reporting and loses endpoint protection. You can add it again later.</p></div>
+    <div class="dialog-actions"><button class="btn btn-secondary" data-action="dialog-close">Cancel</button><button class="btn btn-danger" data-action="dialog-close" onclick="CTMS.toast('Device removed')">Remove device</button></div>
+  </dialog>
+  <dialog class="dialog" id="form-dialog" aria-labelledby="fd-title">
+    <form method="dialog" onsubmit="event.preventDefault();CTMS.closeDialog(this.closest('dialog'));CTMS.toast('Invitation sent')">
+      <div class="dialog-body stack"><h3 id="fd-title">Invite a user</h3>
+        <div class="field"><label class="label" for="fd-email">Work email</label><input class="input" id="fd-email" type="email" placeholder="name@company.com"></div>
+        <fieldset style="border:0;padding:0;margin:0" class="stack"><legend class="label">Role</legend>
+          <label class="radio"><input type="radio" name="role" checked> Member</label><label class="radio"><input type="radio" name="role"> Admin</label></fieldset>
+      </div>
+      <div class="dialog-actions"><button type="button" class="btn btn-secondary" data-action="dialog-close">Cancel</button><button class="btn" type="submit">Send invitation</button></div>
+    </form>
+  </dialog>
+  <dialog class="palette" id="palette" aria-label="Command palette">
+    <div class="search-box">
+      <svg><use href="#i-search"/></svg>
+      <input class="input" type="search" placeholder="Search pages, tickets, devices" aria-label="Search" autocomplete="off" id="pal-input">
+    </div>
+    <ul class="search-results" id="pal-results" role="listbox"></ul>
+  </dialog>
+
+  <script>
+  (function () {
+    var root = document.documentElement;
+    var mq = matchMedia('(prefers-reduced-motion: reduce)');
+    function osLabel() { document.getElementById('os-motion').textContent = mq.matches ? 'reduce motion' : 'full motion'; }
+    osLabel(); mq.addEventListener('change', osLabel);
+    document.getElementById('reduce').addEventListener('change', function () { root.classList.toggle('reduce-motion', this.checked); });
+    document.getElementById('slow').addEventListener('change', function () { root.style.setProperty('--motion-scale', this.checked ? 5 : 1); });
+    function ms(name) { var p = document.createElement('div'); p.style.transitionDuration = 'var(' + name + ')'; document.body.appendChild(p); var v = parseFloat(getComputedStyle(p).transitionDuration) * 1000; p.remove(); return v; }
+    function sleep(t) { return new Promise(function (r) { setTimeout(r, t); }); }
+    var slow = function () { return parseFloat(getComputedStyle(root).getPropertyValue('--motion-scale')) || 1; };
+
+    /* Tokens */
+    document.getElementById('tok-play').onclick = function () {
+      var card = document.getElementById('tok-card');
+      card.classList.remove('tok-run');
+      card.querySelectorAll('.tok-track').forEach(function (t) { t.style.setProperty('--track', t.offsetWidth + 'px'); });
+      void card.offsetWidth; card.classList.add('tok-run');
+    };
+
+    /* Save button */
+    var save = document.getElementById('save-btn');
+    save.onclick = async function () {
+      save.classList.add('is-loading'); save.setAttribute('aria-busy', 'true');
+      await sleep(1400 * slow());
+      save.classList.remove('is-loading'); save.removeAttribute('aria-busy'); save.classList.add('is-done');
+      save.innerHTML = '<svg class="done-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Saved</span>';
+      await sleep(1500 * slow());
+      save.classList.remove('is-done'); save.innerHTML = '<span>Save changes</span>';
+    };
+
+    /* Validation */
+    var email = document.getElementById('m-email'), err = document.getElementById('m-email-err'), field = document.getElementById('email-field');
+    function validate() {
+      var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value);
+      field.classList.toggle('is-invalid', !ok); email.setAttribute('aria-invalid', String(!ok));
+      err.innerHTML = ok ? '' : '<span class="field-error"><svg><use href="#i-alert"/></svg>Enter an email like name@company.com</span>';
+      return ok;
+    }
+    email.addEventListener('blur', function () { if (email.value) validate(); });
+    email.addEventListener('input', function () { if (field.classList.contains('is-invalid') && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) validate(); });
+    document.getElementById('val-btn').onclick = function () { if (validate()) CTMS.toast('Ticket submitted'); else email.focus(); };
+    var notes = document.getElementById('m-notes'), count = document.getElementById('m-count');
+    notes.addEventListener('input', function () { count.textContent = notes.value.length + ' / 200'; count.style.color = notes.value.length > 180 ? 'var(--warning-text)' : ''; });
+
+    /* Search */
+    var DATA = [['ticket', '#48213 Outlook not syncing on shared mailbox'], ['ticket', '#48207 New hire onboarding: 2 users'], ['ticket', '#48199 Suspicious login alert, finance'], ['ticket', '#48170 Printer offline, 2nd floor'], ['server', 'ACME-SRV-01 file server'], ['server', 'ACME-LT-0142 laptop, J. Doe'], ['users', 'Jordan Doe, Acme Manufacturing'], ['file', 'Monthly security report, November'], ['shield', 'MFA enrollment status'], ['settings', 'Notification settings'], ['grid', 'Dashboard'], ['chart', 'Reports']];
+    function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+    function results(q) {
+      var lq = q.toLowerCase();
+      return DATA.filter(function (d) { return d[1].toLowerCase().indexOf(lq) !== -1; }).slice(0, 8).map(function (d) {
+        var i = d[1].toLowerCase().indexOf(lq), t = esc(d[1].slice(0, i)) + '<mark>' + esc(d[1].slice(i, i + q.length)) + '</mark>' + esc(d[1].slice(i + q.length));
+        return '<li><a href="#search" role="option"><svg><use href="#i-' + d[0] + '"/></svg><span>' + t + '</span></a></li>';
+      }).join('');
+    }
+    var box = document.getElementById('live-search'), input = box.querySelector('input'), end = box.querySelector('.search-end'), list = document.getElementById('live-results'), timer;
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      var q = input.value.trim();
+      if (!q) { list.hidden = true; end.innerHTML = ''; return; }
+      end.innerHTML = '<span class="spinner spinner-sm" role="status" aria-label="Searching"></span>';
+      timer = setTimeout(function () {
+        var html = results(q);
+        list.innerHTML = html || '<li class="empty">No tickets, devices or pages match "' + esc(q) + '".</li>';
+        list.hidden = false;
+        end.innerHTML = '<button type="button" class="icon-btn" aria-label="Clear search"><svg><use href="#i-close"/></svg></button>';
+        end.querySelector('button').onclick = function () { input.value = ''; list.hidden = true; end.innerHTML = ''; input.focus(); };
+      }, 350 * slow());
+    });
+    document.addEventListener('click', function (e) { if (!box.contains(e.target)) list.hidden = true; });
+    var pin = document.getElementById('pal-input'), pres = document.getElementById('pal-results');
+    function pal() { var q = pin.value.trim(); pres.innerHTML = q ? (results(q) || '<li class="empty">No matches.</li>') : DATA.slice(9).concat(DATA.slice(0, 3)).map(function (d) { return '<li><a href="#search" role="option"><svg><use href="#i-' + d[0] + '"/></svg><span>' + esc(d[1]) + '</span></a></li>'; }).join(''); }
+    pin.addEventListener('input', pal); pal();
+
+    /* Accordion */
+    var acc = document.getElementById('acc-btn');
+    acc.onclick = function () { var open = acc.getAttribute('aria-expanded') !== 'true'; acc.setAttribute('aria-expanded', String(open)); document.getElementById('acc-1').classList.toggle('is-open', open); };
+
+    /* AI */
+    var aiBtn = document.getElementById('ai-btn'), star = document.getElementById('ai-star-btn'), out = document.getElementById('ai-out');
+    aiBtn.onclick = async function () {
+      aiBtn.disabled = true; star.classList.add('is-thinking');
+      out.innerHTML = '<div class="ai-status" role="status">Summarizing ticket #48213 <span class="loader-dots" aria-hidden="true"><span></span><span></span><span></span></span></div><div class="skeleton skeleton-line" style="width:92%"></div><div class="skeleton skeleton-line" style="width:78%"></div><div class="skeleton skeleton-line" style="width:60%"></div>';
+      await sleep(2200 * slow());
+      star.classList.remove('is-thinking'); aiBtn.disabled = false;
+      out.innerHTML = '<div class="content-in ai-result"><span class="badge badge-red no-dot" style="margin-bottom:var(--sp-2)">AI summary</span><p style="margin:0">Shared mailbox stopped syncing after a license change on Dec 16. The engineer re-added permissions and is waiting for Outlook to rebuild its cache. <a href="#ai">Edit summary</a></p></div>';
+    };
+
+    /* Progress */
+    document.getElementById('prog-run').onclick = async function () {
+      var p = document.getElementById('prog'), bar = p.querySelector('span'), val = document.getElementById('prog-val'), lab = document.getElementById('prog-label');
+      for (var i = 0; i <= 12; i++) {
+        var pct = Math.round(i / 12 * 100);
+        bar.style.setProperty('--value', pct + '%'); p.setAttribute('aria-valuenow', pct); val.textContent = pct + '%';
+        lab.textContent = i < 12 ? 'Exporting ' + i + ' of 12 reports' : 'Export complete';
+        await sleep(350 * slow());
+      }
+    };
+
+    /* Skeleton */
+    async function skel() {
+      var st = document.getElementById('skel-stage');
+      st.innerHTML = '<div class="row" style="flex-wrap:nowrap"><span class="skeleton" style="width:40px;height:40px;border-radius:50%"></span><div style="flex:1"><div class="skeleton skeleton-line" style="width:50%"></div><div class="skeleton skeleton-line" style="width:30%"></div></div></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line" style="width:85%"></div>';
+      await sleep(1800 * slow());
+      st.innerHTML = '<div class="content-in stack"><div class="row" style="flex-wrap:nowrap"><span class="avatar red">MA</span><div><strong>M. Alvarez</strong><div class="muted" style="font-size:var(--fs-xs)">Engineer · replied 12m ago</div></div></div><p style="margin:0;font-size:var(--fs-sm)">Permissions re-added. Outlook should finish syncing within the hour. I will check back at 3 PM.</p></div>';
+    }
+    document.getElementById('skel-run').onclick = skel; skel();
+
+    /* Image fade */
+    document.getElementById('fade-run').onclick = function () {
+      var img = document.getElementById('fade-img');
+      img.classList.remove('is-loaded');
+      setTimeout(function () { img.onload = function () { img.classList.add('is-loaded'); }; img.src = '../img/banenr.png?t=' + Date.now(); }, 300 * slow());
+    };
+  })();
+  </script>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+</body>
+</html>

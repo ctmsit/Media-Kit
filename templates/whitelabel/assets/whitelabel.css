@@ -1,0 +1,52 @@
+/*
+ * White-label layer.
+ * Load order: ../assets/ctms.css, then this file, then brands/<client>/brand.css.
+ * Maps the client's --brand-* values onto the semantic tokens every component uses.
+ * Neutrals, status colors, spacing and layout stay CTMS. Only the brand role changes.
+ */
+
+/* Light theme (default) */
+:root, [data-theme="light"] {
+  --accent:         var(--brand-primary);
+  --accent-hover:   color-mix(in oklab, var(--brand-primary), black 14%);
+  --accent-press:   color-mix(in oklab, var(--brand-primary), black 26%);
+  --accent-text:    var(--brand-text-light);
+  --accent-surface: color-mix(in srgb, var(--brand-primary) 11%, white);
+  --accent-bright:  var(--brand-text-dark);
+  --on-accent:      var(--brand-on-primary);
+  --focus-ring:     0 0 0 3px color-mix(in srgb, var(--brand-primary) 40%, transparent);
+  --font-sans:      var(--brand-font-body);
+  --font-heading:   var(--brand-font-heading);
+  --radius-sm:      var(--brand-radius);
+}
+
+/* Dark theme, and areas that are always dark (dark hero, dark bars, sign-in brand panel) */
+[data-theme="dark"],
+.hero.is-dark, .topbar.is-dark, .sidebar.is-dark, .site-footer, .auth-brand {
+  --accent:         var(--brand-primary-dark);
+  --accent-hover:   color-mix(in oklab, var(--brand-primary-dark), white 12%);
+  --accent-press:   color-mix(in oklab, var(--brand-primary-dark), black 16%);
+  --accent-text:    var(--brand-text-dark);
+  --accent-surface: color-mix(in srgb, var(--brand-primary-dark) 20%, transparent);
+  --on-accent:      var(--brand-on-primary-dark);
+  --focus-ring:     0 0 0 3px color-mix(in srgb, var(--brand-text-dark) 45%, transparent);
+}
+
+/* Pill radius should not round inputs and cards into pills */
+.input, .select, .textarea, .alert, code { border-radius: min(var(--brand-radius), 8px); }
+.input-group .icon-btn { border-radius: min(var(--brand-radius), 8px); }
+
+/* Client logos: wordmark SVGs are wider than tall */
+.logo img { height: 34px; }
+
+/* Preview bar shown only on the sample pages */
+.wl-bar { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-2) var(--sp-4); background: var(--ctms-neutral-900); color: var(--ctms-neutral-300); font: 600 var(--fs-xs)/1.4 'Open Sans', system-ui, sans-serif; }
+.wl-bar a { color: #fff; }
+.wl-bar select { font: inherit; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--ctms-neutral-600); background: var(--ctms-neutral-800); color: #fff; }
+.wl-bar .spacer { flex: 1; }
+.wl-bar .wl-pages { display: flex; gap: var(--sp-3); }
+.wl-bar .wl-pages a[aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; }
+.powered-by { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--text-subtle); text-decoration: none; }
+.powered-by img { height: 14px; width: auto; }
+.powered-by .pb-light { display: var(--logo-light-display, block); }
+.powered-by .pb-dark { display: var(--logo-dark-display, none); }

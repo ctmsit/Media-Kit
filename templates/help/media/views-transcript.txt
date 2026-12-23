@@ -1,0 +1,4 @@
+Video: Switch between the three versions (8 seconds, no sound).
+1. CTMS version: the standard look with solid surfaces.
+2. Liquid Glass version, shown in dark mode: frosted, see-through surfaces.
+3. White Label version: the same page in the client's own brand.

@@ -1,0 +1,29 @@
+/*
+ * Client brand: Lakeshore Health
+ * Copy brands/_template/ to brands/<client-id>/ and change the values below.
+ * Every value with a ratio comment must meet that contrast ratio (WCAG 2.2).
+ * Check them in the palette builder: templates/whitelabel/index.html#builder
+ */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap");
+
+:root {
+  /* Main brand color: primary buttons, active navigation marker, focus ring, CTA band */
+  --brand-primary:          #1F5FBF;
+  /* Text and icons on --brand-primary. 4.5:1 against it (6.1:1) */
+  --brand-on-primary:       #FFFFFF;
+  /* Brand-colored text and links on light backgrounds. 4.5:1 on #FFFFFF (6.1:1) */
+  --brand-text-light:       #1F5FBF;
+  /* Brand-colored text and links on dark backgrounds. 4.5:1 on #171717 (7.3:1) */
+  --brand-text-dark:        #7AA7EE;
+  /* Primary button fill in dark mode and dark areas. 3:1 on #171717 (3.6:1) */
+  --brand-primary-dark:     #2F6DCC;
+  /* Text on --brand-primary-dark. 4.5:1 against it (5.0:1) */
+  --brand-on-primary-dark:  #FFFFFF;
+
+  /* Type. Use the client's web fonts if they have them; otherwise keep Open Sans */
+  --brand-font-heading:     'Manrope', 'Segoe UI', sans-serif;
+  --brand-font-body:        'Manrope', 'Segoe UI', system-ui, Arial, sans-serif;
+
+  /* Corner radius of buttons and inputs: 0 to 8px, or 999px for pill buttons */
+  --brand-radius:           8px;
+}

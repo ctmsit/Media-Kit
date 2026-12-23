@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Light and Dark Mode | CTMS Templates</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css?v=1.3.2">
+  <script src="assets/ctms.js?v=1.3.2"></script>
+  <style>
+    .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .panel { background: var(--bg); color: var(--text); padding: var(--sp-5); display: grid; gap: var(--sp-4); align-content: start; }
+    .panel-label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-subtle); }
+    .mini-bar { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-3) var(--sp-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    .mini-bar .nav-links a[aria-current="page"]::after { bottom: -9px; }
+    .map td:first-child { font-family: var(--font-mono); }
+    .chip { display: inline-flex; align-items: center; gap: 8px; }
+    .chip i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgb(128 128 128 / 0.35); display: inline-block; }
+    @media (max-width: 480px) { .compare { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Templates index">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <span class="badge no-dot">Light / Dark</span>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">All samples</a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block:var(--sp-6)">
+    <div class="eyebrow">Theming</div>
+    <h1>Light and dark mode</h1>
+    <p class="lead" style="max-width:760px">Same markup, two themes. Set <code>data-theme="light"</code> or <code>data-theme="dark"</code> on <code>&lt;html&gt;</code> or on any container. With no attribute, the page follows the OS setting.</p>
+
+    <div class="compare" style="margin-top:var(--sp-5)">
+      <!-- Both panels contain identical markup; only data-theme differs. -->
+      <section class="panel" data-theme="light" aria-label="Light theme example">
+        <span class="panel-label">Light</span>
+        <div class="mini-bar">
+          <span class="logo"><img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS" style="height:24px"><img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS" style="height:24px"></span>
+          <ul class="nav-links"><li><a href="#" aria-current="page">Dashboard</a></li><li><a href="#">Tickets</a></li></ul>
+          <a class="btn btn-sm" href="#" style="margin-left:auto">New Ticket</a>
+        </div>
+        <div class="card">
+          <div class="card-header"><h4>Security posture</h4><span class="badge badge-success">Healthy</span></div>
+          <p class="muted" style="font-size:var(--fs-sm)">128 devices protected. Last scan 2 hours ago. <a href="#">View report</a></p>
+          <div class="field"><label class="label" for="l-in">Search devices</label><input class="input" id="l-in" placeholder="Device name or user"></div>
+          <div class="row" style="margin-top:var(--sp-4)"><a class="btn" href="#">Primary</a><a class="btn btn-secondary" href="#">Secondary</a><a class="btn btn-ghost" href="#">Ghost</a></div>
+        </div>
+        <div class="alert alert-warning"><svg><use href="#i-alert"/></svg><div><strong>6 users need MFA</strong>Enrollment closes Friday.</div></div>
+        <div class="row"><span class="badge badge-red">Brand</span><span class="badge badge-info">Info</span><span class="badge badge-warning">Pending</span><span class="badge badge-danger">Critical</span></div>
+      </section>
+
+      <section class="panel" data-theme="dark" aria-label="Dark theme example">
+        <span class="panel-label">Dark</span>
+        <div class="mini-bar">
+          <span class="logo"><img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS" style="height:24px"><img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS" style="height:24px"></span>
+          <ul class="nav-links"><li><a href="#" aria-current="page">Dashboard</a></li><li><a href="#">Tickets</a></li></ul>
+          <a class="btn btn-sm" href="#" style="margin-left:auto">New Ticket</a>
+        </div>
+        <div class="card">
+          <div class="card-header"><h4>Security posture</h4><span class="badge badge-success">Healthy</span></div>
+          <p class="muted" style="font-size:var(--fs-sm)">128 devices protected. Last scan 2 hours ago. <a href="#">View report</a></p>
+          <div class="field"><label class="label" for="d-in">Search devices</label><input class="input" id="d-in" placeholder="Device name or user"></div>
+          <div class="row" style="margin-top:var(--sp-4)"><a class="btn" href="#">Primary</a><a class="btn btn-secondary" href="#">Secondary</a><a class="btn btn-ghost" href="#">Ghost</a></div>
+        </div>
+        <div class="alert alert-warning"><svg><use href="#i-alert"/></svg><div><strong>6 users need MFA</strong>Enrollment closes Friday.</div></div>
+        <div class="row"><span class="badge badge-red">Brand</span><span class="badge badge-info">Info</span><span class="badge badge-warning">Pending</span><span class="badge badge-danger">Critical</span></div>
+      </section>
+    </div>
+
+    <h2 style="margin-top:var(--sp-7)">Semantic token map</h2>
+    <p class="muted">Use semantic tokens in components, not raw hex. The theme swaps the values.</p>
+    <div class="table-wrap map">
+      <table class="table">
+        <thead><tr><th>Token</th><th>Use</th><th>Light</th><th>Dark</th></tr></thead>
+        <tbody>
+          <tr><td>--bg</td><td>Page background</td><td><span class="chip"><i style="background:#F7F7F7"></i>#F7F7F7</span></td><td><span class="chip"><i style="background:#171717"></i>#171717</span></td></tr>
+          <tr><td>--surface</td><td>Cards, bars, inputs</td><td><span class="chip"><i style="background:#FFFFFF"></i>#FFFFFF</span></td><td><span class="chip"><i style="background:#1F1F1F"></i>#1F1F1F</span></td></tr>
+          <tr><td>--surface-2</td><td>Hover, table head</td><td><span class="chip"><i style="background:#EFEFEF"></i>#EFEFEF</span></td><td><span class="chip"><i style="background:#262626"></i>#262626</span></td></tr>
+          <tr><td>--border</td><td>Dividers, card edges</td><td><span class="chip"><i style="background:#E1E1E1"></i>#E1E1E1</span></td><td><span class="chip"><i style="background:#333333"></i>#333333</span></td></tr>
+          <tr><td>--text</td><td>Body and headings</td><td><span class="chip"><i style="background:#171717"></i>#171717</span></td><td><span class="chip"><i style="background:#F2F2F2"></i>#F2F2F2</span></td></tr>
+          <tr><td>--text-muted</td><td>Secondary text</td><td><span class="chip"><i style="background:#515151"></i>#515151</span></td><td><span class="chip"><i style="background:#C9C9C9"></i>#C9C9C9</span></td></tr>
+          <tr><td>--accent</td><td>Primary button fill</td><td><span class="chip"><i style="background:#A70200"></i>#A70200</span></td><td><span class="chip"><i style="background:#A70200"></i>#A70200</span></td></tr>
+          <tr><td>--accent-hover</td><td>Primary button hover</td><td><span class="chip"><i style="background:#930200"></i>#930200</span></td><td><span class="chip"><i style="background:#BC0300"></i>#BC0300</span></td></tr>
+          <tr><td>--accent-text</td><td>Red links and text</td><td><span class="chip"><i style="background:#A70200"></i>#A70200</span></td><td><span class="chip"><i style="background:#FF6B5E"></i>#FF6B5E</span></td></tr>
+          <tr><td>--success</td><td>Healthy, resolved</td><td><span class="chip"><i style="background:#13612E"></i>#13612E</span></td><td><span class="chip"><i style="background:#5BB974"></i>#5BB974</span></td></tr>
+          <tr><td>--info</td><td>In progress, notes</td><td><span class="chip"><i style="background:#1159AF"></i>#1159AF</span></td><td><span class="chip"><i style="background:#6AA9F0"></i>#6AA9F0</span></td></tr>
+          <tr><td>--warning / --warning-text</td><td>Pending, needs action</td><td><span class="chip"><i style="background:#F5A524"></i>#F5A524 / #8A5A00</span></td><td><span class="chip"><i style="background:#F5A524"></i>#F5A524</span></td></tr>
+          <tr><td>--danger</td><td>Errors, critical</td><td><span class="chip"><i style="background:#B82105"></i>#B82105</span></td><td><span class="chip"><i style="background:#FF7A6E"></i>#FF7A6E</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+</body>
+</html>

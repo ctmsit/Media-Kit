@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal | White-label Templates</title>
+  <link rel="icon" href="brands/_template/mark.svg">
+  <link rel="stylesheet" href="../assets/ctms.css?v=1.3.2">
+  <link rel="stylesheet" href="assets/whitelabel.css">
+  <script src="../assets/ctms.js?v=1.3.2"></script>
+  <script src="assets/whitelabel.js"></script>
+</head>
+<body>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="../index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <div class="wl-bar" role="region" aria-label="White-label preview controls">
+    <span>White-label preview</span>
+    <label>Brand <select id="wl-brand" aria-label="Client brand"></select></label>
+    <nav class="wl-pages" aria-label="Sample pages">
+      <a data-wl-link href="index.html">Guide</a>
+      <a data-wl-link href="site.html">Website</a>
+      <a data-wl-link href="portal.html" aria-current="page">Portal</a>
+      <a data-wl-link data-wl-link href="signin.html">Sign in</a>
+    </nav>
+    <span class="spacer"></span>
+    <a href="../index.html">CTMS templates</a>
+  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- APP SHELL: sidebar (260px, collapses to 72px on desktop, off-canvas drawer under 960px) + main column -->
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <a class="logo" href="#" aria-label="Portal home">
+          <img class="logo-light logo-full" data-logo="light" src="" alt="Client logo" style="height:28px">
+          <img class="logo-dark logo-full" data-logo="dark" src="" alt="Client logo" style="height:28px">
+          <img class="logo-mark" data-logo="mark" src="" alt="Client logo" style="height:28px;display:none">
+        </a>
+        <button class="icon-btn collapse-btn" data-action="collapse" aria-expanded="true" aria-label="Collapse sidebar">
+          <svg><use href="#i-chevron-left"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" data-action="nav-close" aria-label="Close menu">
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <nav>
+        <ul class="side-nav">
+          <li><a href="#" aria-current="page"><svg><use href="#i-grid"/></svg><span class="label-text">Dashboard</span></a></li>
+          <li><a href="#"><svg><use href="#i-ticket"/></svg><span class="label-text">Tickets</span><span class="count">4</span></a></li>
+          <li><a href="#"><svg><use href="#i-server"/></svg><span class="label-text">Devices</span></a></li>
+          <li><a href="#"><svg><use href="#i-shield"/></svg><span class="label-text">Security</span></a></li>
+          <li><a href="#"><svg><use href="#i-chart"/></svg><span class="label-text">Reports</span></a></li>
+        </ul>
+        <div class="sidebar-section">Account</div>
+        <ul class="side-nav">
+          <li><a href="#"><svg><use href="#i-users"/></svg><span class="label-text">Users</span></a></li>
+          <li><a href="#"><svg><use href="#i-file"/></svg><span class="label-text">Invoices</span></a></li>
+          <li><a href="#"><svg><use href="#i-settings"/></svg><span class="label-text">Settings</span></a></li>
+          <li><a href="#"><svg><use href="#i-help"/></svg><span class="label-text">Help Center</span></a></li>
+        </ul>
+      </nav>
+
+      <a class="powered-by label-text" href="https://www.ctmsit.com" style="padding:0 var(--sp-3) var(--sp-3)">Supported by <img src="../../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS" class="pb-light"><img src="../../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS" class="pb-dark"></a>
+      <div class="sidebar-footer">
+        <span class="avatar red">JD</span>
+        <div style="min-width:0;flex:1">
+          <div style="font-weight:600">Jordan Doe</div>
+          <div class="muted" style="font-size:var(--fs-xs)" data-brand-name>Client Name</div>
+        </div>
+        <a class="icon-btn" data-wl-link href="signin.html" aria-label="Sign out"><svg><use href="#i-logout"/></svg></a>
+      </div>
+    </aside>
+    <div class="scrim" data-action="nav-close"></div>
+
+    <div class="main">
+      <header class="app-header">
+        <button class="icon-btn menu-toggle" data-action="nav-open" aria-label="Open menu">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+        <label class="search">
+          <span class="sr-only">Search</span>
+          <svg><use href="#i-search"/></svg>
+          <input class="input" type="search" placeholder="Search tickets, devices, users">
+        </label>
+        <div class="topbar-actions">
+          <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+            <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+          </button>
+          <button class="icon-btn" aria-label="Notifications, 3 unread"><svg><use href="#i-bell"/></svg></button>
+          <a class="btn btn-sm hide-mobile" href="#"><svg><use href="#i-plus"/></svg> New Ticket</a>
+        </div>
+      </header>
+
+      <main class="page" id="main">
+        <div class="page-head">
+          <div>
+            <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#">Portal</a><span>/</span><span aria-current="page">Dashboard</span></nav>
+            <h1>Good morning, Jordan</h1>
+          </div>
+          <div class="row">
+            <a class="btn btn-secondary btn-sm" href="#"><svg><use href="#i-download"/></svg> Export</a>
+          </div>
+        </div>
+
+        <div class="alert alert-warning" role="status">
+          <svg><use href="#i-alert"/></svg>
+          <div><strong>Scheduled maintenance</strong>Firewall firmware update Saturday 10:00 PM to 11:00 PM EST. Expect brief VPN drops.</div>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="card stat"><span class="stat-label">Open tickets</span><span class="stat-value">4</span><span class="stat-delta down">+2 this week</span></div>
+          <div class="card stat"><span class="stat-label">Devices protected</span><span class="stat-value">128</span><span class="stat-delta up">100% reporting</span></div>
+          <div class="card stat"><span class="stat-label">Avg. response</span><span class="stat-value">11m</span><span class="stat-delta up">-3m vs last month</span></div>
+          <div class="card stat"><span class="stat-label">Patch compliance</span><span class="stat-value">97%</span><span class="stat-delta up">+4%</span></div>
+        </div>
+
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))">
+          <section class="card accent-top" aria-labelledby="actions-h">
+            <div class="card-header">
+              <h4 id="actions-h">Action items</h4>
+              <span class="badge badge-red">3 need you</span>
+            </div>
+            <ul class="action-list">
+              <li class="action-item">
+                <input type="checkbox" id="a1" aria-label="Mark complete">
+                <div><label class="title" for="a1"><span class="priority p1"></span>Approve MFA enrollment for 6 users</label><div class="meta">Security &middot; Due today</div></div>
+                <a class="btn btn-sm" href="#">Review</a>
+              </li>
+              <li class="action-item">
+                <input type="checkbox" id="a2" aria-label="Mark complete">
+                <div><label class="title" for="a2"><span class="priority p2"></span>Sign Q1 vCIO roadmap</label><div class="meta">Strategy &middot; Due Fri, Dec 20</div></div>
+                <a class="btn btn-sm btn-secondary" href="#">Open</a>
+              </li>
+              <li class="action-item">
+                <input type="checkbox" id="a3" aria-label="Mark complete">
+                <div><label class="title" for="a3"><span class="priority p3"></span>Confirm new-hire laptop specs</label><div class="meta">Onboarding &middot; Due Jan 6</div></div>
+                <a class="btn btn-sm btn-secondary" href="#">Open</a>
+              </li>
+              <li class="action-item">
+                <input type="checkbox" id="a4" checked aria-label="Mark complete">
+                <div><label class="title" for="a4">Review backup test report</label><div class="meta">Continuity &middot; Done Dec 16</div></div>
+                <span class="badge badge-success">Done</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card" aria-labelledby="sec-h">
+            <div class="card-header"><h4 id="sec-h">Security posture</h4><a href="#" style="font-size:var(--fs-sm)">View report</a></div>
+            <div class="stack">
+              <div class="row" style="justify-content:space-between"><span>Endpoint protection</span><span class="badge badge-success">Healthy</span></div>
+              <div class="row" style="justify-content:space-between"><span>MFA coverage</span><span class="badge badge-warning">94%</span></div>
+              <div class="row" style="justify-content:space-between"><span>Email threats blocked (30d)</span><strong>1,284</strong></div>
+              <div class="row" style="justify-content:space-between"><span>Last backup</span><span class="badge badge-info">2h ago</span></div>
+              <div class="row" style="justify-content:space-between"><span>Critical vulnerabilities</span><span class="badge badge-danger">1 open</span></div>
+            </div>
+          </section>
+        </div>
+
+        <section aria-labelledby="tickets-h">
+          <div class="card-header"><h4 id="tickets-h">Recent tickets</h4>
+            <div class="tabs" role="tablist" style="border:0">
+              <a class="tab" role="tab" aria-selected="true" href="#">Open</a>
+              <a class="tab" role="tab" aria-selected="false" href="#">Waiting on you</a>
+              <a class="tab" role="tab" aria-selected="false" href="#">Closed</a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Ticket</th><th>Subject</th><th>Status</th><th>Priority</th><th>Engineer</th><th>Updated</th></tr></thead>
+              <tbody>
+                <tr><td><a href="#">#48213</a></td><td>Outlook not syncing on shared mailbox</td><td><span class="badge badge-info">In progress</span></td><td><span class="priority p2"></span>Medium</td><td>M. Alvarez</td><td>12m ago</td></tr>
+                <tr><td><a href="#">#48207</a></td><td>New hire onboarding: 2 users</td><td><span class="badge badge-warning">Waiting on you</span></td><td><span class="priority p3"></span>Low</td><td>K. Patel</td><td>1h ago</td></tr>
+                <tr><td><a href="#">#48199</a></td><td>Suspicious login alert, finance</td><td><span class="badge badge-danger">Escalated</span></td><td><span class="priority p1"></span>High</td><td>SOC Team</td><td>3h ago</td></tr>
+                <tr><td><a href="#">#48170</a></td><td>Printer offline, 2nd floor</td><td><span class="badge badge-success">Resolved</span></td><td><span class="priority p3"></span>Low</td><td>D. Kim</td><td>Yesterday</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+</body>
+</html>

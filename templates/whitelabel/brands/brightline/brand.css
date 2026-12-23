@@ -1,0 +1,29 @@
+/*
+ * Client brand: Brightline Auto Group
+ * Copy brands/_template/ to brands/<client-id>/ and change the values below.
+ * Every value with a ratio comment must meet that contrast ratio (WCAG 2.2).
+ * Check them in the palette builder: templates/whitelabel/index.html#builder
+ */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap");
+
+:root {
+  /* Main brand color: primary buttons, active navigation marker, focus ring, CTA band */
+  --brand-primary:          #F2C200;
+  /* Text and icons on --brand-primary. 4.5:1 against it (10.7:1) */
+  --brand-on-primary:       #171717;
+  /* Brand-colored text and links on light backgrounds. 4.5:1 on #FFFFFF (5.9:1) */
+  --brand-text-light:       #7A6200;
+  /* Brand-colored text and links on dark backgrounds. 4.5:1 on #171717 (10.7:1) */
+  --brand-text-dark:        #F2C200;
+  /* Primary button fill in dark mode and dark areas. 3:1 on #171717 (10.7:1) */
+  --brand-primary-dark:     #F2C200;
+  /* Text on --brand-primary-dark. 4.5:1 against it (10.7:1) */
+  --brand-on-primary-dark:  #171717;
+
+  /* Type. Use the client's web fonts if they have them; otherwise keep Open Sans */
+  --brand-font-heading:     'DM Sans', 'Segoe UI', sans-serif;
+  --brand-font-body:        'DM Sans', 'Segoe UI', system-ui, Arial, sans-serif;
+
+  /* Corner radius of buttons and inputs: 0 to 8px, or 999px for pill buttons */
+  --brand-radius:           999px;
+}

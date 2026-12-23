@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | CTMS</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css?v=1.3.2">
+  <script src="assets/ctms.js?v=1.3.2"></script>
+  <style>
+    .err { min-height: calc(100vh - 160px); display: grid; place-items: center; padding: var(--sp-8) var(--sp-4); text-align: center; position: relative; overflow: hidden; }
+    .err::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 80%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent); pointer-events: none; }
+    .err-inner { position: relative; max-width: 560px; }
+    .err-code { font: 700 clamp(88px, 18vw, 160px)/1 var(--font-heading); letter-spacing: -0.02em; color: var(--text); margin: 0; display: inline-flex; align-items: center; gap: .08em; }
+    .err-code .mark { width: .62em; height: .62em; color: var(--accent); }
+    .err-code .mark svg { width: 100%; height: 100%; }
+    .err h1 { font-size: var(--fs-3xl); margin: var(--sp-4) 0 var(--sp-3); }
+    .err p.lead { margin: 0 auto var(--sp-6); }
+    .err .row { justify-content: center; }
+    .err-ref { margin-top: var(--sp-6); font-size: var(--fs-sm); color: var(--text-subtle); display: inline-flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; justify-content: center; }
+    .err-ref code { background: var(--surface-2); padding: 2px 8px; border-radius: var(--radius-sm); }
+    .err-ref button { border: 0; background: none; color: var(--text-muted); cursor: pointer; padding: 4px; display: inline-flex; border-radius: var(--radius-sm); }
+    .err-ref button:hover { color: var(--text); background: var(--surface-2); }
+    .err-ref svg { width: 16px; height: 16px; }
+    .code-switch[hidden], .err-ref[hidden], .err-search[hidden] { display: none; }
+    .err-search .input { padding-right: 14px; }
+    .err-search { max-width: 420px; margin: 0 auto var(--sp-5); }
+    .code-switch { position: fixed; left: 50%; transform: translateX(-50%); bottom: 64px; z-index: 30; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-md); }
+    .code-switch button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; font: 600 var(--fs-xs)/1 var(--font-sans); color: var(--text-muted); cursor: pointer; }
+    .code-switch button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+    .is-shot .code-switch, .is-embed .code-switch { display: none; }
+    .patterns { padding: var(--sp-8) 0 var(--sp-9); border-top: 1px solid var(--border); }
+    .pattern-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: var(--sp-5); margin-top: var(--sp-5); }
+    .pattern-grid h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-3); }
+    .pattern-grid .hint { margin-top: var(--sp-3); }
+    .failed { text-align: center; padding: var(--sp-6) var(--sp-4); border: 1px dashed var(--border-strong); border-radius: var(--radius); }
+    .failed svg { width: 28px; height: 28px; color: var(--text-subtle); }
+    .failed p { margin: var(--sp-2) 0 var(--sp-4); color: var(--text-muted); font-size: var(--fs-sm); }
+    .offline-bar { display: flex; gap: var(--sp-3); align-items: center; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--ctms-neutral-900); color: #fff; font-size: var(--fs-sm); }
+    .offline-bar svg { width: 18px; height: 18px; flex: none; }
+    .offline-bar span { flex: 1; }
+    .error-summary { border: 1px solid var(--danger); border-left-width: 4px; border-radius: var(--radius-sm); padding: var(--sp-3) var(--sp-4); font-size: var(--fs-sm); }
+    .error-summary ul { margin: var(--sp-2) 0 0; padding-left: 1.2em; }
+    .error-summary a { color: var(--danger); }
+    .rules { margin: var(--sp-5) 0 0; padding-left: 1.2em; display: grid; gap: var(--sp-2); max-width: 820px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Home">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">All samples</a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="err" aria-labelledby="err-title">
+      <div class="err-inner content-in">
+        <p class="err-code" aria-hidden="true"><span id="err-num">404</span></p>
+        <h1 id="err-title">We can't find that page</h1>
+        <p class="lead muted" id="err-text">The link may be old, or the page moved. Check the address, search, or go back to the dashboard.</p>
+        <form class="err-search search-box" id="err-search" role="search" onsubmit="event.preventDefault()">
+          <svg><use href="#i-search"/></svg>
+          <input class="input" type="search" placeholder="Search tickets, devices and articles" aria-label="Search">
+        </form>
+        <div class="row" id="err-actions"></div>
+        <div class="err-ref" data-error-ref>
+          <span id="err-ref-label">Reference</span> <code id="err-ref">REF-7Q2K-9F1A</code>
+          <button type="button" id="copy-ref" aria-label="Copy reference"><svg><use href="#i-copy"/></svg></button>
+          <span aria-hidden="true">·</span> <span id="err-time"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="code-switch" role="group" aria-label="Sample error">
+      <button data-code="404" aria-pressed="true">404</button>
+      <button data-code="403" aria-pressed="false">403</button>
+      <button data-code="500" aria-pressed="false">500</button>
+      <button data-code="503" aria-pressed="false">503</button>
+      <button data-code="offline" aria-pressed="false">Offline</button>
+      <button data-code="expired" aria-pressed="false">Expired</button>
+    </div>
+
+    <section class="patterns container">
+      <span class="eyebrow">Errors inside a page</span>
+      <h2>When part of a page fails</h2>
+      <p class="muted" style="max-width:760px">Use a full error page only when the whole page cannot load. When one part fails, keep the rest of the page and show the problem where it happened.</p>
+      <div class="pattern-grid">
+        <div class="card">
+          <h3>A panel failed to load</h3>
+          <div class="failed" role="alert">
+            <svg><use href="#i-alert"/></svg>
+            <p><strong>We couldn't load your devices.</strong><br>The rest of the dashboard still works.</p>
+            <button class="btn btn-secondary btn-sm" data-action="toast" data-message="Devices loaded"><svg><use href="#i-refresh"/></svg> Try again</button>
+          </div>
+          <p class="hint">Say what failed, keep the rest usable, offer Try again.</p>
+        </div>
+        <div class="card">
+          <h3>Form errors</h3>
+          <div class="error-summary" role="alert" tabindex="-1">
+            <strong>Fix 2 fields to continue</strong>
+            <ul><li><a href="#f-email">Enter a work email address</a></li><li><a href="#f-phone">Enter a 10-digit phone number</a></li></ul>
+          </div>
+          <div class="field" style="margin-top:var(--sp-4)">
+            <label class="label" for="f-email">Work email</label>
+            <input class="input" id="f-email" value="jordan@" aria-invalid="true" aria-describedby="f-email-err">
+            <p class="field-error" id="f-email-err">Enter a work email address, like jordan@acme.com</p>
+          </div>
+          <p class="hint">Summary at the top, message under each field. Keep what the user typed.</p>
+        </div>
+        <div class="card">
+          <h3>Connection lost</h3>
+          <div class="offline-bar" role="status"><svg><use href="#i-wifi-off"/></svg><span>You're offline. Changes are saved and will sync when you reconnect.</span><button class="btn btn-sm btn-secondary">Retry</button></div>
+          <p class="hint">A bar at the top of the page, not a dialog. Remove it when the connection returns.</p>
+        </div>
+        <div class="card">
+          <h3>Action failed</h3>
+          <div class="alert alert-danger"><svg><use href="#i-x"/></svg><div><strong>Couldn't save the ticket</strong>The server didn't respond. Your text is still here. <a href="#" onclick="event.preventDefault()">Try again</a></div></div>
+          <p class="hint">Use an alert or toast with a retry. Never lose the user's input.</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:var(--sp-8)">Rules</h2>
+      <ul class="rules">
+        <li>Say what happened and what to do next, in plain words. No stack traces, no "Oops", no blame.</li>
+        <li>Give a way forward: Go back, Dashboard, Try again, Sign in, or Contact support. One red primary button.</li>
+        <li>Show a reference ID and time on server errors so support can find the log. Let users copy it and report the problem (it opens Report Issue with the ID filled in).</li>
+        <li>Keep the header and navigation so the user is not stuck. Use the same layout in Standard, Liquid Glass and white label.</li>
+        <li>403: say who can give access. 503: say when it will be back. Expired: say why and send them to sign in again, back to where they were.</li>
+        <li>Return the real HTTP status (404, 403, 500, 503), and mark the page <code>noindex</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+
+  <script>
+  (function () {
+    var STATES = {
+      '404': { num: '404', title: "We can't find that page", text: 'The link may be old, or the page moved. Check the address, search, or go back to the dashboard.', search: true, ref: false,
+        actions: [['Go to dashboard', 'index.html', 'btn', 'home'], ['Go back', 'back', 'btn btn-secondary', '']] },
+      '403': { num: '403', title: "You don't have access to this page", text: 'Your account can\'t open this page. Ask your company admin or CTMS support to give you access.', search: false, ref: true,
+        actions: [['Request access', 'toast:Access request sent to your admin', 'btn', 'lock'], ['Go to dashboard', 'index.html', 'btn btn-secondary', '']] },
+      '500': { num: '500', title: 'Something went wrong on our side', text: 'It\'s not you. We have logged the problem. Try again in a minute; if it keeps happening, report it with the reference below.', search: false, ref: true,
+        actions: [['Try again', 'reload', 'btn', 'refresh'], ['Report this problem', 'report', 'btn btn-secondary', '']] },
+      '503': { num: '503', title: "We're doing scheduled maintenance", text: 'The portal is back at 11:00 PM EST tonight. Urgent problem? Call 844-286-7644, we\'re available 24/7.', search: false, ref: false,
+        actions: [['Call support', 'tel:+18442867644', 'btn', 'phone'], ['Status page', '#', 'btn btn-secondary', '']] },
+      'offline': { num: '', icon: 'wifi-off', title: "You're offline", text: 'Check your Wi-Fi or network cable. We\'ll reload the page when the connection is back.', search: false, ref: false,
+        actions: [['Try again', 'reload', 'btn', 'refresh']] },
+      'expired': { num: '', icon: 'clock', title: 'Your session has ended', text: 'For your security, you were signed out after 30 minutes without activity. Sign in again to go back where you were.', search: false, ref: false,
+        actions: [['Sign in again', 'signin.html', 'btn', 'key']] }
+    };
+    function $(id) { return document.getElementById(id); }
+    function render(code) {
+      var s = STATES[code] || STATES['404'];
+      $('err-num').parentNode.innerHTML = s.num
+        ? '<span id="err-num">' + s.num + '</span>'
+        : '<span id="err-num" class="mark" style="width:.7em;height:.7em;color:var(--text-subtle)"><svg><use href="#i-' + s.icon + '"/></svg></span>';
+      $('err-title').textContent = s.title;
+      $('err-text').textContent = s.text;
+      $('err-search').hidden = !s.search;
+      document.querySelector('.err-ref').hidden = !s.ref;
+      document.title = s.title + ' | CTMS';
+      $('err-actions').innerHTML = s.actions.map(function (a) {
+        var icon = a[3] ? '<svg><use href="#i-' + a[3] + '"/></svg> ' : '';
+        if (a[1] === 'back') return '<button class="' + a[2] + '" onclick="history.back()">' + icon + a[0] + '</button>';
+        if (a[1] === 'reload') return '<button class="' + a[2] + '" onclick="location.reload()">' + icon + a[0] + '</button>';
+        if (a[1] === 'report') return '<button class="' + a[2] + '" data-action="report-issue">' + icon + a[0] + '</button>';
+        if (a[1].indexOf('toast:') === 0) return '<button class="' + a[2] + '" data-action="toast" data-message="' + a[1].slice(6) + '">' + icon + a[0] + '</button>';
+        return '<a class="' + a[2] + '" href="' + a[1] + '">' + icon + a[0] + '</a>';
+      }).join('');
+      document.querySelectorAll('.code-switch button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.code === code)); });
+      var u = new URL(location.href); u.searchParams.set('code', code); history.replaceState(null, '', u);
+    }
+    document.querySelectorAll('.code-switch button').forEach(function (b) { b.onclick = function () { render(b.dataset.code); }; });
+    $('err-time').textContent = new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+    $('copy-ref').onclick = function () {
+      var t = $('err-ref').textContent;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { window.CTMS && CTMS.toast('Reference copied'); }, function () {});
+    };
+    render(new URLSearchParams(location.search).get('code') || '404');
+  })();
+  </script>
+</body>
+</html>

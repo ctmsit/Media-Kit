@@ -1,0 +1,98 @@
+/*
+ * CTMS Liquid Glass version.
+ * Turn it on with <html data-look="glass"> (ctms.js sets it from ?look=glass, the saved choice,
+ * or the view toggle in the kit bar). Without the attribute, the Standard (solid) version is used.
+ *
+ * Rule of the Liquid Glass version: navigation and overlays are glass; content stays solid.
+ *   Glass:  top bar, app header, sidebar, dropdowns, popovers, search results, dialogs,
+ *           command palette, mobile menu, toasts, mobile tab bar, version switch.
+ *   Solid:  cards, tables, forms, body text, hero copy.
+ * Elements with data-liquid also get real refraction from quick-liquid when the page is served
+ * over http(s) (see templates/vendor/quick-liquid). Everything else is CSS frost.
+ *
+ * Selectors start with html[data-look] so they win over ctms.css, which is read after this file.
+ */
+
+:root, [data-theme="light"] {
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-bg-strong: rgb(255 255 255 / 0.84);   /* overlays with text: menus, dialogs */
+  --glass-border: rgb(255 255 255 / 0.75);
+  --glass-edge: rgb(23 23 23 / 0.08);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.85);
+  --glass-shadow: 0 10px 30px rgb(23 23 23 / 0.10);
+  --glass-blur: blur(20px) saturate(1.7);
+  --glass-ambient-1: color-mix(in srgb, var(--accent) 13%, transparent);
+  --glass-ambient-2: rgb(64 112 196 / 0.10);
+}
+[data-theme="dark"] {
+  --glass-bg: rgb(32 32 36 / 0.58);
+  --glass-bg-strong: rgb(32 32 36 / 0.82);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-edge: rgb(0 0 0 / 0.45);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.10);
+  --glass-shadow: 0 12px 34px rgb(0 0 0 / 0.40);
+  --glass-ambient-1: color-mix(in srgb, var(--accent) 24%, transparent);
+  --glass-ambient-2: rgb(56 104 196 / 0.16);
+}
+
+/* Ambient backdrop: glass needs something behind it. Fixed, so it does not scroll with content. */
+html[data-look="glass"] body {
+  background:
+    radial-gradient(1000px 640px at 88% -12%, var(--glass-ambient-1), transparent 62%),
+    radial-gradient(900px 640px at -12% 112%, var(--glass-ambient-2), transparent 62%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Glass surfaces */
+html[data-look="glass"] :is(.topbar, .app-header, .sidebar, .mobile-menu, .tabbar, .toast-item) {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 1px 0 var(--glass-edge);
+}
+html[data-look="glass"] :is(.dropdown, .popover, .search-box .search-results, dialog.dialog, dialog.palette) {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+html[data-look="glass"] dialog.palette .search-results { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+html[data-look="glass"] .dialog-actions { background: transparent; border-color: var(--glass-border); }
+html[data-look="glass"] :is(dialog.dialog, dialog.palette)::backdrop { background: rgb(0 0 0 / 0.30); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+/* Always-dark bars keep a dark glass */
+html[data-look="glass"] :is(.topbar.is-dark, .sidebar.is-dark) {
+  background: rgb(18 18 20 / 0.62);
+  border-color: rgb(255 255 255 / 0.10);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+html[data-look="glass"] .toast-item { color: var(--text); }
+html[data-look="glass"] .toast-item button { color: var(--text-muted); }
+html[data-look="glass"] .toast-item svg { color: var(--success); }
+
+/* Floating chrome: top bar and sidebar sit inset from the edges as rounded panels */
+html[data-look="glass"] .topbar { top: 12px; margin: 12px 12px 0; border: 1px solid var(--glass-border); border-radius: 16px; box-shadow: var(--glass-highlight), var(--glass-shadow); }
+html[data-look="glass"] .sidebar { top: 12px; height: calc(100vh - 24px); margin: 12px 0 12px 12px; border: 1px solid var(--glass-border); border-radius: 16px; box-shadow: var(--glass-highlight), var(--glass-shadow); }
+html[data-look="glass"] .app-header { border-bottom-color: transparent; }
+@media (max-width: 860px) { html[data-look="glass"] .topbar { margin: 8px 8px 0; top: 8px; border-radius: 14px; } }
+@media (max-width: 960px) { html[data-look="glass"] .sidebar { margin: 0; top: 0; height: 100vh; border-radius: 0 16px 16px 0; } }
+
+/* Content stays solid, with a softer edge so it sits on the ambient backdrop */
+html[data-look="glass"] :is(.card, .table-wrap) { border-color: color-mix(in srgb, var(--border) 70%, transparent); border-radius: var(--radius-lg); }
+
+/* Without backdrop-filter support or with "reduce transparency", glass becomes solid */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-look="glass"] :is(.topbar, .app-header, .sidebar, .mobile-menu, .tabbar, .toast-item, .dropdown, .popover, .search-box .search-results, dialog.dialog, dialog.palette) { background: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-look="glass"] :is(.topbar, .app-header, .sidebar, .mobile-menu, .tabbar, .toast-item, .dropdown, .popover, .search-box .search-results, dialog.dialog, dialog.palette) { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html[data-look="glass"] :is(.topbar.is-dark, .sidebar.is-dark) { background: var(--ctms-neutral-900); }
+}
+
+/* quick-liquid wraps content in .ql-content; keep the host's layout */
+[data-liquid] > .ql-content { display: inherit; gap: inherit; align-items: inherit; justify-content: inherit; grid-template-columns: inherit; width: 100%; }
+html.ql-live [data-liquid] { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.ql-live [data-liquid] > .ql-tint { background: var(--glass-bg) !important; }

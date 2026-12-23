@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Press kit | CTMS Templates</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css?v=1.3.2">
+  <link rel="stylesheet" href="assets/ctms-assist.css?v=1.3.2">
+  <script src="assets/ctms.js?v=1.3.2"></script>
+  <style>
+    .doc-hero { padding: var(--sp-8) 0 var(--sp-5); }
+    .doc-hero .lead { max-width: 800px; }
+    .doc-sec { padding: var(--sp-7) 0 0; }
+    .doc-sec > p.muted { max-width: 800px; }
+    .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--sp-4); margin-top: var(--sp-4); }
+    .doc-grid .card h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-2); display: flex; gap: var(--sp-2); align-items: center; }
+    .doc-grid .card p, .doc-grid .card li { font-size: var(--fs-sm); color: var(--text-muted); }
+    .doc-grid .card ul { padding-left: 1.2em; margin: 0; display: grid; gap: 4px; }
+    pre.code { background: var(--ctms-neutral-900); color: #eee; padding: var(--sp-4); border-radius: var(--radius); overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+    .callout { border-left: 4px solid var(--accent); background: var(--accent-surface); padding: var(--sp-4) var(--sp-5); border-radius: 0 var(--radius) var(--radius) 0; max-width: 900px; }
+    .callout p { margin: 0; }
+    .toc { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+    .toc a { font-size: var(--fs-sm); padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: var(--text); }
+    .toc a:hover { border-color: var(--accent); }
+    .tbl-wrap { overflow-x: auto; margin-top: var(--sp-4); border: 1px solid var(--border); border-radius: var(--radius); }
+    .tbl-wrap table { margin: 0; }
+    kbd { font: 600 12px/1 var(--font-mono); padding: 3px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--surface-2); }
+    .dl-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
+    .bp { position: relative; }
+    .bp .bp-head { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+    .bp p { font-size: var(--fs-sm); color: var(--text); margin: 0; }
+    .facts th { width: 30%; text-align: left; font-weight: 600; }
+    .hl-list { display: grid; gap: var(--sp-3); margin-top: var(--sp-4); }
+    .hl { display: grid; grid-template-columns: 120px 1fr auto; gap: var(--sp-4); align-items: baseline; padding: var(--sp-4); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .hl time { font-size: var(--fs-sm); color: var(--text-muted); font-weight: 600; }
+    .hl p { margin: 0; font-size: var(--fs-sm); }
+    .asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: var(--sp-4); margin-top: var(--sp-4); }
+    .asset { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+    .asset .pv { height: 190px; display: grid; place-items: center; padding: var(--sp-3); background: #f2f2f2; }
+    .asset .pv.dark { background: #171717; }
+    .asset .pv img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; }
+    .asset .meta { padding: var(--sp-3); display: grid; gap: 6px; }
+    .asset .meta b { font-size: var(--fs-sm); }
+    .asset .meta span { font-size: 12.5px; color: var(--text-muted); }
+    .asset .links { display: flex; gap: var(--sp-3); font-size: 12.5px; font-weight: 600; flex-wrap: wrap; }
+    .print-grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+    .print-grid .pv { height: 260px; }
+    .check-list { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; gap: var(--sp-2); max-width: 900px; }
+    .check-list label { display: flex; gap: var(--sp-3); align-items: flex-start; font-size: var(--fs-sm); cursor: pointer; }
+    .check-list input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+    .copy-cell { display: flex; gap: var(--sp-2); align-items: flex-start; justify-content: space-between; }
+    .booth { max-width: 640px; margin-top: var(--sp-4); border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+    @media (max-width: 640px) { .hl { grid-template-columns: 1fr; gap: var(--sp-2); } }
+    .wrap-tbl td, .wrap-tbl th { white-space: normal; vertical-align: top; }
+    .copy-cell .btn { flex: none; }
+    .hl .badge { justify-self: start; }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Templates index">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <span class="badge no-dot">Press</span>
+      <nav class="topbar-actions" aria-label="Guides">
+        <a class="btn btn-ghost btn-sm hide-mobile" href="walkthrough.html">Walkthrough</a>
+        <a class="btn btn-ghost btn-sm" href="index.html">All samples</a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main" style="padding-bottom:var(--sp-9)">
+    <section class="doc-hero">
+      <span class="eyebrow">Press and events</span>
+      <h1>CTMS press kit</h1>
+      <p class="lead muted">For journalists, event organizers and partners: approved company descriptions, facts, recent highlights, logos, product images and everything to sign up for a convention and set up a booth. No personal data is included.</p>
+      <div class="dl-row">
+        <a class="btn" href="../Press-Kit/downloads/ctms-press-kit.zip" download><svg><use href="#i-download"/></svg> Press kit (.zip)</a>
+        <a class="btn btn-secondary" href="../Press-Kit/downloads/ctms-convention-kit.zip" download><svg><use href="#i-download"/></svg> Convention kit (.zip)</a>
+        <a class="btn btn-secondary" href="../Press-Kit/downloads/ctms-logos.zip" download><svg><use href="#i-download"/></svg> Logos only (.zip)</a>
+      </div>
+      <nav class="toc" aria-label="On this page"><a href="#about">About CTMS</a><a href="#facts">Fact sheet</a><a href="#highlights">Highlights</a><a href="#logos">Logos</a><a href="#images">Product images</a><a href="#convention">Convention kit</a><a href="#booth">Booth setup</a><a href="#usage">Using our brand</a><a href="#contact">Contact</a></nav>
+    </section>
+
+    <section class="doc-sec" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About CTMS</h2>
+      <p class="muted">Copy the length you need. Every fact is from <a href="https://www.ctmsit.com/">ctmsit.com</a>.</p>
+      <div class="doc-grid">
+        <div class="card bp"><div class="bp-head"><h3>25 words</h3><button type="button" class="btn btn-ghost btn-sm" data-copy="bp25"><svg><use href="#i-copy"/></svg> Copy</button></div><p id="bp25">CTMS is an Ohio-based managed IT and cybersecurity company. Its security-first engineers support organizations across Ohio, the Midwest and the U.S., with no outsourcing.</p></div>
+        <div class="card bp"><div class="bp-head"><h3>50 words</h3><button type="button" class="btn btn-ghost btn-sm" data-copy="bp50"><svg><use href="#i-copy"/></svg> Copy</button></div><p id="bp50">CTMS is a security-first managed IT and cybersecurity company based in Akron, Ohio. For more than 30 years, CTMS has helped organizations keep technology secure, stable and accountable. Its Ohio-based engineers, with no outsourcing, deliver managed IT, cybersecurity, Microsoft 365, backup and IT consulting to organizations nationwide.</p></div>
+      </div>
+      <div class="card bp" style="margin-top:var(--sp-4)"><div class="bp-head"><h3>100 words</h3><button type="button" class="btn btn-ghost btn-sm" data-copy="bp100"><svg><use href="#i-copy"/></svg> Copy</button></div><p id="bp100">CTMS is a security-first managed IT and cybersecurity company headquartered in Akron, Ohio. For more than 30 years, CTMS has helped organizations across Ohio and the Midwest keep technology secure, stable and accountable, and its Ohio-based engineers now bring the same no-outsourcing approach to organizations across the U.S. CTMS provides managed IT, cybersecurity, network management, backup and continuity, help desk, cloud and Microsoft 365 management, vCIO and IT consulting, and AI and automation. It serves healthcare, manufacturing, legal, professional services, automotive dealerships, education, nonprofit and financial services organizations. CTMS is a Microsoft Solutions Partner. Learn more at ctmsit.com.</p></div>
+      <p class="muted" style="margin-top:var(--sp-3)">A 200-word version and short lines (tagline "Tech with Integrity.") are in <a href="../Press-Kit/press/boilerplate.md">boilerplate.md</a>.</p>
+    </section>
+
+    <section class="doc-sec" id="facts" aria-labelledby="facts-h">
+      <h2 id="facts-h">Fact sheet</h2>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="CTMS facts"><table class="table facts wrap-tbl">
+        <tr><th scope="row">What we do</th><td>Security-first managed IT and cybersecurity</td></tr>
+        <tr><th scope="row">Headquarters</th><td>847 Pier Dr., Akron, OH 44307</td></tr>
+        <tr><th scope="row">Experience</th><td>More than 30 years in Ohio</td></tr>
+        <tr><th scope="row">Team</th><td>Ohio-based engineers, no outsourcing</td></tr>
+        <tr><th scope="row">Reach</th><td>Ohio, the Midwest and organizations nationwide</td></tr>
+        <tr><th scope="row">Partner</th><td>Microsoft Solutions Partner</td></tr>
+        <tr><th scope="row">Services</th><td>Managed IT · Cybersecurity · Network Management · Backup &amp; Continuity · Help Desk · Cloud &amp; Microsoft 365 · vCIO / IT Consulting · Partner Solutions · AI &amp; Automation</td></tr>
+        <tr><th scope="row">Industries</th><td>Healthcare · Manufacturing · Legal · Professional Services · Automotive Dealerships · Education · Nonprofit · Construction &amp; Engineering · Real Estate &amp; Property Management · Financial Services</td></tr>
+        <tr><th scope="row">Products</th><td>EZ E-Title, EZ Ohio Title</td></tr>
+        <tr><th scope="row">Support</th><td>24/7 emergency support by phone, remote desktop and help desk</td></tr>
+      </table></div>
+    </section>
+
+    <section class="doc-sec" id="highlights" aria-labelledby="hl-h">
+      <h2 id="hl-h">Recent highlights</h2>
+      <p class="muted">Company news from <a href="https://www.linkedin.com/company/ctmsit/posts/">CTMS on LinkedIn</a>. Months are approximate.</p>
+      <div class="hl-list">
+        <div class="hl"><time>Dec 2026</time><p><strong>Security Bulletin: ARTEX.</strong> Guidance on the FBI-flagged ARTEX AI penetration-testing framework and how CTMS protects managed clients 24/7/365.</p><span class="badge no-dot">Security</span></div>
+        <div class="hl"><time>Dec 2026</time><p><strong>Overnight response to NemesIIS</strong> (CVE-2026-142748), an IIS vulnerability: "Here's what our team did while most people were asleep."</p><span class="badge no-dot">Security</span></div>
+        <div class="hl"><time>Dec 2026</time><p><strong>Free Wi-Fi assessment.</strong> No cost, no obligation.</p><span class="badge no-dot">Offer</span></div>
+        <div class="hl"><time>Nov 2026</time><p><strong>OhioX Ohio AI Summit.</strong> CTMS attended Ohio's AI summit.</p><span class="badge no-dot">Event</span></div>
+        <div class="hl"><time>Nov 2026</time><p><strong>Montana Automobile Dealers Association.</strong> CTMS discussed technology support for dealerships with #MTADA.</p><span class="badge no-dot">Event</span></div>
+        <div class="hl"><time>Dec 2026</time><p><strong>Holiday celebration</strong> with the EZ-ETITLE team.</p><span class="badge no-dot">Community</span></div>
+      </div>
+      <p style="margin-top:var(--sp-4)"><a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/company/ctmsit/posts/" rel="noopener" target="_blank"><svg><use href="#i-external"/></svg> Follow CTMS on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </section>
+
+    <section class="doc-sec" id="logos" aria-labelledby="logos-h">
+      <h2 id="logos-h">Logos</h2>
+      <p class="muted">2027 logos. Black on light backgrounds, white on dark or photos. Don't stretch, recolor or rebuild them.</p>
+      <div class="asset-grid">
+        <div class="asset"><div class="pv "><img src="../Press-Kit/logos/ctms-logo-black.png" alt="Logo, black" loading="lazy"></div><div class="meta"><b>Logo, black</b><div class="links"><a href="../Press-Kit/logos/ctms-logo-black.svg" download>SVG</a><a href="../Press-Kit/logos/ctms-logo-black.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv dark"><img src="../Press-Kit/logos/ctms-logo-white.png" alt="Logo, white" loading="lazy"></div><div class="meta"><b>Logo, white</b><div class="links"><a href="../Press-Kit/logos/ctms-logo-white.svg" download>SVG</a><a href="../Press-Kit/logos/ctms-logo-white.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv "><img src="../Press-Kit/logos/ctms-logo-tagline-black.png" alt="Logo with tagline, black" loading="lazy"></div><div class="meta"><b>Logo with tagline, black</b><div class="links"><a href="../Press-Kit/logos/ctms-logo-tagline-black.svg" download>SVG</a><a href="../Press-Kit/logos/ctms-logo-tagline-black.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv dark"><img src="../Press-Kit/logos/ctms-logo-tagline-white.png" alt="Logo with tagline, white" loading="lazy"></div><div class="meta"><b>Logo with tagline, white</b><div class="links"><a href="../Press-Kit/logos/ctms-logo-tagline-white.svg" download>SVG</a><a href="../Press-Kit/logos/ctms-logo-tagline-white.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv "><img src="../Press-Kit/logos/ctms-mark-red.png" alt="Mark, red" loading="lazy"></div><div class="meta"><b>Mark, red</b><div class="links"><a href="../Press-Kit/logos/ctms-mark-red.svg" download>SVG</a><a href="../Press-Kit/logos/ctms-mark-red.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv dark"><img src="../Press-Kit/logos/ctms-mark-white.png" alt="Mark, white" loading="lazy"></div><div class="meta"><b>Mark, white</b><div class="links"><a href="../Press-Kit/logos/ctms-mark-white.svg" download>SVG</a><a href="../Press-Kit/logos/ctms-mark-white.png" download>PNG</a></div></div></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="images" aria-labelledby="img-h">
+      <h2 id="img-h">Product images</h2>
+      <p class="muted">CTMS client portal and app design. Sample screens with made-up names and data; no client information.</p>
+      <div class="asset-grid">
+        <div class="asset"><div class="pv"><img src="../Press-Kit/images/product-client-portal-light.png" alt="Client portal, light screen" loading="lazy"></div><div class="meta"><b>Client portal, light</b><div class="links"><a href="../Press-Kit/images/product-client-portal-light.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv"><img src="../Press-Kit/images/product-client-portal-dark.png" alt="Client portal, dark screen" loading="lazy"></div><div class="meta"><b>Client portal, dark</b><div class="links"><a href="../Press-Kit/images/product-client-portal-dark.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv"><img src="../Press-Kit/images/product-client-portal-liquid-glass.png" alt="Client portal, Liquid Glass screen" loading="lazy"></div><div class="meta"><b>Client portal, Liquid Glass</b><div class="links"><a href="../Press-Kit/images/product-client-portal-liquid-glass.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv"><img src="../Press-Kit/images/product-mobile.png" alt="Mobile views screen" loading="lazy"></div><div class="meta"><b>Mobile views</b><div class="links"><a href="../Press-Kit/images/product-mobile.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv"><img src="../Press-Kit/images/product-sign-in.png" alt="Sign-in screen" loading="lazy"></div><div class="meta"><b>Sign-in</b><div class="links"><a href="../Press-Kit/images/product-sign-in.png" download>PNG</a></div></div></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="convention" aria-labelledby="conv-h">
+      <h2 id="conv-h">Convention kit</h2>
+      <p class="muted">Copy-paste answers for exhibitor sign-up forms. Add the staff contact on the event's own form; it is not stored here.</p>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="Exhibitor sign-up answers"><table class="table wrap-tbl">
+        <thead><tr><th scope="col">Form field</th><th scope="col">Answer</th></tr></thead>
+        <tbody>
+          <tr><td>Company name</td><td><div class="copy-cell"><span id="f-name">CTMS</span><button type="button" class="btn btn-ghost btn-sm" data-copy="f-name"><svg><use href="#i-copy"/></svg> Copy</button></div></td></tr>
+          <tr><td>Website</td><td><div class="copy-cell"><span id="f-web">https://www.ctmsit.com</span><button type="button" class="btn btn-ghost btn-sm" data-copy="f-web"><svg><use href="#i-copy"/></svg> Copy</button></div></td></tr>
+          <tr><td>Main phone</td><td><div class="copy-cell"><span id="f-phone">844-286-7644</span><button type="button" class="btn btn-ghost btn-sm" data-copy="f-phone"><svg><use href="#i-copy"/></svg> Copy</button></div></td></tr>
+          <tr><td>Address</td><td><div class="copy-cell"><span id="f-addr">847 Pier Dr., Akron, OH 44307</span><button type="button" class="btn btn-ghost btn-sm" data-copy="f-addr"><svg><use href="#i-copy"/></svg> Copy</button></div></td></tr>
+          <tr><td>Category</td><td><div class="copy-cell"><span id="f-cat">IT Services · Managed IT · Cybersecurity</span><button type="button" class="btn btn-ghost btn-sm" data-copy="f-cat"><svg><use href="#i-copy"/></svg> Copy</button></div></td></tr>
+          <tr><td>Short description</td><td><div class="copy-cell"><span>Use the 25 or 50-word version above</span><a class="btn btn-ghost btn-sm" href="#about">Go</a></div></td></tr>
+          <tr><td>Products and services</td><td><div class="copy-cell"><span id="f-svc">Managed IT; Cybersecurity; Network Management; Backup &amp; Continuity; Help Desk; Cloud &amp; Microsoft 365 Management; vCIO / IT Consulting; AI &amp; Automation; EZ E-Title</span><button type="button" class="btn btn-ghost btn-sm" data-copy="f-svc"><svg><use href="#i-copy"/></svg> Copy</button></div></td></tr>
+          <tr><td>Logo</td><td>Tagline logo: <a href="../Press-Kit/logos/ctms-logo-tagline-black.png" download>on white (PNG)</a> · <a href="../Press-Kit/logos/ctms-logo-tagline-white.png" download>on dark (PNG)</a> · <a href="../Press-Kit/logos/ctms-mark-red.png" download>square mark</a></td></tr>
+          <tr><td>Social</td><td><div class="copy-cell"><span id="f-li">https://www.linkedin.com/company/ctmsit/</span><button type="button" class="btn btn-ghost btn-sm" data-copy="f-li"><svg><use href="#i-copy"/></svg> Copy</button></div></td></tr>
+          <tr><td>Booth needs</td><td><div class="copy-cell"><span id="f-booth">10 × 10 ft inline booth, one 6 ft table, 2 chairs, 1 power drop (500 W or more), wired internet preferred, carpet</span><button type="button" class="btn btn-ghost btn-sm" data-copy="f-booth"><svg><use href="#i-copy"/></svg> Copy</button></div></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 style="margin-top:var(--sp-6)">Print files</h3>
+      <p class="muted">SVG master, PDF for the printer and PNG preview. Large prints (banner, backdrop) need a vector wordmark from the designer first; see the <a href="../Press-Kit/convention/README.md">convention guide</a>.</p>
+      <div class="asset-grid print-grid">
+        <div class="asset"><div class="pv"><img src="../Press-Kit/convention/print/banner-33x80in.png" alt="Retractable banner preview" loading="lazy"></div><div class="meta"><b>Retractable banner</b><span>33 × 80 in</span><div class="links"><a href="../Press-Kit/convention/print/banner-33x80in.pdf" download>PDF</a><a href="../Press-Kit/convention/print/banner-33x80in.svg" download>SVG</a><a href="../Press-Kit/convention/print/banner-33x80in.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv"><img src="../Press-Kit/convention/print/backdrop-8x8ft.png" alt="Backdrop preview" loading="lazy"></div><div class="meta"><b>Backdrop</b><span>8 × 8 ft</span><div class="links"><a href="../Press-Kit/convention/print/backdrop-8x8ft.pdf" download>PDF</a><a href="../Press-Kit/convention/print/backdrop-8x8ft.svg" download>SVG</a><a href="../Press-Kit/convention/print/backdrop-8x8ft.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv"><img src="../Press-Kit/convention/print/table-throw-6ft-front.png" alt="Table throw front preview" loading="lazy"></div><div class="meta"><b>Table throw front</b><span>6 ft table, 72 × 30 in</span><div class="links"><a href="../Press-Kit/convention/print/table-throw-6ft-front.pdf" download>PDF</a><a href="../Press-Kit/convention/print/table-throw-6ft-front.svg" download>SVG</a><a href="../Press-Kit/convention/print/table-throw-6ft-front.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv"><img src="../Press-Kit/convention/print/table-sign-5x7in.png" alt="Table sign preview" loading="lazy"></div><div class="meta"><b>Table sign</b><span>5 × 7 in, QR code</span><div class="links"><a href="../Press-Kit/convention/print/table-sign-5x7in.pdf" download>PDF</a><a href="../Press-Kit/convention/print/table-sign-5x7in.svg" download>SVG</a><a href="../Press-Kit/convention/print/table-sign-5x7in.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv"><img src="../Press-Kit/convention/print/one-pager-letter.png" alt="One-pager handout preview" loading="lazy"></div><div class="meta"><b>One-pager handout</b><span>8.5 × 11 in</span><div class="links"><a href="../Press-Kit/convention/print/one-pager-letter.pdf" download>PDF</a><a href="../Press-Kit/convention/print/one-pager-letter.svg" download>SVG</a><a href="../Press-Kit/convention/print/one-pager-letter.png" download>PNG</a></div></div></div>
+      </div>
+
+      <h3 style="margin-top:var(--sp-6)">Social posts</h3>
+      <p class="muted">Replace the [Event name], booth and date placeholders in the SVG, then export.</p>
+      <div class="asset-grid">
+        <div class="asset"><div class="pv dark"><img src="../Press-Kit/convention/social/event-linkedin-1200x627.png" alt="Visit us at event, LinkedIn card" loading="lazy"></div><div class="meta"><b>LinkedIn post</b><span>1200 × 627</span><div class="links"><a href="../Press-Kit/convention/social/event-linkedin-1200x627.svg" download>SVG</a><a href="../Press-Kit/convention/social/event-linkedin-1200x627.png" download>PNG</a></div></div></div>
+        <div class="asset"><div class="pv dark"><img src="../Press-Kit/convention/social/event-square-1080x1080.png" alt="Visit us at event, square card" loading="lazy"></div><div class="meta"><b>Square post</b><span>1080 × 1080</span><div class="links"><a href="../Press-Kit/convention/social/event-square-1080x1080.svg" download>SVG</a><a href="../Press-Kit/convention/social/event-square-1080x1080.png" download>PNG</a></div></div></div>
+      </div>
+      <div class="card bp" style="margin-top:var(--sp-4)"><div class="bp-head"><h3>Post copy</h3><button type="button" class="btn btn-ghost btn-sm" data-copy="post"><svg><use href="#i-copy"/></svg> Copy</button></div><p id="post">Heading to [Event]? Visit CTMS at booth [number] to talk managed IT and cybersecurity with our Ohio-based engineers. No outsourcing, security first. #ManagedIT #Cybersecurity</p></div>
+    </section>
+
+    <section class="doc-sec" id="booth" aria-labelledby="booth-h">
+      <h2 id="booth-h">Booth setup</h2>
+      <img class="booth" src="../Press-Kit/convention/booth-layout-10x10.png" alt="Top view of a 10 by 10 foot booth: backdrop on the back wall, banner at the back left, demo screen at the back right, open standing space in the middle and the 6 foot table at the front by the aisle." loading="lazy">
+      <p class="muted" style="margin-top:var(--sp-4)">Checklist (ticks are saved in this browser).</p>
+      <ul class="check-list" data-store="ctms-booth-check">
+        <li><label><input type="checkbox" value="b1"> Backdrop on the back wall; banner at the front corner facing the busiest direction</label></li>
+        <li><label><input type="checkbox" value="b2"> Table at the front, not blocking the booth; table throw logo facing the aisle</label></li>
+        <li><label><input type="checkbox" value="b3"> Demo screen running the walkthrough or portal tour on loop</label></li>
+        <li><label><input type="checkbox" value="b4"> 2 table signs, 100 one-pagers per day, pens</label></li>
+        <li><label><input type="checkbox" value="b5"> Power strip, extension cord, gaffer tape, chargers</label></li>
+        <li><label><input type="checkbox" value="b6"> Demo laptop: sample data only, notifications off, screen lock on, no client information open</label></li>
+        <li><label><input type="checkbox" value="b7"> Leads: badge scanner or event app; ask before scanning and enter leads in the CRM within 48 hours; no paper sign-up sheets</label></li>
+        <li><label><input type="checkbox" value="b8"> Two staff in CTMS shirts, standing, not sitting behind the table</label></li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" id="usage" aria-labelledby="usage-h">
+      <h2 id="usage-h">Using our brand</h2>
+      <div class="doc-grid">
+        <div class="card"><h3>Do</h3><ul><li>Write the name as CTMS, in capitals</li><li>Use the logo files as supplied, with clear space around them</li><li>Use the black logo on light and the white logo on dark backgrounds</li><li>Link to ctmsit.com</li></ul></div>
+        <div class="card"><h3>Don't</h3><ul><li>Stretch, recolor, outline or add effects to the logo</li><li>Retype the wordmark in another font</li><li>Place the logo on busy photos without a solid area</li><li>Imply a partnership or endorsement without asking</li></ul></div>
+      </div>
+      <p class="muted" style="margin-top:var(--sp-3)">Full rules: <a href="../style-guide/README.md">brand style guide</a>.</p>
+    </section>
+
+    <section class="doc-sec" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <div class="doc-grid">
+        <div class="card"><h3>Media and events</h3><p>Call 844-286-7644 or use the <a href="https://www.ctmsit.com/company/contact/">contact form</a>.</p></div>
+        <div class="card"><h3>Office</h3><p>847 Pier Dr., Akron, OH 44307</p></div>
+        <div class="card"><h3>Online</h3><p><a href="https://www.ctmsit.com/">ctmsit.com</a> · <a href="https://www.linkedin.com/company/ctmsit/">LinkedIn</a></p></div>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-copy]'); if (!b) return;
+        var t = document.getElementById(b.dataset.copy).textContent.trim();
+        navigator.clipboard.writeText(t).then(function () { window.CTMS && CTMS.toast && CTMS.toast('Copied'); });
+      });
+      document.querySelectorAll('[data-store]').forEach(function (list) {
+        var key = list.dataset.store, saved = JSON.parse(localStorage.getItem(key) || '[]');
+        list.querySelectorAll('input').forEach(function (i) {
+          i.checked = saved.indexOf(i.value) > -1;
+          i.addEventListener('change', function () {
+            localStorage.setItem(key, JSON.stringify([].map.call(list.querySelectorAll('input:checked'), function (x) { return x.value; })));
+          });
+        });
+      });
+    </script>
+
+  </main>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+</body>
+</html>

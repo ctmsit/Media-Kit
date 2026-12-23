@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to tell a real CTMS email | CTMS Templates</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css?v=1.3.2">
+  <link rel="stylesheet" href="assets/ctms-assist.css?v=1.3.2">
+  <script src="assets/ctms.js?v=1.3.2"></script>
+  <style>
+    .doc-hero { padding: var(--sp-8) 0 var(--sp-5); }
+    .doc-hero .lead { max-width: 800px; }
+    .doc-sec { padding: var(--sp-7) 0 0; }
+    .doc-sec > p.muted { max-width: 800px; }
+    .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--sp-4); margin-top: var(--sp-4); }
+    .doc-grid .card h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-2); display: flex; gap: var(--sp-2); align-items: center; }
+    .doc-grid .card p, .doc-grid .card li { font-size: var(--fs-sm); color: var(--text-muted); }
+    .doc-grid .card ul { padding-left: 1.2em; margin: 0; display: grid; gap: 4px; }
+    pre.code { background: var(--ctms-neutral-900); color: #eee; padding: var(--sp-4); border-radius: var(--radius); overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+    .callout { border-left: 4px solid var(--accent); background: var(--accent-surface); padding: var(--sp-4) var(--sp-5); border-radius: 0 var(--radius) var(--radius) 0; max-width: 900px; }
+    .callout p { margin: 0; }
+    .toc { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+    .toc a { font-size: var(--fs-sm); padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: var(--text); }
+    .toc a:hover { border-color: var(--accent); }
+    .tbl-wrap { overflow-x: auto; margin-top: var(--sp-4); border: 1px solid var(--border); border-radius: var(--radius); }
+    .tbl-wrap table { margin: 0; }
+    kbd { font: 600 12px/1 var(--font-mono); padding: 3px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--surface-2); }
+    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--sp-4); margin-top: var(--sp-4); }
+    .flow-steps .card b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; }
+    .flow-steps .card h3 { font-size: var(--fs-md); margin: var(--sp-2) 0; }
+    .flow-steps .card p { font-size: var(--fs-sm); color: var(--text-muted); margin: 0; }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Templates index">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <span class="badge no-dot">Email</span>
+      <nav class="topbar-actions" aria-label="Guides">
+        <a class="btn btn-ghost btn-sm hide-mobile" href="walkthrough.html">Walkthrough</a>
+        <a class="btn btn-ghost btn-sm" href="index.html">All samples</a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main" style="padding-bottom:var(--sp-9)">
+    <section class="doc-hero">
+      <span class="eyebrow">Email</span>
+      <h1>How to tell a real CTMS email</h1>
+      <p class="lead muted">People who want to steal accounts sometimes send emails that look like they come from CTMS. Here is how to check an email before you click anything.</p>
+      <div class="callout" style="margin-top:var(--sp-5)"><p><strong>CTMS staff:</strong> the email templates, the signing tool and the anti-phishing guide are in the internal GitLab repository <code>ctms/labs/media-kit</code> (<code>templates/email/</code> and <code>docs/email-security.md</code>). They are not in this public copy, so they can't be used to imitate CTMS emails.</p></div>
+    </section>
+
+    <section class="doc-sec" id="verify" aria-labelledby="verify-h">
+      <h2 id="verify-h">Check the reference code</h2>
+      <div class="flow-steps">
+        <div class="card"><b>1</b><h3>Don't click</h3><p>Don't use the links or buttons in an email you're not sure about.</p></div>
+        <div class="card"><b>2</b><h3>Go to the portal yourself</h3><p>Type <strong>portal.ctmsit.com</strong> into your browser and sign in.</p></div>
+        <div class="card"><b>3</b><h3>Verify an email</h3><p>Enter the <strong>Ref CT-XXXX-XXXX</strong> code from the bottom of the email. The portal tells you if CTMS sent it to you.</p></div>
+        <div class="card"><b>4</b><h3>Not found?</h3><p>Don't reply. Report it to your IT contact or call CTMS at 844-286-7644, then delete it.</p></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="never" aria-labelledby="never-h">
+      <h2 id="never-h">CTMS never asks by email for</h2>
+      <div class="doc-grid">
+        <div class="card"><h3>Your password or MFA codes</h3><p>Not by email, phone or text. A sign-in code is only for you to type into the CTMS sign-in page.</p></div>
+        <div class="card"><h3>Payments or bank changes</h3><p>No gift cards, wire transfers or new bank details by email. Call your CTMS contact on a number you already have.</p></div>
+        <div class="card"><h3>Approvals in the email</h3><p>Buttons in a CTMS email open the portal. Nothing is approved or changed until you sign in and confirm there.</p></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="signs" aria-labelledby="signs-h">
+      <h2 id="signs-h">Signs of a fake</h2>
+      <div class="doc-grid">
+        <div class="card"><h3>Look at</h3><ul>
+          <li>The sender: real CTMS emails come from an address ending in <strong>@ctmsit.com</strong>, such as notifications@ctmsit.com.</li>
+          <li>The links: hover or long-press. Real links go to <strong>ctmsit.com</strong> or <strong>portal.ctmsit.com</strong>, never a short link or another domain.</li>
+          <li>The footer: real emails show a <strong>Ref CT-XXXX-XXXX</strong> code.</li>
+        </ul></div>
+        <div class="card"><h3>Be careful when</h3><ul>
+          <li>The email is urgent or threatens to close your account.</li>
+          <li>It has an attachment you didn't ask for (ZIP, HTML, Office files with macros).</li>
+          <li>It greets you as "Dear customer" instead of by name, or doesn't mention your ticket or request.</li>
+          <li>Your mail app shows a warning, or the sender looks almost right (ctms-it.com, ctmsit.co).</li>
+        </ul></div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+</body>
+</html>

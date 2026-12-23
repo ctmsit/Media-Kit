@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat | CTMS Templates</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css?v=1.3.2">
+  <link rel="stylesheet" href="assets/ctms-assist.css?v=1.3.2">
+  <script src="assets/ctms.js?v=1.3.2"></script>
+  <style>
+    .doc-hero { padding: var(--sp-8) 0 var(--sp-5); }
+    .doc-hero .lead { max-width: 800px; }
+    .doc-sec { padding: var(--sp-7) 0 0; }
+    .doc-sec > p.muted { max-width: 800px; }
+    .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--sp-4); margin-top: var(--sp-4); }
+    .doc-grid .card h3 { font-size: var(--fs-md); margin: 0 0 var(--sp-2); display: flex; gap: var(--sp-2); align-items: center; }
+    .doc-grid .card p, .doc-grid .card li { font-size: var(--fs-sm); color: var(--text-muted); }
+    .doc-grid .card ul { padding-left: 1.2em; margin: 0; display: grid; gap: 4px; }
+    pre.code { background: var(--ctms-neutral-900); color: #eee; padding: var(--sp-4); border-radius: var(--radius); overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+    .callout { border-left: 4px solid var(--accent); background: var(--accent-surface); padding: var(--sp-4) var(--sp-5); border-radius: 0 var(--radius) var(--radius) 0; max-width: 900px; }
+    .callout p { margin: 0; }
+    .toc { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+    .toc a { font-size: var(--fs-sm); padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: var(--text); }
+    .toc a:hover { border-color: var(--accent); }
+    .tbl-wrap { overflow-x: auto; margin-top: var(--sp-4); border: 1px solid var(--border); border-radius: var(--radius); }
+    .tbl-wrap table { margin: 0; }
+    kbd { font: 600 12px/1 var(--font-mono); padding: 3px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--surface-2); }
+    .chat-demo { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: var(--sp-5); margin-top: var(--sp-4); align-items: start; }
+    .chat-inline.ia-panel { position: relative; inset: auto; width: 100%; max-height: none; height: 640px; animation: none; z-index: auto; }
+    .ia-avatar-lg { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font: 700 12px/1 var(--font-sans); }
+    .md-out { display: inline-block; background: var(--surface-2); }
+    .msg-gallery { max-width: 560px; margin-top: var(--sp-4); }
+    .msg-gallery .ia-msg { max-width: 100%; }
+    @media (max-width: 900px) { .chat-demo { grid-template-columns: 1fr; } .chat-inline.ia-panel { height: 560px; } }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Templates index">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <span class="badge no-dot">Chat</span>
+      <nav class="topbar-actions" aria-label="Guides">
+        <a class="btn btn-ghost btn-sm hide-mobile" href="walkthrough.html">Walkthrough</a>
+        <a class="btn btn-ghost btn-sm" href="index.html">All samples</a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main" style="padding-bottom:var(--sp-9)">
+    <section class="doc-hero">
+      <span class="eyebrow">Chat</span>
+      <h1>Chat: Ask AI and ticket lookup</h1>
+      <p class="lead muted">The chat sits at the bottom right of every page, next to Help. It answers questions, looks up tickets and hands over to a person. On a phone it opens full screen. The composer follows Microsoft Teams so it feels familiar.</p>
+      <div class="row" style="margin-top:var(--sp-4)">
+        <button class="btn" data-assist="chat"><svg><use href="#i-help"/></svg> Open the floating chat</button>
+        <a class="btn btn-secondary" href="#markdown">Formatting cheat sheet</a>
+      </div>
+      <nav class="toc" aria-label="On this page"><a href="#demo">Live demo</a><a href="#composer">Composer</a><a href="#markdown">Formatting</a><a href="#messages">Message types</a><a href="#placement">Placement</a><a href="#rules">Rules</a><a href="#build">Build it in an app</a></nav>
+    </section>
+
+    <section class="doc-sec" id="demo" aria-labelledby="demo-h">
+      <h2 id="demo-h">Live demo</h2>
+      <p class="muted">A real copy of the chat, placed in the page. Try the suggestions, a ticket number like <code>48213</code>, or select ✏️ <strong>Format</strong> to show the toolbar. Replies are demo replies.</p>
+      <div class="chat-demo">
+        <div class="ia-panel chat-inline ia-chat" id="chat-inline" aria-label="Chat demo">
+          <div class="ia-head"><span class="ia-avatar-lg" aria-hidden="true">AI</span><div style="flex:1"><h3 style="margin:0;font:700 var(--fs-md)/1.2 var(--font-heading)">CTMS Assistant</h3><small style="color:var(--text-subtle);font-size:var(--fs-xs)">AI · answers can be wrong · Ask for a person any time</small></div></div>
+        </div>
+        <div class="stack">
+          <div class="card"><h3 style="font-size:var(--fs-md)">Two modes</h3><p class="muted" style="font-size:var(--fs-sm)"><strong>AI Assistant</strong> answers in plain words and can open help articles, tours and the accessibility tools. <strong>Ticket lookup</strong> searches tickets by number, title, engineer or status.</p></div>
+          <div class="card"><h3 style="font-size:var(--fs-md)">Hand over to a person</h3><p class="muted" style="font-size:var(--fs-sm)">"Talk to a person" is always a suggestion. The transcript goes to the service desk so the user doesn't repeat themselves.</p></div>
+          <div class="card"><h3 style="font-size:var(--fs-md)">Accessible</h3><p class="muted" style="font-size:var(--fs-sm)">The log is a <code>role="log"</code> live region, every button has a name, the toolbar is a <code>role="toolbar"</code>, Esc closes, and on phones focus stays inside the full-screen sheet.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="composer" aria-labelledby="comp-h">
+      <h2 id="comp-h">Composer</h2>
+      <p class="muted">Like Teams: the formatting toolbar is hidden until you select <strong>Format</strong>. Actions sit at the bottom right with Send last.</p>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="table">
+        <thead><tr><th scope="col">Control</th><th scope="col">What it does</th><th scope="col">Shortcut</th><th scope="col">Typed as</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bold · Italic · Underline · Strikethrough</th><td>Emphasis</td><td><kbd>Ctrl</kbd>+<kbd>B</kbd> · <kbd>I</kbd> · <kbd>U</kbd> · <kbd>Shift</kbd>+<kbd>X</kbd></td><td><code>**b**</code> <code>*i*</code> <code>++u++</code> <code>~~s~~</code></td></tr>
+          <tr><th scope="row">Bulleted · Numbered list</th><td>Lists, one item per line</td><td></td><td><code>- item</code> <code>1. item</code></td></tr>
+          <tr><th scope="row">Highlight · Font color · Font size</th><td>Draw attention (use rarely)</td><td></td><td><code>==text==</code> <code>{red}text{/red}</code> <code>^^text^^</code></td></tr>
+          <tr><th scope="row">Quote · Link · Code</th><td>Quote a reply, add a link, show code or commands</td><td><kbd>Ctrl</kbd>+<kbd>K</kbd> link · <kbd>Ctrl</kbd>+<kbd>E</kbd> code</td><td><code>&gt; quote</code> <code>[text](url)</code> <code>`code`</code></td></tr>
+          <tr><th scope="row">More (…)</th><td>Heading, code block, remove formatting, formatting help</td><td></td><td><code>### heading</code> <code>```block```</code></td></tr>
+          <tr><th scope="row">Delete draft (trash)</th><td>Clears the message after confirming</td><td></td><td></td></tr>
+          <tr><th scope="row">Format · Emoji · Attach · Mention · More actions</th><td>Show toolbar, add emoji, attach files, @mention a person or ticket, create a ticket, share a screenshot, request a call back</td><td></td><td><code>@name</code></td></tr>
+          <tr><th scope="row">Send</th><td>Sends the message. Disabled while empty.</td><td><kbd>Enter</kbd> (new line: <kbd>Shift</kbd>+<kbd>Enter</kbd>)</td><td></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="doc-sec" id="markdown" aria-labelledby="md-h">
+      <h2 id="md-h">Formatting cheat sheet</h2>
+      <p class="muted">Messages are stored as text with these marks and rendered safely: everything is escaped first, links only allow https, mailto, tel and site pages.</p>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="table md-table">
+        <thead><tr><th scope="col">Type this</th><th scope="col">You get</th></tr></thead>
+        <tbody id="md-rows"></tbody>
+      </table></div>
+    </section>
+
+    <section class="doc-sec" id="messages" aria-labelledby="msg-h">
+      <h2 id="msg-h">Message types</h2>
+      <div class="msg-gallery">
+        <div class="ia-log" style="min-height:0;overflow:visible;padding:0">
+          <div class="ia-msg is-system"><div><div class="ia-bubble">System: Chat started · 10:17 AM</div></div></div>
+          <div class="ia-msg is-bot"><span class="ia-avatar" aria-hidden="true">AI</span><div><div class="ia-bubble"><p>Assistant: answer with <strong>formatting</strong> and an action.</p><div class="ia-chips" style="margin:8px 0 0"><span class="ia-chip">Show me: Open a new ticket</span></div></div><div class="ia-meta">CTMS Assistant · 10:17 AM · copy · 👍 · 👎</div></div></div>
+          <div class="ia-msg is-user"><span class="ia-avatar" style="background:var(--surface-2);color:var(--text)" aria-hidden="true">JD</span><div><div class="ia-bubble"><p>User: status of 48213?</p><p>📎 screenshot.png</p></div><div class="ia-meta">You · 10:18 AM</div></div></div>
+          <div class="ia-msg is-bot"><span class="ia-avatar" aria-hidden="true">AI</span><div><div class="ia-bubble"><p>Ticket card:</p><div class="ia-ticket"><div class="row1"><span>#48213 Outlook not syncing</span><span class="badge badge-warning">Waiting on you</span></div><small>M. Alvarez · Medium priority · updated Today, 2:14 PM</small></div></div></div></div>
+          <div class="ia-msg is-bot"><span class="ia-avatar" aria-hidden="true">AI</span><div><div class="ia-bubble"><span class="ia-typing" role="img" aria-label="Typing"><i></i><i></i><i></i></span></div><div class="ia-meta">Typing indicator</div></div></div>
+          <div class="ia-msg is-error"><span class="ia-avatar" aria-hidden="true">AI</span><div><div class="ia-bubble"><p><strong>Something went wrong</strong> sending that. Your message is kept.</p></div><div class="ia-meta">Error · Retry button</div></div></div>
+          <div class="ia-msg is-system"><div><div class="ia-bubble">Handover: Connecting you to the CTMS service desk · usual wait under 2 minutes</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="placement" aria-labelledby="pl-h">
+      <h2 id="pl-h">Placement</h2>
+      <div class="doc-grid">
+        <div class="card"><h3>Desktop</h3><ul>
+          <li>Bottom right: <strong>Help</strong> (round) above <strong>Ask AI</strong> (red pill). Bottom left: <strong>Accessibility</strong> (blue).</li>
+          <li>Panels open above the buttons, 400–460 px wide. Chat can expand to 760 px.</li>
+          <li>Same place on every page (WCAG 3.2.6). Toasts move up so they never sit under the buttons.</li>
+        </ul></div>
+        <div class="card"><h3>Phone</h3><ul>
+          <li>Buttons lose their labels (48 px round) and sit side by side.</li>
+          <li>Chat and Help open as full-screen sheets; Accessibility opens as a tall bottom sheet.</li>
+          <li>Pages with a bottom tab bar lift the buttons above it.</li>
+        </ul></div>
+        <div class="card"><h3>Don't cover content</h3><ul>
+          <li>Keep 96 px free at the bottom right of long forms, or the Send/Save button may sit under Ask AI.</li>
+          <li>Never auto-open the chat or play a sound.</li>
+          <li>Turn the widgets off on a page with <code>&lt;html data-assist="off"&gt;</code> (for kiosks or embedded views).</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="rules" aria-labelledby="ru-h">
+      <h2 id="ru-h">Rules</h2>
+      <div class="doc-grid">
+        <div class="card"><h3>Be honest</h3><ul><li>Say it's AI in the header and the first message.</li><li>"AI can make mistakes. Check important details."</li><li>Link answers to the help article they came from.</li></ul></div>
+        <div class="card"><h3>Keep people safe</h3><ul><li>Never ask for passwords, MFA codes or card numbers. Warn when a message looks like one.</li><li>Don't send chat text to an AI provider without the client's approval and a data-processing agreement.</li><li>Only show tickets the signed-in user can already see.</li></ul></div>
+        <div class="card"><h3>Make it easy</h3><ul><li>Offer 3–5 suggestions to start.</li><li>Always offer a person, phone (844-286-7644) and email.</li><li>Keep the conversation when the panel closes; New chat starts over.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="build" aria-labelledby="bu-h">
+      <h2 id="bu-h">Build it in an app</h2>
+      <p class="muted">The widget is <code>templates/assets/ctms-assist.js</code> and <code>ctms-assist.css</code>, loaded by <code>ctms.js</code>. Replace the demo replies with a call to your backend:</p>
+      <pre class="code">POST /api/assist/chat
+{ "mode": "assistant" | "tickets", "messages": [{ "role": "user", "text": "Status of 48213?" }] }
+
+200 (stream, text/event-stream)
+data: { "type": "text", "text": "Here is the ticket:" }
+data: { "type": "ticket", "id": "48213", "title": "Outlook not syncing", "status": "Waiting on you" }
+data: { "type": "actions", "items": [{ "label": "Show me: Find a ticket", "do": "show:find-ticket" }] }
+data: { "type": "handoff", "queue": "service-desk" }</pre>
+      <p class="muted" style="font-size:var(--fs-sm)">Ticket lookup reads Autotask through the app's API with the user's permissions. Keep the model behind your API; never call it from the browser with a key.</p>
+    </section>
+
+    <script>
+    (function () {
+      var ROWS = [['**bold**'], ['*italic*'], ['++underline++'], ['~~strikethrough~~'], ['==highlight=='], ['{red}red{/red} {blue}blue{/blue} {green}green{/green} {amber}amber{/amber}'], ['^^bigger text^^'], ['`inline code`'], ['[Help page](help.html)'], ['- first\n- second'], ['1. first\n2. second'], ['> quoted reply'], ['### Heading'], ['```\nGet-Service | Where Status -eq Running\n```']];
+      function go() {
+        if (!window.CTMSAssist) return setTimeout(go, 100);
+        document.getElementById('md-rows').innerHTML = ROWS.map(function (r) {
+          return '<tr><td><code style="white-space:pre-wrap">' + r[0].replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</code></td><td><div class="ia-bubble md-out">' + CTMSAssist.md(r[0]) + '</div></td></tr>';
+        }).join('');
+        var box = document.getElementById('chat-inline');
+        CTMSAssist.mountChat(box);
+      }
+      go();
+    })();
+    </script>
+
+  </main>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+</body>
+</html>

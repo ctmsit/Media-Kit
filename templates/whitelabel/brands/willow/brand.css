@@ -1,0 +1,29 @@
+/*
+ * Client brand: Willow & Oak Law
+ * Copy brands/_template/ to brands/<client-id>/ and change the values below.
+ * Every value with a ratio comment must meet that contrast ratio (WCAG 2.2).
+ * Check them in the palette builder: templates/whitelabel/index.html#builder
+ */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap");
+
+:root {
+  /* Main brand color: primary buttons, active navigation marker, focus ring, CTA band */
+  --brand-primary:          #2F6B4F;
+  /* Text and icons on --brand-primary. 4.5:1 against it (6.3:1) */
+  --brand-on-primary:       #FFFFFF;
+  /* Brand-colored text and links on light backgrounds. 4.5:1 on #FFFFFF (6.3:1) */
+  --brand-text-light:       #2F6B4F;
+  /* Brand-colored text and links on dark backgrounds. 4.5:1 on #171717 (8.6:1) */
+  --brand-text-dark:        #7CC2A0;
+  /* Primary button fill in dark mode and dark areas. 3:1 on #171717 (3.5:1) */
+  --brand-primary-dark:     #3A7A5C;
+  /* Text on --brand-primary-dark. 4.5:1 against it (5.1:1) */
+  --brand-on-primary-dark:  #FFFFFF;
+
+  /* Type. Use the client's web fonts if they have them; otherwise keep Open Sans */
+  --brand-font-heading:     'Source Serif 4', Georgia, serif;
+  --brand-font-body:        'Source Sans 3', 'Segoe UI', system-ui, Arial, sans-serif;
+
+  /* Corner radius of buttons and inputs: 0 to 8px, or 999px for pill buttons */
+  --brand-radius:           4px;
+}

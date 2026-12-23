@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icons | CTMS Templates</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css?v=1.3.2">
+  <script src="assets/ctms.js?v=1.3.2"></script>
+  <script src="assets/ctms-icons.js"></script>
+  <style>
+    .toolbar { position: sticky; top: var(--topbar-h); z-index: 20; background: var(--bg); padding: var(--sp-4) 0; display: grid; gap: var(--sp-3); border-bottom: 1px solid var(--border); }
+    .toolbar .search { max-width: none; }
+    .toolbar .search .input { min-height: 44px; background: var(--surface); border-color: var(--border-strong); }
+    .chips { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+    .chip-f { padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); font: 600 var(--fs-sm) var(--font-sans); color: var(--text-muted); background: var(--surface); cursor: pointer; }
+    .chip-f:hover { color: var(--text); }
+    .chip-f[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .controls { display: flex; gap: var(--sp-5); align-items: center; flex-wrap: wrap; font-size: var(--fs-sm); color: var(--text-muted); }
+    .controls label { display: inline-flex; gap: var(--sp-2); align-items: center; }
+    .controls input[type=range] { accent-color: var(--accent); }
+    .cat h2 { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-text); margin: var(--sp-6) 0 var(--sp-3); }
+    .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--sp-2); }
+    .icon-cell { display: grid; justify-items: center; align-content: center; gap: var(--sp-2); height: 112px; padding: var(--sp-2); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; color: var(--icon-color, var(--text)); font: inherit; }
+    .icon-cell:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+    .icon-cell svg { width: var(--icon-size, 24px); height: var(--icon-size, 24px); stroke-width: var(--icon-stroke, 2); }
+    .icon-cell span { font-size: 11px; color: var(--text-subtle); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .empty { padding: var(--sp-7) 0; text-align: center; color: var(--text-subtle); }
+    .toast { position: fixed; left: 50%; bottom: var(--sp-5); translate: -50% 0; background: var(--ctms-neutral-900); color: #fff; padding: var(--sp-2) var(--sp-4); border-radius: var(--radius-sm); font-size: var(--fs-sm); box-shadow: var(--shadow-lg); opacity: 0; transition: opacity 150ms; pointer-events: none; z-index: 100; }
+    .toast.show { opacity: 1; }
+    .usage pre { margin: 0; padding: var(--sp-4); background: var(--surface-2); border-radius: var(--radius-sm); overflow-x: auto; font: 13px/1.5 var(--font-mono); }
+  </style>
+</head>
+<body>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Templates index">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <span class="badge no-dot">Icons</span>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">All samples</a>
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block:var(--sp-6)">
+    <div class="eyebrow">Brand kit</div>
+    <h1>CTMS icon set</h1>
+    <p class="lead" style="max-width:780px"><span id="count"></span> outline icons on a 24 px grid with a 2 px stroke and rounded ends, the same style as the UI icons in every template. Click an icon to copy its SVG. Files are in <code>brand-assets/icons/</code>.</p>
+
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">Search icons</span>
+        <svg><use href="#i-search"/></svg>
+        <input class="input" id="q" type="search" placeholder="Search icons: firewall, backup, user, ticket..." autocomplete="off">
+      </label>
+      <div class="chips" id="cats" role="group" aria-label="Filter by category"></div>
+      <div class="controls">
+        <label>Size <input type="range" id="size" min="16" max="48" step="4" value="24"> <output id="size-out">24 px</output></label>
+        <label>Color
+          <select class="select" id="color" style="min-height:32px;width:auto;padding:2px 8px;font-size:var(--fs-sm)">
+            <option value="">Text</option>
+            <option value="var(--accent-text)">CTMS Red</option>
+            <option value="var(--text-muted)">Muted</option>
+            <option value="var(--success)">Success</option>
+            <option value="var(--info)">Info</option>
+            <option value="var(--warning-text)">Warning</option>
+            <option value="var(--danger)">Danger</option>
+          </select>
+        </label>
+        <label>Copy as
+          <select class="select" id="mode" style="min-height:32px;width:auto;padding:2px 8px;font-size:var(--fs-sm)">
+            <option value="svg">Inline SVG</option>
+            <option value="use">Sprite &lt;use&gt;</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div id="results"></div>
+
+    <section class="card usage" style="margin-top:var(--sp-7)">
+      <h3>How to use</h3>
+      <div class="grid grid-2">
+        <div class="stack">
+          <h4 style="font-size:var(--fs-base)">Inline SVG (any site or app)</h4>
+          <pre>&lt;svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true"&gt;
+  ...paths from brand-assets/icons/svg/shield-check.svg...
+&lt;/svg&gt;</pre>
+        </div>
+        <div class="stack">
+          <h4 style="font-size:var(--fs-base)">Sprite (one file, many icons)</h4>
+          <pre>&lt;!-- host brand-assets/icons/ctms-icons.svg --&gt;
+&lt;svg width="20" height="20" aria-hidden="true"&gt;
+  &lt;use href="/assets/ctms-icons.svg#shield-check"/&gt;
+&lt;/svg&gt;</pre>
+          <p class="muted" style="font-size:var(--fs-sm)">Icons take the text color (<code>currentColor</code>). Set the color on the parent. Icon-only buttons need an <code>aria-label</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var D = window.CTMS_ICONS, active = 'All';
+      var OPEN = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+      var $ = function (id) { return document.getElementById(id); };
+      var total = Object.keys(D.svg).length;
+      $('count').textContent = total;
+
+      ['All'].concat(D.categories.map(function (c) { return c.title; })).forEach(function (t) {
+        var b = document.createElement('button');
+        b.className = 'chip-f'; b.textContent = t; b.setAttribute('aria-pressed', t === active);
+        b.onclick = function () { active = t; document.querySelectorAll('#cats .chip-f').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(); };
+        $('cats').appendChild(b);
+      });
+
+      function match(n, q) {
+        if (!q) return true;
+        if (n.indexOf(q) !== -1) return true;
+        return (D.tags[n] || []).some(function (t) { return t.indexOf(q) !== -1; });
+      }
+
+      function render() {
+        var q = $('q').value.trim().toLowerCase(), html = '', shown = 0;
+        D.categories.forEach(function (c) {
+          if (active !== 'All' && c.title !== active) return;
+          var cells = c.icons.filter(function (n) { return match(n, q); }).map(function (n) {
+            shown++;
+            return '<button class="icon-cell" data-name="' + n + '" title="' + n + '">' + OPEN + D.svg[n] + '</svg><span>' + n + '</span></button>';
+          }).join('');
+          if (cells) html += '<section class="cat"><h2>' + c.title + '</h2><div class="icon-grid">' + cells + '</div></section>';
+        });
+        $('results').innerHTML = html || '<p class="empty">No icons match "' + q.replace(/</g, '&lt;') + '". Try a broader word, or browse all ' + total + '.</p>';
+      }
+
+      function toast(msg) {
+        var t = $('toast'); t.textContent = msg; t.classList.add('show');
+        clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('show'); }, 1400);
+      }
+
+      $('results').addEventListener('click', function (e) {
+        var b = e.target.closest('.icon-cell'); if (!b) return;
+        var n = b.getAttribute('data-name'), m = $('mode').value, text;
+        if (m === 'name') text = n;
+        else if (m === 'use') text = '<svg width="20" height="20" aria-hidden="true"><use href="/assets/ctms-icons.svg#' + n + '"/></svg>';
+        else text = OPEN + D.svg[n] + '</svg>';
+        (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
+          function () { toast('Copied ' + n); },
+          function () { window.prompt('Copy:', text); });
+      });
+
+      $('q').addEventListener('input', render);
+      $('size').addEventListener('input', function () {
+        document.documentElement.style.setProperty('--icon-size', this.value + 'px');
+        document.documentElement.style.setProperty('--icon-stroke', (2 * 24 / this.value).toFixed(2));
+        $('size-out').textContent = this.value + ' px';
+      });
+      $('color').addEventListener('change', function () {
+        document.documentElement.style.setProperty('--icon-color', this.value || 'var(--text)');
+      });
+      render();
+    })();
+  </script>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CTMS Site and App Templates</title>
+  <link rel="icon" href="../brand-assets/logos/2027/ctms-mark-red.svg">
+  <link rel="stylesheet" href="assets/ctms.css?v=1.3.2">
+  <script src="assets/ctms.js?v=1.3.2"></script>
+  <style>
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--sp-5); margin-top: var(--sp-6); }
+    .tile { display: grid; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; color: var(--text); transition: box-shadow var(--transition), transform var(--transition); }
+    .tile:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .tile .shot { aspect-ratio: 16 / 10; background: var(--surface-2); border-bottom: 1px solid var(--border); overflow: hidden; }
+    .tile .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .tile .shot .s-dark { display: var(--logo-dark-display); }
+    .tile .shot .s-light { display: var(--logo-light-display); }
+    .tile .body { padding: var(--sp-4) var(--sp-5) var(--sp-5); }
+    .tile h3 { font-size: var(--fs-lg); margin-bottom: var(--sp-1); }
+    .tile p { font-size: var(--fs-sm); color: var(--text-muted); margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="kit-bar" role="region" aria-label="Media kit viewer">
+    <a class="kit-home" href="index.html">CTMS Media Kit</a>
+    <div class="kit-seg" role="group" aria-label="Version">
+      <button type="button" data-action="view" data-view="ctms" aria-pressed="false">CTMS</button>
+      <button type="button" data-action="view" data-view="glass" aria-pressed="false">Liquid Glass</button>
+      <button type="button" data-action="view" data-view="whitelabel" aria-pressed="false">White Label</button>
+    </div>
+    <div class="kit-seg" role="group" aria-label="Theme">
+      <button type="button" data-action="view-theme" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-action="view-theme" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Templates index">
+        <img class="logo-light" src="../brand-assets/logos/2027/ctms-logo-black.svg" alt="CTMS">
+        <img class="logo-dark" src="../brand-assets/logos/2027/ctms-logo-white.svg" alt="CTMS">
+      </a>
+      <span class="badge no-dot">Templates</span>
+      <div class="topbar-actions">
+        <button class="icon-btn theme-toggle" data-action="theme" aria-label="Switch to dark mode">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block:var(--sp-7)">
+    <div class="eyebrow">CTMS Media Kit</div>
+    <h1>Site and app templates</h1>
+    <p class="lead" style="max-width:720px">Reference HTML for CTMS websites, portals and internal tools. Plain HTML, CSS and a small script. No build step. Copy the pattern you need and keep the tokens.</p>
+
+    <div class="tiles">
+      <a class="tile" href="topbar-nav.html">
+        <div class="shot"><img class="s-light" src="screenshots/topbar-nav-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/topbar-nav-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Top bar navigation</h3><p>Marketing site: sticky top bar with dropdown, dark hero, feature cards, CTA band, footer.</p></div>
+      </a>
+      <a class="tile" href="sidebar-nav.html">
+        <div class="shot"><img class="s-light" src="screenshots/sidebar-nav-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/sidebar-nav-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Sidebar navigation</h3><p>Client portal shell: collapsible sidebar, search header, stats, action items, ticket table.</p></div>
+      </a>
+      <a class="tile" href="signin.html">
+        <div class="shot"><img class="s-light" src="screenshots/signin-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/signin-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Sign in</h3><p>Microsoft SSO first, email fallback, MFA code, forgot password, sent and error states.</p></div>
+      </a>
+      <a class="tile" href="mobile.html">
+        <div class="shot"><img class="s-light" src="screenshots/mobile-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/mobile-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Mobile views</h3><p>Every sample in phone frames, plus a native-style app screen with a bottom tab bar.</p></div>
+      </a>
+      <a class="tile" href="light-dark.html">
+        <div class="shot"><img class="s-light" src="screenshots/light-dark-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/light-dark-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Light and dark mode</h3><p>Identical markup side by side in both themes, with the semantic token map.</p></div>
+      </a>
+      <a class="tile" href="components.html">
+        <div class="shot"><img class="s-light" src="screenshots/components-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/components-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Components</h3><p>Color, type, buttons, forms, alerts, badges, cards, action items, tabs and tables.</p></div>
+      </a>
+      <a class="tile" href="icons.html">
+        <div class="shot"><img class="s-light" src="screenshots/icons-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/icons-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Icons</h3><p>356 outline icons in 10 categories: security, network, cloud, devices, support, users, business, files, interface, status.</p></div>
+      </a>
+      <a class="tile" href="motion.html">
+        <div class="shot"><img class="s-light" src="screenshots/motion-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/motion-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Motion</h3><p>Animation tokens and live examples: buttons, tabs, inputs, radios, search, dialogs, AI star, loaders, hover, images.</p></div>
+      </a>
+      <a class="tile" href="liquid-glass.html">
+        <div class="shot"><img class="s-light" src="screenshots/liquid-glass-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/liquid-glass-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Liquid glass</h3><p>Refractive glass controls with quickLiquid, a CSS frost fallback, and rules for when to use it.</p></div>
+      </a>
+      <a class="tile" href="email.html">
+        <div class="shot"><img class="s-light" src="screenshots/email-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/email-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Real CTMS emails</h3><p>How to tell a real CTMS email from a fake one. Email templates are in the internal GitLab repository.</p></div>
+      </a>
+      <a class="tile" href="press.html">
+        <div class="shot"><img class="s-light" src="screenshots/press-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/press-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Press kit</h3><p>Boilerplate, facts, LinkedIn highlights, logos, product images and the convention kit: banner, backdrop, table throw, one-pager and booth layout.</p></div>
+      </a>
+      <a class="tile" href="walkthrough.html">
+        <div class="shot"><img class="s-light" src="screenshots/walkthrough-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/walkthrough-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Walkthrough</h3><p>How to use any CTMS site: layout, navigation, help, chat, accessibility, tickets and shortcuts, with guided tours.</p></div>
+      </a>
+      <a class="tile" href="accessibility.html">
+        <div class="shot"><img class="s-light" src="screenshots/accessibility-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/accessibility-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Accessibility</h3><p>ADA and WCAG 2.2 AA: the law, features by need, the toolbar, a color-blind check and the full 55-item checklist.</p></div>
+      </a>
+      <a class="tile" href="help.html">
+        <div class="shot"><img class="s-light" src="screenshots/help-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/help-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Help highlight</h3><p>Search help, read articles with GIFs and video, and Show me highlights the exact place on the page.</p></div>
+      </a>
+      <a class="tile" href="chat.html">
+        <div class="shot"><img class="s-light" src="screenshots/chat-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/chat-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Chat</h3><p>Ask AI and ticket lookup: live demo, Teams-style composer, formatting cheat sheet and message types.</p></div>
+      </a>
+      <a class="tile" href="error.html">
+        <div class="shot"><img class="s-light" src="screenshots/error-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/error-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Errors</h3><p>404, 403, 500, 503, offline and session expired pages, plus errors inside a page: failed panel, form errors, connection lost.</p></div>
+      </a>
+      <a class="tile" href="whitelabel/index.html">
+        <div class="shot"><img class="s-light" src="screenshots/whitelabel-site-light.png" alt="" loading="lazy"><img class="s-dark" src="screenshots/whitelabel-portal-dark.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>White label</h3><p>Client-branded website, portal and sign-in. Brand files, highlight rules and a palette builder with contrast checks.</p></div>
+      </a>
+    </div>
+
+    <div class="card" style="margin-top:var(--sp-7)">
+      <h3>Use in a project</h3>
+      <ol class="muted" style="margin:0;padding-left:1.2em">
+        <li>Copy <code>brand-assets/tokens/ctms-tokens.css</code>, <code>templates/assets/ctms.css</code> and <code>templates/assets/ctms.js</code>.</li>
+        <li>Copy the logos you need from <code>brand-assets/logos/</code>.</li>
+        <li>Fix the <code>@import</code> path at the top of <code>ctms.css</code> and the logo paths in the HTML.</li>
+        <li>Read the <a href="../style-guide/README.md">style guide</a> before you change spacing, color or type.</li>
+      </ol>
+    </div>
+  </main>
+  <footer class="kit-footer">
+    <button type="button" data-action="report-issue">Report Issue</button>
+    <span aria-hidden="true">-</span>
+    <button type="button" data-action="changelog" title="Version and changelog">v<span data-kit-version></span><span class="sr-only"> changelog</span></button>
+  </footer>
+</body>
+</html>
