@@ -2,6 +2,10 @@
 
 All notable changes to the CTMS Media Kit. Versions follow [SemVer](https://semver.org/): MAJOR for a breaking change (renamed or removed files that apps link to), MINOR for new assets, templates or guidance, PATCH for fixes. The live site footer shows the current version.
 
+## 1.3.3 - 2026-12-23
+
+- README: a note at the top says where to make changes
+
 ## 1.3.2 - 2026-12-23
 
 - Tooling change in the internal repository

@@ -3,6 +3,8 @@
 **Command Technology Management Services**
 Ohio-Based IT & Cybersecurity Partner
 
+> **This GitHub repository is a published copy.** Do not make changes here. CTMS staff: make changes in the internal GitLab repository.
+
 ---
 
 ## About CTMS
@@ -71,7 +73,7 @@ The full palette (red tones, neutrals, status colors, light and dark themes), PN
 
 ## What's in this kit
 
-**Version:** 1.3.2 ([changelog](CHANGELOG.md))
+**Version:** 1.3.3 ([changelog](CHANGELOG.md))
 
 **Live site:** https://ctmsit.github.io/Media-Kit/ (templates in both themes and both versions, motion, liquid glass, icons, white label). It is published from `main` by GitHub Pages.
 
